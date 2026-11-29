@@ -1,0 +1,164 @@
+html, body {
+  margin: 0;
+  background: transparent;
+}
+
+.v11 {
+  --font-sans: satoshi, system-ui, sans-serif;
+  --font-heading: neueMontreal, system-ui, sans-serif;
+  --result-ink: #13243a;
+  --result-muted: #4d5c6e;
+  --result-rule: #13243a3d;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding-block: clamp(24px, 3.125vw, 45px) 18px;
+  color: var(--result-ink);
+  background: transparent;
+}
+
+.v11 .v11-slide,
+.v11 .v11-slide:hover,
+.v11 .v11-slide:focus-visible {
+  color: var(--result-ink);
+  background: transparent;
+}
+
+.v11 .v11-slide::before {
+  content: "";
+  position: absolute;
+  inset: 2px 5px;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 1px #fff9, inset 0 0 0 1px #263d5933, 0 5px 12px #19395b14;
+  pointer-events: none;
+}
+
+.v11 .v11-slide:hover::before,
+.v11 .v11-slide:focus-visible::before {
+  box-shadow: inset 0 2px 0 #fff, inset 0 0 0 1px #263d594d, 0 6px 14px #19395b26;
+}
+
+.v11 .v11-eyebrow {
+  --dot: var(--result-ink);
+  color: var(--result-ink);
+}
+
+.v11 .v11-band-head { box-shadow: inset 0 -1px var(--result-rule); }
+.v11 .v11-slide::after { display: none; }
+.v11 .v11-slide-metric { color: var(--result-ink); }
+.v11 .v11-slide-tag .is-client,
+.v11 .v11-slide-dates,
+.v11 .v11-slide-cap { color: var(--result-muted); }
+
+.v11 .v11-arrow,
+.v11 .v11-arrow.is-quiet,
+.v11 .v11-slide-go {
+  color: var(--result-ink);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--result-rule);
+}
+
+.v11 .v11-arrow:not(:disabled):hover,
+.v11 .v11-slide:hover .v11-slide-go {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--result-ink);
+}
+
+.v11 .v11-track-fade { display: none; }
+.v11 .visx-linepath,
+.v11 .v11-lc line { stroke: var(--result-ink); }
+.v11 .v11-lc line { opacity: .45; }
+.v11 .visx-pattern-line { stroke: var(--result-rule); }
+.v11 .v11-lc circle[fill="#ffffff"] { fill: var(--result-ink); }
+.v11 .v11-lc circle[fill="rgba(255,255,255,0.25)"] { fill: var(--result-rule); }
+.v11 .v11-lc circle[fill="#5222ff"] { fill: #111; }
+
+.v11 :focus-visible { outline-color: var(--result-ink); }
+.v11-track:focus-visible { outline-offset: -2px; }
+.v11-track { touch-action: auto; }
+.v11-arrow:disabled { cursor: default; }
+.v11-arrow:disabled:not(.is-quiet) { opacity: .5; }
+.v11-arrow.is-quiet:disabled:hover { background: transparent; }
+.v11-lc .relative { position: relative; }
+.v11-lc .absolute { position: absolute; }
+.v11-lc .inset-0 { inset: 0; }
+.v11-lc .w-full { width: 100%; }
+.v11-lc .pointer-events-none { pointer-events: none; }
+
+.v11 .result-marker {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.v11 .result-crosshair,
+.v11 .result-dot {
+  position: absolute;
+  pointer-events: none;
+  left: var(--result-x);
+  transform: translateX(-50%);
+}
+
+.v11 .result-crosshair {
+  top: 84px;
+  height: 108px;
+  width: 1px;
+  background: linear-gradient(transparent, #13243a8c 25% 75%, transparent);
+}
+
+.v11 .result-dot {
+  top: var(--result-y);
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--result-ink);
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%);
+}
+
+.v11 .result-tooltip {
+  position: fixed;
+  z-index: 3;
+  max-width: min(240px, calc(100vw - 16px));
+  padding: 7px 10px 6px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #14103c14, 0 6px 18px #14103c1f;
+  color: #6b6788;
+  font-size: 12.5px;
+  line-height: 1.45;
+  pointer-events: none;
+}
+
+.v11 .result-tooltip strong {
+  color: #1a1040;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.v11 .result-tooltip-date {
+  margin-top: 1px;
+  color: #6f6c88;
+  font-size: 11px;
+}
+
+.v11 .result-reading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .v11-band-head { gap: 10px; }
+}
+
+@media (max-width: 710px) {
+  .v11 .v11-band-head { box-shadow: none; }
+}
