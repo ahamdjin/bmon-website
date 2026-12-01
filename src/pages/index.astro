@@ -1,0 +1,27 @@
+---
+import Site from '../layouts/Site.astro';
+import { capturedPage } from '../lib/captured-page';
+import homepage from '../../highlevel/index.html?raw';
+
+const { styles, body } = capturedPage(homepage, true);
+---
+
+<Site path="/" bodyId="bmon-top">
+  <Fragment slot="styles" set:html={styles} />
+  <noscript slot="styles"><style is:inline>.tab-content { display: block !important; }</style></noscript>
+  <Fragment set:html={body} />
+  <script is:inline src="/preview.js" defer></script>
+</Site>
+
+<style is:global>
+  a.hero-trial-button, a[class*="cbutton-"] { text-decoration: none; }
+
+  .bmon-reference-source {
+    width: min(1070px, calc(100% - 40px));
+    margin: 8px auto 0;
+    color: #485e74;
+    font: 400 .8rem/1.5 Poppins, system-ui, sans-serif;
+  }
+
+  .bmon-reference-source a { color: #195eaf; }
+</style>

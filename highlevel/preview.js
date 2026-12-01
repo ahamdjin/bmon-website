@@ -2,24 +2,55 @@ const officialPage = "https://www.gohighlevel.com/paid-ad-fb-3224a6";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const siteHeader = document.querySelector(".bmon-site-header");
+const navBrand = siteHeader.querySelector(".bmon-nav-brand");
 const navToggle = siteHeader.querySelector(".bmon-nav-toggle");
 const navPanel = siteHeader.querySelector(".bmon-primary-nav");
+const navLastLink = navPanel.querySelector(".bmon-nav-audit");
 const compactNav = window.matchMedia("(max-width: 710px)");
+const headerHero = document.querySelector("#section-slSlQ_qKfr");
+const headerAudit = document.querySelector("#row-NHQwqdv2ftvL");
+const navyHeaderSections = Array.from(document.querySelectorAll("#row-Ibcn78zmzr, #bmon-footer"));
 
 function updateHeader() {
-  siteHeader.classList.toggle("is-scrolled", window.scrollY > 8);
+  const headerHeight = siteHeader.offsetHeight;
+  const headerMiddle = headerHeight / 2;
+  const heroTop = headerHero.getBoundingClientRect().top;
+  const introHeight = parseFloat(headerHero.style.getPropertyValue("--hero-intro-height")) || 490;
+  const audit = headerAudit.getBoundingClientRect();
+  const overHero = heroTop <= headerMiddle && headerMiddle < heroTop + headerHeight + introHeight * .82;
+  const overAudit = audit.top <= headerMiddle && headerMiddle < audit.top + audit.height * .65;
+  const overNavy = navyHeaderSections.some((section) => {
+    const { top, bottom } = section.getBoundingClientRect();
+    return top <= headerMiddle && headerMiddle < bottom;
+  });
+
+  siteHeader.classList.toggle("is-over-dark", overHero || overAudit || overNavy);
 }
 
 function setNavOpen(open) {
   navToggle.setAttribute("aria-expanded", String(open));
+  navToggle.setAttribute("aria-label", open ? "Close menu" : "Menu");
   navPanel.inert = compactNav.matches && !open;
+  if (open) navPanel.scrollTop = 0;
 }
 
 navToggle.addEventListener("click", () => setNavOpen(navToggle.getAttribute("aria-expanded") !== "true"));
+navBrand.addEventListener("click", () => setNavOpen(false));
 siteHeader.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape" || navToggle.getAttribute("aria-expanded") !== "true") return;
-  setNavOpen(false);
-  navToggle.focus();
+  if (navToggle.getAttribute("aria-expanded") !== "true") return;
+  if (event.key === "Escape") {
+    setNavOpen(false);
+    navToggle.focus();
+  }
+  if (event.key === "Tab") {
+    if (event.shiftKey && document.activeElement === navBrand) {
+      event.preventDefault();
+      navLastLink.focus();
+    } else if (!event.shiftKey && document.activeElement === navLastLink) {
+      event.preventDefault();
+      navBrand.focus();
+    }
+  }
 });
 siteHeader.addEventListener("focusout", (event) => {
   if (event.relatedTarget && !siteHeader.contains(event.relatedTarget)) setNavOpen(false);
@@ -36,6 +67,7 @@ navPanel.addEventListener("click", (event) => {
 compactNav.addEventListener("change", () => setNavOpen(false));
 setNavOpen(false);
 window.addEventListener("scroll", updateHeader, { passive: true });
+window.addEventListener("resize", updateHeader);
 updateHeader();
 
 // The mobile header is 62px tall. Restore its trial link once the hero buttons pass behind it.
@@ -48,9 +80,43 @@ for (const trial of document.querySelectorAll("[data-official-trial]")) {
   trial.addEventListener("click", () => window.location.assign(officialPage));
 }
 
-document.querySelector("#cpra_button").addEventListener("click", () => {
-  window.location.assign("https://www.gohighlevel.com/privacy-policy");
-});
+const closingAuditForm = document.querySelector(".bmon-closing-audit-form");
+if (closingAuditForm) {
+  const websiteField = closingAuditForm.elements.namedItem("website");
+  websiteField.addEventListener("input", () => websiteField.setCustomValidity(""));
+  closingAuditForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const request = new FormData(closingAuditForm);
+    const enteredWebsite = request.get("website").trim();
+    const hasScheme = /^[a-z][a-z\d+.-]*:\/\//i.test(enteredWebsite);
+    let website;
+
+    try {
+      website = new URL(hasScheme ? enteredWebsite : `https://${enteredWebsite}`);
+    } catch {
+      website = null;
+    }
+
+    if (!website || !["https:", "http:"].includes(website.protocol) ||
+        !website.hostname.includes(".") || website.username || website.password) {
+      websiteField.setCustomValidity("Enter a website address, such as example.com.");
+      websiteField.reportValidity();
+      return;
+    }
+
+    const subject = "Free Website Audit Request";
+    const body = [
+      "Hi BMON, I’d like a free website audit.",
+      "",
+      `Website: ${website.href}`,
+      `Reply email: ${request.get("email").trim()}`,
+    ].join("\r\n");
+    const recipient = closingAuditForm.getAttribute("action");
+    document.getElementById("bmon-closing-audit-help").textContent =
+      "Send the draft from your email app to request your audit.";
+    window.location.href = `${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+}
 
 const featureTabs = Array.from(document.querySelectorAll('a[href^="#tab-"]'));
 const featurePanels = document.querySelectorAll(".tab-content");
@@ -73,19 +139,6 @@ featureTabs.forEach((tab, index) => {
   });
 });
 
-const hero = document.querySelector(".hero-bg");
-const stickyTrial = document.querySelector(".bottom-sticky");
-
-function updateStickyTrial() {
-  stickyTrial.classList.toggle("sticky", window.scrollY > hero.offsetHeight / 2);
-}
-
-if (hero && stickyTrial) {
-  window.addEventListener("scroll", updateStickyTrial, { passive: true });
-  window.addEventListener("resize", updateStickyTrial);
-  updateStickyTrial();
-}
-
 const pricingSwitch = document.querySelector("#hl-pt-checkbox");
 const monthlyPlans = document.querySelectorAll(".hl-pt-monthlyplan");
 const annualPlans = document.querySelectorAll(".hl-pt-annualplan");
@@ -95,8 +148,10 @@ function updatePricing() {
   annualPlans.forEach((plan) => { plan.style.display = pricingSwitch.checked ? "block" : "none"; });
 }
 
-pricingSwitch.addEventListener("change", updatePricing);
-updatePricing();
+if (pricingSwitch) {
+  pricingSwitch.addEventListener("change", updatePricing);
+  updatePricing();
+}
 
 const counters = Array.from(document.querySelectorAll(".number-counter-wrapper"));
 
@@ -105,7 +160,7 @@ function animateCounter(counter) {
   const total = counter.querySelector(".counter-value-spacer").textContent.trim();
   const number = /[\d.]+/;
   const end = Number(total.match(number)[0]);
-  const start = Number(value.textContent.match(number)[0]);
+  const start = Number((value.dataset.counterStart || value.textContent).match(number)[0]);
   const decimals = total.includes(".") ? 1 : 0;
 
   if (reducedMotion.matches) {
@@ -155,8 +210,9 @@ mobileCarousel.addEventListener("change", () => selectTestimonial(0));
 const reviewDialog = document.createElement("dialog");
 reviewDialog.className = "preview-review";
 reviewDialog.setAttribute("aria-labelledby", "preview-review-name");
-reviewDialog.innerHTML = '<button type="button" aria-label="Close testimonial">×</button><h2 id="preview-review-name"></h2><p></p>';
+reviewDialog.innerHTML = '<button type="button" aria-label="Close testimonial">×</button><h2 id="preview-review-name"></h2><p></p><a class="preview-review-source" target="_blank" rel="noopener noreferrer">Watch on HighLevel’s channel</a>';
 document.body.append(reviewDialog);
+const reviewSource = reviewDialog.querySelector(".preview-review-source");
 reviewDialog.querySelector("button").addEventListener("click", () => reviewDialog.close());
 reviewDialog.addEventListener("click", (event) => {
   if (event.target === reviewDialog) reviewDialog.close();
@@ -166,7 +222,8 @@ for (const button of document.querySelectorAll(".read-more-button")) {
   button.addEventListener("click", () => {
     const card = button.closest(".testimonial-grid-item");
     reviewDialog.querySelector("h2").textContent = card.querySelector(".profile-name").textContent.trim();
-    reviewDialog.querySelector("p").textContent = card.querySelector(".testimonial-content-text").textContent.trim();
+    reviewDialog.querySelector("p").textContent = button.dataset.storyDetails;
+    reviewSource.href = button.dataset.storyUrl;
     reviewDialog.showModal();
   });
 }
@@ -222,7 +279,9 @@ function fitResultsFrame() {
     const padding = parseFloat(layout.paddingTop) + parseFloat(layout.paddingBottom);
     const contentHeight = Math.ceil(band.getBoundingClientRect().height + padding);
     resultsFrame.style.setProperty("--results-content-height", contentHeight + "px");
-    resultsHero.style.setProperty("--hero-intro-height", heroIntro.getBoundingClientRect().height + "px");
+    const introHeight = heroIntro.getBoundingClientRect().height - parseFloat(getComputedStyle(heroIntro).paddingTop);
+    resultsHero.style.setProperty("--hero-intro-height", introHeight + "px");
+    updateHeader();
   };
   const observer = new ResizeObserver(resize);
   observer.observe(band);

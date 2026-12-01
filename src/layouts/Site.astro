@@ -1,0 +1,56 @@
+---
+import { metadata, searchIndexing, type PublicPath } from '../lib/site';
+
+interface Props {
+  path: PublicPath;
+  bodyClass?: string;
+  bodyId?: string;
+}
+
+const { path, bodyClass, bodyId } = Astro.props;
+const { title, description } = metadata[path];
+const canonical = new URL(path, Astro.site);
+const sharingImage = new URL('/media/bmon-search-visibility-poster.webp', Astro.site);
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': new URL('/#bmon', Astro.site).href,
+  name: 'BMON',
+  url: new URL('/', Astro.site).href,
+  logo: new URL('/brand/bmon-mark.png', Astro.site).href,
+  email: 'support@bmon.ai',
+  telephone: '+12138716004',
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{title}</title>
+    <meta name="description" content={description}>
+    <link rel="canonical" href={canonical.href}>
+    <meta name="robots" content={searchIndexing ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'}>
+    <meta property="og:site_name" content="BMON">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:url" content={canonical.href}>
+    <meta property="og:image" content={sharingImage.href}>
+    <meta property="og:image:width" content="1670">
+    <meta property="og:image:height" content="941">
+    <meta property="og:image:alt" content="BMON search visibility overview">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={title}>
+    <meta name="twitter:description" content={description}>
+    <meta name="twitter:image" content={sharingImage.href}>
+    <meta name="theme-color" content="#091a2d">
+    <link rel="icon" type="image/png" href="/brand/bmon-mark.png">
+    {path === '/' && <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />}
+    <slot name="styles" />
+  </head>
+  <body id={bodyId} class={bodyClass}>
+    <slot />
+  </body>
+</html>

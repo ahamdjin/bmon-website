@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BMON AI Visibility Audit Preview</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f4fafe;
+      color: #102743;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    img { display: block; max-width: 100%; height: auto; }
+
+    .audit-preview {
+      min-height: 100svh;
+      padding: clamp(20px, 4vw, 54px) clamp(16px, 4vw, 48px) 52px;
+      background: linear-gradient(180deg, #071824 5%, #0b2947 34%, #0b77b6 64%, #f4fafe 100%);
+    }
+
+    .ai-discovery {
+      width: min(100%, 826px);
+      margin: 0 auto;
+    }
+
+    .report {
+      width: min(100%, 743px);
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 14px 35px #07345326;
+    }
+
+    .report img { width: 100%; }
+
+    .cta-wrap { margin: 24px auto 0; text-align: center; }
+    .audit-cta {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 26px;
+      border-radius: 10px;
+      background: #123c66;
+      color: #fff;
+      font-weight: 720;
+      text-decoration: none;
+    }
+
+    .audit-cta:hover { background: #174e82; }
+    .audit-cta:focus-visible { outline: 3px solid #3185ed; outline-offset: 3px; }
+
+    .mobile-discovery,
+    .mobile-report { display: none; }
+
+    @media (max-width: 540px) {
+      .audit-preview { padding-top: 34px; }
+      .desktop-discovery,
+      .desktop-report { display: none; }
+
+      .mobile-discovery {
+        display: grid;
+        gap: 9px;
+        margin: 0 auto 24px;
+        max-width: 400px;
+      }
+
+      .mobile-question,
+      .mobile-result {
+        margin: 0;
+        padding: 11px 14px;
+        border-radius: 11px;
+        font-weight: 670;
+      }
+
+      .mobile-question {
+        border: 1px solid #82c2ef8c;
+        background: #103256;
+        color: #eef9ff;
+      }
+
+      .mobile-result {
+        margin-left: 16px;
+        background: #ddf5ff;
+        color: #153654;
+      }
+
+      .mobile-result + .mobile-result { margin-top: -1px; }
+      .mobile-label { color: #baebff; font-size: .8rem; font-weight: 660; }
+
+      .mobile-report {
+        display: block;
+        padding: 20px;
+      }
+
+      .mobile-report h1 { margin: 0 0 6px; font-size: 1.25rem; line-height: 1.18; }
+      .mobile-business { margin: 0 0 10px; color: #3d5269; font-size: .92rem; }
+
+      .mobile-status {
+        display: inline-block;
+        padding: 4px 8px;
+        border: 1px solid #ebc478;
+        border-radius: 999px;
+        background: #fff6e5;
+        color: #7d4a00;
+        font-size: .78rem;
+        font-weight: 700;
+      }
+
+      .mobile-findings { margin: 12px 0 0; }
+      .mobile-findings div { padding-top: 9px; border-top: 1px solid #e4edf5; }
+      .mobile-findings div + div { margin-top: 9px; }
+      .mobile-findings dt { font-size: .82rem; font-weight: 700; }
+      .mobile-findings dd { margin: 3px 0 0; color: #344a62; font-size: .88rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="audit-preview" aria-label="AI visibility audit preview">
+    <figure class="ai-discovery desktop-discovery">
+      <img src="ai-search-discovery.png" width="1920" height="819"
+        alt="Illustrative AI search for tile roof repair near Pasadena. The answer recommends Mesa Tile Roofing and Juniper Roof Repair.">
+    </figure>
+    <section class="mobile-discovery" aria-label="Illustrative AI search">
+      <p class="mobile-question">Who repairs tile roofs near Pasadena?</p>
+      <span class="mobile-label">Businesses AI found</span>
+      <p class="mobile-result">Mesa Tile Roofing</p>
+      <p class="mobile-result">Juniper Roof Repair</p>
+    </section>
+
+    <figure class="report desktop-report">
+      <img src="sample-ai-visibility-audit.png" width="2138" height="735"
+        alt="Sample AI Visibility Audit. Alder and Slate Roofing is a fictional business. It was not mentioned when asked who repairs tile roofs near Pasadena. Two other roofers appeared. First fix: publish a Pasadena tile roof repair page.">
+    </figure>
+    <section class="report mobile-report" aria-labelledby="sample-report-title">
+      <h1 id="sample-report-title">Sample AI Visibility Audit</h1>
+      <p class="mobile-business">Alder &amp; Slate Roofing · Fictional business</p>
+      <span class="mobile-status">Not mentioned</span>
+      <dl class="mobile-findings">
+        <div>
+          <dt>Question tested</dt>
+          <dd>Who repairs tile roofs near Pasadena?</dd>
+        </div>
+        <div>
+          <dt>What AI found</dt>
+          <dd>Two other roofers appeared.</dd>
+        </div>
+        <div>
+          <dt>First fix</dt>
+          <dd>Publish a Pasadena tile roof repair page.</dd>
+        </div>
+      </dl>
+    </section>
+    <p class="cta-wrap">
+      <a class="audit-cta" href="mailto:support@bmon.ai?subject=Free%20Website%20Audit%20Request&amp;body=Hi%20BMON%2C%20I%27d%20like%20a%20free%20website%20audit.%0A%0AMy%20website%3A%20">Free Audit</a>
+    </p>
+  </main>
+</body>
+</html>
