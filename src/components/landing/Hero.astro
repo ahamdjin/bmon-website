@@ -1,0 +1,22 @@
+---
+import ActionLink from './ActionLink.astro';
+import { localized, labels, type Landing } from '../../lib/landing';
+const {page, photo, category} = Astro.props as {page:Landing;photo?:string;category?:string};
+const t=labels[page.lang];
+const archives: Record<string, {file:string;alt:string;label:string;url:string}> = {
+  'industries/earthwork': {file:'earthwork-archive.webp',alt:'A steam shovel excavating the Livingstone Channel in Michigan',label:'Livingstone Channel',url:'https://www.loc.gov/resource/det.4a23436/'},
+  'industries/survey': {file:'survey-archive.webp',alt:'A survey crew with a transit at the Moyie River boundary',label:'Moyie River boundary survey',url:'https://www.loc.gov/pictures/item/2003652696/'},
+};
+const archive = archives[page.base];
+---
+<section class:list={['lp-hero',{'has-photo':photo}]}>
+  <div class="lp-hero-copy">
+    {category && <p class="lp-category">{category}</p>}
+    <h1>{page.title}</h1><p class="lp-intro">{page.intro}</p>
+    <ActionLink href={localized(page.lang,'calendar')}>{t.book}</ActionLink>
+  </div>
+  {photo && <div class="lp-image-frame">
+    <img src={archive ? '/media/industries/'+archive.file : photo} alt={archive?.alt ?? ''} width="622" height="312" fetchpriority="high"/>
+    {archive && <a class="lp-photo-credit" href={archive.url}>{archive.label} · Library of Congress</a>}
+  </div>}
+</section>

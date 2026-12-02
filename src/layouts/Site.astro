@@ -1,15 +1,9 @@
 ---
-import { metadata, searchIndexing, type PublicPath } from '../lib/site';
-
-interface Props {
-  path: PublicPath;
-  bodyClass?: string;
-  bodyId?: string;
-}
-
-const { path, bodyClass, bodyId } = Astro.props;
-const { title, description } = metadata[path];
-const canonical = new URL(path, Astro.site);
+import { searchIndexing } from '../lib/site';
+import { localized, alternateBase, type Locale } from '../lib/landing';
+interface Props { industry?:boolean; path: string; bodyClass?: string; bodyId?: string; title?: string; description?: string; lang?: Locale; base?: string; }
+const { path, bodyClass, bodyId, lang = 'en', base = '', title = 'Get Found by AI and Google | BMON', description = 'BMON helps local businesses get found, capture inquiries and follow up with new customers.' } = Astro.props;
+const canonical = new URL(({"/contact/":"/contactform/","/booking/":"/calendar/"} as Record<string,string>)[path] ?? path, Astro.site);
 const sharingImage = new URL('/media/bmon-search-visibility-poster.webp', Astro.site);
 const organization = {
   '@context': 'https://schema.org',
@@ -24,7 +18,7 @@ const organization = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang} {...(Astro.props.industry ? {class:"w-mod-js w-mod-ix w-mod-ix3", "data-wf-page":"69b9330c8b70142e4e5f7d13", "data-wf-site":"69b9330c8b70142e4e5f7d3c"} : {})}>
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -49,6 +43,7 @@ const organization = {
     <link rel="icon" type="image/png" href="/brand/bmon-mark.png">
     {path === '/' && <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />}
     <slot name="styles" />
+    <link rel="stylesheet" href="/site-chrome.css" />
   </head>
   <body id={bodyId} class={bodyClass}>
     <slot />

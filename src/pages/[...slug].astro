@@ -1,0 +1,19 @@
+---
+import IndustryPage from '../components/industry/IndustryPage.astro';
+import {publishedIndustries} from '../lib/industry-pages';
+import LandingPage from '../components/landing/LandingPage.astro';
+import {records,localized,type Locale,type Landing} from '../lib/landing';
+export async function getStaticPaths(){
+  const published = await publishedIndustries();
+  const industryPaths = new Set(published.map(entry=>entry.path));
+  const entries=records.filter(p=>!industryPaths.has(p.path) && !['/','/privacy-policy/','/contactform/'].includes(p.path)).map(page=>({path:page.path,page}));
+  const booking=records.find(p=>p.path==='/calendar/')!;
+  entries.push({path:'/booking/',page:booking});
+  const contact = records.find(page => page.base === 'contactform')!;
+  entries.push({path:'/trial/',page:{...contact,path:'/trial/',base:'trial',title:'14-day BMON trial',intro:'Request a 14-day BMON trial for your business.'}});
+  const landings = entries.map(({path,page})=>({params:{slug:path.slice(1,-1)},props:{path,page}}));
+  return [...landings, ...published.filter(entry=>!entry.path.startsWith('/industries/')).map(({path,page})=>({params:{slug:path.slice(1,-1)},props:{path,page}}))];
+}
+const {path,page}=Astro.props;
+---
+{'frontmatter' in page ? <IndustryPage {path} {page}/> : <LandingPage {path} {page}/>}

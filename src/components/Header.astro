@@ -1,0 +1,41 @@
+---
+import AuditDialog from './AuditDialog.astro';
+import { bookingWidget, industries } from '../lib/landing';
+const home = Astro.url.pathname === '/';
+---
+<a class="bmon-skip-link" href={home ? '#preview-container' : Astro.url.pathname.startsWith('/contact') ? '#main-content' : '#main'}>Skip to main content</a>
+<header class:list={['bmon-site-header', {'is-over-dark':home}]}>
+<div class="mast-row">
+  <a aria-label="BMON home" class="mast-brand" href="/"><img alt="" width="560" height="201" src="/brand/bmon-wordmark-tight.webp"/></a>
+  <a class="mast-trial mast-compact-trial" href="/trial/">Start free trial</a>
+  <button aria-controls="bmon-primary-nav" aria-expanded="false" aria-label="Open menu" class="mast-toggle" type="button"><span aria-hidden="true"></span></button>
+  <nav aria-label="Primary" class="mast-menu" id="bmon-primary-nav">
+    <div class="mast-pages">
+      <a href="/#section-KV9l4A2SzkI">Features</a>
+      <details class="mast-industries">
+        <summary>Industries <i aria-hidden="true"></i></summary>
+        <div class="mast-panel">
+          <div class="mast-directory"><p class="mast-panel-title">Explore industries</p>
+          <div class="mast-industry-links">{industries.map(([path,label])=><a href={'/'+path+'/'} aria-current={Astro.url.pathname === '/'+path+'/' ? 'page' : undefined}>{label}</a>)}</div></div>
+          <a class="mast-guide" href="/guides/earthwork-check-local-search/"><img src="/media/industries/earthwork.webp" alt="" loading="lazy"/><span>Can local builders find your crew?</span></a>
+        </div>
+      </details>
+      <a href="/#loudface-results">Results</a>
+      <a href="/#pricing">Pricing</a>
+      <a class="mast-mobile-only" href="/#section--AVdxnJd_uD">Success stories</a>
+      <a href="/contact/">Contact</a>
+    </div>
+    <div class="mast-actions">
+      <a class="mast-audit" href="/audit/">Free website audit</a>
+      <a class="mast-booking" href="/booking/">Book a walkthrough</a>
+      <a class="mast-trial" href="/trial/">Start free trial</a>
+    </div>
+  </nav>
+</div>
+</header>
+{Astro.url.pathname !== '/audit/' && <AuditDialog />}
+<dialog class="contact-calendar-dialog" aria-label="Book a BMON walkthrough" data-calendar-url={bookingWidget}>
+  <button type="button" aria-label="Close calendar">×</button>
+  <iframe title="Book a BMON walkthrough"></iframe>
+</dialog>
+<script is:inline src="/navigation.js" defer></script>

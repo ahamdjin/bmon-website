@@ -1,0 +1,15 @@
+---
+import type {Landing} from '../../lib/landing';
+import ProviderPanel from './ProviderPanel.astro';
+import ConversionStudio from './ConversionStudio.astro';
+const {page} = Astro.props as {page:Landing};
+const configuredTrial = process.env.BMON_TRIAL_URL;
+const secureTrial = configuredTrial?.startsWith('https://') ? configuredTrial : undefined;
+---
+{page.base === 'checkout' ? <section class="lp-conversion lp-wide-widget">
+  <div class="lp-conversion-intro"><p class="lp-category">{page.title}</p>
+    <h1>Choose your services.</h1>
+    <p class="lp-intro">Review the services, recurring prices, and order total in BMON’s secure checkout before you pay.</p>
+  </div>
+  <ProviderPanel lang={page.lang} checkout/>
+</section> : <ConversionStudio {page} {secureTrial}/>}

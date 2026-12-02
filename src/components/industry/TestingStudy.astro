@@ -1,0 +1,35 @@
+---
+import ActionLink from '../landing/ActionLink.astro';
+import IndustryAudit from '../landing/IndustryAudit.astro';
+---
+<article class="testing-study">
+  <header class="testing-opening">
+    <p class="trade-category">BMON for asbestos testing firms</p>
+    <h1>Be the firm they find before renovation starts.</h1>
+    <p>When a property owner searches for testing, help them see where you work and how to request a consultation. BMON brings the project details to your team so a qualified professional can review the request.</p>
+    <ActionLink href="#website-audit">Get my free website audit</ActionLink>
+  </header>
+  <section class="testing-calendar" aria-labelledby="testing-example">
+    <header><p class="testing-label">Example renovation inquiry</p><h2 id="testing-example">A kitchen remodel on the calendar.</h2></header>
+    <ol><li><time datetime="2027-09-08">Sep <strong>08</strong></time><div><h3>Owner contacts the testing firm</h3><blockquote>“We’re planning to replace the kitchen floor in our Pasadena duplex. We have no previous report. Could we speak with someone before the work begins?”</blockquote></div></li>
+    <li><time datetime="2027-09-22">Sep <strong>22</strong></time><div><h3>Owner’s planned renovation date</h3><p>The date helps the firm understand the owner’s timing. An appointment still needs to be discussed.</p></div></li></ol>
+  </section>
+  <section class="testing-review"><div><p class="testing-label">The professional handoff</p><h2>A request for advice, in the owner’s words.</h2><p>The office can check its service area and send the kitchen flooring request, proposed date and report history to its qualified professional.</p></div>
+    <div class="testing-report"><h3>Report status</h3><p><strong>No prior report supplied</strong></p><p>The next step is a consultation. The testing professional decides what assessment is appropriate and explains any findings directly to the owner.</p></div>
+  </section>
+  <aside class="testing-note"><p>If you suspect a material contains asbestos, leave it undisturbed and consult a qualified asbestos professional. <a href="https://www.epa.gov/asbestos/protect-your-family-exposures-asbestos">EPA guidance ↗</a></p></aside>
+  <IndustryAudit industry="Asbestos testing" heading="How does a consultation request reach your firm?" intro="We’ll email you what an owner sees when looking for your service area, which renovation details your consultation form misses, and the first website change we recommend."/>
+</article>
+<style is:inline>
+.testing-study{--test-ink:#302438;--test-rule:#d8cedd;color:var(--test-ink)}
+.testing-opening{max-width:850px;padding:clamp(24px,4.4vw,64px) 0 clamp(20px,3vw,42px)}
+.testing-study .trade-category,.testing-study .testing-label,.testing-calendar time{font:600 .79rem/1.45 ui-monospace,monospace;color:#65526e}
+.testing-opening h1{max-width:20ch;margin:12px 0 15px;font-size:clamp(2.65rem,5.25vw,5.2rem);line-height:1.03;letter-spacing:-.065em}
+.testing-opening>p:last-of-type{max-width:66ch}.testing-opening .lp-action{margin-top:18px}
+.testing-calendar{padding:clamp(18px,3.5vw,46px);background:#f3eff5;border-top:3px solid #614269}
+.testing-calendar h2,.testing-review h2{margin:6px 0 16px;max-width:22ch}.testing-calendar ol{display:grid;grid-template-columns:1.35fr 1fr;gap:6%;list-style:none;padding:0;margin:22px 0 0}
+.testing-calendar li{border-top:1px solid #a797ae;padding-top:16px;display:grid;grid-template-columns:52px 1fr;gap:14px}.testing-calendar time{color:#604067;text-transform:uppercase;line-height:1.15}.testing-calendar time strong{display:block;font:500 2.25rem/1 Georgia,serif;color:#38233e}
+.testing-calendar h3{font-size:1.02rem;margin-bottom:9px}.testing-calendar blockquote{margin:0;font:500 clamp(1.16rem,1.8vw,1.65rem)/1.35 Georgia,serif}.testing-calendar li p{line-height:1.5}
+.testing-review{display:grid;grid-template-columns:1fr .87fr;gap:9%;align-items:start;padding:clamp(32px,5vw,66px) 0 22px}.testing-report{border-left:3px solid #b59fbe;padding-left:20px}.testing-report h3{font-size:.9rem}.testing-report p{margin-top:9px;line-height:1.55}.testing-note{margin:0 0 38px;max-width:80ch}.testing-note p{font-size:.94rem}.testing-note a{color:#654071;text-underline-offset:3px}
+@media(max-width:720px){.testing-calendar ol,.testing-review{grid-template-columns:1fr;gap:18px}.testing-calendar li{grid-template-columns:39px 1fr;gap:10px}.testing-opening h1{font-size:clamp(2.5rem,10vw,3.7rem)}}
+</style>

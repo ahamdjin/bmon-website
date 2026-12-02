@@ -1,0 +1,16 @@
+---
+import type {StorySection} from '../../lib/landing';
+const {id, section, faq=false, portfolio=false} = Astro.props as {id?:string;section:StorySection; faq?:boolean;portfolio?:boolean};
+---
+<section {id} class:list={['lp-section',{'work-section':section.title==='Our Work'}]}>
+  <h2>{section.title}</h2>
+  {(portfolio ? section.lead.slice(0,1) : section.lead).map(text=><p class="lp-lead">{text}</p>)}
+  {section.points.length>0 && <ul class="lp-list">{section.points.map(text=><li>{text}</li>)}</ul>}
+  {faq ? <div class="lp-questions">{section.cards.map(c=><details><summary>{c.title}</summary><p>{c.text}</p></details>)}</div> :
+    section.cards.length>0 && <div class="lp-card-grid">{section.cards.map((c,i)=><article>{section.title==='Our Work' && i<4 && <img class="lp-work-image" src={'/media/features/'+['capture-leads','answer-calls','get-found','earn-reviews'][i]+'.webp'} alt="" loading="lazy" width="520" height="325"/>}<h3>{c.title}</h3>{c.text && <p>{c.text}</p>}{c.points.length>0 && <ul>{c.points.map(t=><li>{t}</li>)}</ul>}</article>)}</div>}
+  {portfolio && <>
+    <div class="trade-portfolio">{[1,2].map((n)=><figure><img width="460" height="300" src={'/media/industries/practice-site-'+n+'.webp'} alt={section.lead[2*n-1]+' website'} loading="lazy"/><figcaption><strong>{section.lead[2*n-1]}</strong>{section.lead[2*n]}</figcaption></figure>)}</div>
+    <dl class="trade-metrics">{[5,7,9].map(i=><div><dt>{section.lead[i+1]}</dt><dd>{section.lead[i]}</dd></div>)}</dl>
+    <figure class="trade-quote"><blockquote>{section.lead[11]}</blockquote><figcaption>{section.lead.slice(12).join(' · ')}</figcaption></figure>
+  </>}
+</section>

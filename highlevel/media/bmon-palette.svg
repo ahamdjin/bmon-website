@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="violet-ink" color-interpolation-filters="sRGB">
+    <!-- Blue and cyan artwork carry more blue than red. Keep other hues and alpha intact. -->
+    <feColorMatrix in="SourceGraphic" type="matrix" result="blueMask" values="
+      0 0 0 0 0
+      0 0 0 0 0
+      0 0 0 0 0
+      -6 0 6 0 0"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" result="violet" values="
+      .48 .30 .22 0 0
+      .68 .32 0 0 0
+      0 .05 .95 0 0
+      0 0 0 1 0"/>
+    <feComposite in="violet" in2="blueMask" operator="in" result="tint"/>
+    <feComposite in="tint" in2="SourceGraphic" operator="atop"/>
+  </filter>
+</svg>

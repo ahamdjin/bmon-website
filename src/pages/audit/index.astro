@@ -1,0 +1,36 @@
+---
+import ActionLink from '../../components/ui/ActionLink.astro';
+import Site from '../../layouts/Site.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import AuditSections from '../../components/audit/AuditSections.astro';
+import AuditPreview from '../../components/audit/AuditPreview.astro';
+import AuditDialog from '../../components/AuditDialog.astro';
+import WebsiteAuditWidget from '../../components/WebsiteAuditWidget.astro';
+import './report-template.css';
+import './report-surfaces.css';
+---
+<Site path="/audit/" title="Free Website Audit | BMON" description="Check your website health, local listings, and AI search visibility in one free BMON marketing report.">
+  <link slot="styles" rel="stylesheet" href="/preview.css" />
+  <Header/>
+  <main id="main" class="report-template">
+    <section class="audit-intro" aria-labelledby="audit-title">
+      <div class="audit-intro-grid">
+        <div class="audit-intro-copy">
+          <h1 id="audit-title">Can customers <em>find you online?</em></h1>
+          <p>Enter your business details below for a free website audit. See where your business appears online and what you can fix to help customers find you.</p>
+          <ActionLink href="#report-preview" variant="secondary">See an example report</ActionLink>
+        </div>
+        <div class="audit-entry" id="audit-form"><WebsiteAuditWidget hero /></div>
+        <figure class="audit-storefront">
+          <img src="/media/audit/tool-illustrations/storefront-audit.webp" width="820" height="615" alt="A magnifying glass over a shop in a browser window." />
+          <figcaption>For example, an old address in a business listing can send a customer to the wrong place.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="audit-example"><AuditPreview/></div>
+    <AuditSections/>
+  </main>
+  <AuditDialog/>
+  <Footer showAudit={false}/>
+</Site>

@@ -1,0 +1,50 @@
+---
+const {id, hero = false} = Astro.props as {id?:string; hero?:boolean};
+const controls = `
+  body [data-widget-container] form :is(input:not([type=radio],[type=checkbox],[type=hidden]),select,textarea) {
+    background-color:#fff!important;
+    border:1px solid #89748f!important;
+    color:#302136!important;
+  }
+  body [data-widget-container] form input::placeholder {color:#685d6c!important;opacity:1}
+  body [data-widget-container] form :is(input,select,textarea):focus-visible {outline:3px solid #65327b;outline-offset:2px}
+  body [data-widget-container] form [aria-invalid=true] {border-color:#a52648!important}
+  body [data-widget-container] input[type=radio] {accent-color:#65327b}
+  body [data-widget-container] form button[type=submit] {background-color:#603074!important;color:white!important;font-weight:650!important}
+  body [data-widget-container] form button[type=submit]:hover {background-color:#4a235c!important}
+`;
+const heroStyles = hero ? 'body [data-widget-container] form button[type=submit]{border-radius:999px!important}' : '';
+const embed = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;background:transparent}body{display:flow-root;font:16px system-ui}body [data-widget-container] :is(p,label,input,button,select){font-family:system-ui,sans-serif!important}body [data-widget-container] .mx-auto.flex.flex-col{width:100%!important;max-width:100%!important;padding:12px 4px!important}body form.mx-auto{max-width:none!important}body [data-widget-container] input:not([type=radio]),body [data-widget-container] select{min-height:44px;border-radius:9px!important}body [data-widget-container] form button[type=submit]{min-height:46px}body [data-widget-container] form input:focus-visible{outline:2px solid #88499b;outline-offset:1px}body [data-widget-container] .text-center.text-base{font-weight:600!important;color:#39243e!important} @media(min-width:420px){form{display:flow-root}form>div:has(>input#first_name),form>div:has(>input#last_name){float:left;width:calc(50% - 6px)}form>div:has(>input#first_name){margin-right:12px}form>div:has(>input#last_name)+*{clear:both}}${controls}${heroStyles}</style></head><body><script src="https://services.leadconnectorhq.com/prospecting/client/widget-embed.js" data-widget-id="6b106be99de676e5a1175469"><\/script></body></html>`;
+---
+<bmon-audit-widget id={id} tabindex="-1">
+  <iframe title="Request your free BMON website audit" srcdoc={embed} loading="lazy"></iframe>
+</bmon-audit-widget>
+<script>
+  class AuditWidget extends HTMLElement {
+    connectedCallback() {
+      const frame = this.querySelector('iframe')!;
+      const setup = () => {
+        const body = frame.contentDocument?.body;
+        if (!body) return;
+        this.observer?.disconnect();
+        this.observer = new ResizeObserver(() => {
+          const height = Math.ceil(body.getBoundingClientRect().height);
+          if (height) frame.style.height = height + 'px';
+        });
+        this.observer.observe(body);
+        body.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && !event.defaultPrevented) this.closest('dialog')?.close();
+        });
+      };
+      frame.onload = setup;
+      setup();
+    }
+    observer?: ResizeObserver;
+    disconnectedCallback() { this.observer?.disconnect(); }
+  }
+  if (!customElements.get('bmon-audit-widget')) customElements.define('bmon-audit-widget', AuditWidget);
+</script>
+<style>
+bmon-audit-widget {display:block;width:100%;min-width:0;scroll-margin-top:90px}
+iframe {display:block;width:100%;height:720px;border:0;background:transparent;border-radius:12px}
+</style>

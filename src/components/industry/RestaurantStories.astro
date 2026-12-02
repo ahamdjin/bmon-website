@@ -1,0 +1,66 @@
+---
+const art = import.meta.glob<string>('../../../design-references/restaurant-funnel/asset-library/visuals/restaurant-story-*.svg', { eager: true, import: 'default', query: '?url' });
+const restaurantStories = [
+  ['Pizza night, ordered direct.', 'Give diners a pickup link on the menu they just found.'],
+  ['The next coffee run.', 'Invite morning regulars back with a timely follow-up.'],
+  ['Dinner for the whole family.', 'Put family meal options a tap away from search.'],
+  ['Ready for the lunch rush.', 'Show nearby diners the lunch menu and pickup hours.'],
+  ['Tacos to go.', 'Take guests from a local recommendation to your ordering page.'],
+  ['A catering request comes in.', 'Capture the headcount and event date while the guest is interested.'],
+  ['A reason to return.', 'Send opted-in guests a link to order their favorite again.'],
+  ['From a tray to a booking.', 'Follow up on a catering quote with a clear way to confirm.'],
+  ['Found around the corner.', 'Keep your address and opening hours consistent across listings.'],
+  ['One order for the office.', 'Help the lunch organizer find your group menu.'],
+  ['From search to the menu.', 'Give guests a menu they can read on their phones.'],
+  ['Weekend pickup, sorted.', 'Put your pickup link beside the dishes guests want.'],
+  ['A table for two.', 'Make reservations easy to find from your restaurant listing.'],
+  ['Delivery from your kitchen.', 'Point hungry guests to your preferred delivery checkout.'],
+  ['Dinner plans, made.', 'Help diners find your evening hours and order ahead.'],
+  ['Back for another visit.', 'Reconnect with past guests when it’s time to plan dinner.'],
+];
+interface Story { title:string; detail:string; labels:[string,string,string,string] }
+interface Props { heading?:string; id?:string; cards?:Story[] }
+const {heading='Turn local searches into tables and orders.', id='restaurant-stories-heading', cards} = Astro.props;
+const originals = import.meta.glob<string>('../../../design-references/restaurant-funnel/asset-library/visuals/restaurant-story-*.svg', { eager:true, import:'default', query:'?raw' });
+const escapeText = (value:string) => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const stories = (cards ?? restaurantStories.map(([title,detail])=>({title,detail}))).map((story,i)=>{
+  const key = `../../../design-references/restaurant-funnel/asset-library/visuals/restaurant-story-${i+1}.svg`;
+  if (!cards) return {...story, image:art[key]};
+  const labels = cards[i].labels;
+  let j=0;
+  const svg = originals[key].replace(/(<text\b[^>]*>)[^<]*(<\/text>)/g,(_,start,end)=>start+escapeText(labels[j++])+end)
+    .replace(/<title>.*?<\/title>/,'<title>'+escapeText(labels[1])+'</title>')
+    .replace(/<desc>.*?<\/desc>/,'<desc>'+escapeText(story.detail)+'</desc>');
+  if(j!==labels.length) throw new Error('Story chart label count differs from original: '+key);
+  return {...story,image:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)};
+});
+---
+<section class="section-stories bmon-restaurant-stories" aria-labelledby={id}>
+  <div class="container-large"><div class="stories-wrap">
+    <h2 class="h3" id={id}>{heading}</h2>
+    <div class="storis-list-wrap w-dyn-list">
+      <div class="stories-list w-dyn-items" id="grow-cards" role="list">
+        {stories.map(({title,detail,image}) => (
+          <div class="stories-list_card w-dyn-item" role="listitem">
+            <article class="stories-list_item">
+              <img class="bmon-story-art" src={image} alt="" width="320" height="400" decoding="async"/>
+              <div class="stories-item_content"><h3 class="h4">{title}</h3><p class="body-s">{detail}</p></div>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div></div>
+</section>
+<style is:global>
+  .bmon-restaurant-stories .stories-list_item { display:block; isolation:isolate; background:#eee3ef }
+  .bmon-story-art { display:block;width:100%;height:100%;object-fit:cover;transform:translateY(-12%); }
+  .bmon-restaurant-stories .stories-item_content { padding-top:23%;background:linear-gradient(transparent,#38233d 47%,#2e1c33);color:white }
+  .bmon-restaurant-stories .body-s { color:#f0e4f4;margin-top:.6em;max-width:30ch }
+  .bmon-restaurant-stories #grow-cards { width:max-content }
+  @media (prefers-reduced-motion: reduce) {
+    .bmon-restaurant-stories #grow-cards { animation:none }
+    .bmon-restaurant-stories .storis-list-wrap { overflow-x:auto }
+    .bmon-restaurant-stories [aria-hidden="true"] { display:none }
+  }
+</style>

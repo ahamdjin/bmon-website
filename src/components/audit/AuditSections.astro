@@ -1,0 +1,87 @@
+---
+import './pagelyt/sections.css';
+import { ownerGuides } from '../../data/owner-guides';
+const sections = import.meta.glob<string>('./pagelyt/[0-9]*.html', {eager:true, query:'?raw', import:'default'});
+---
+<div class="audit-sections">
+  {Object.keys(sections).sort().map(path => path.endsWith('/13-guides.html') ? (
+    <section class="sec ice" id="guides" aria-labelledby="guide-title"><div class="container">
+      <div class="head-center"><h2 class="title" id="guide-title">Website guides for business owners</h2>
+      <p class="lead">Choose the question you want to work on today.</p></div>
+      <div class="audit-process">{ownerGuides.map(guide => <article>
+        <a href={`/guides/${guide.slug}/`}><img class="tool-illustration" src={`/media/audit/tool-illustrations/${guide.image}.webp`} width="314" height="314" loading="lazy" alt=""/><h3>{guide.title}</h3></a>
+        <p>{guide.description}</p></article>)}</div>
+    </div></section>
+  ) : <Fragment set:html={sections[path]}/>)}
+</div>
+<script>
+  import checks from './pagelyt/checks.json';
+  const root = document.querySelector('.audit-sections')!;
+  const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('.hc-tab'));
+  const panel = root.querySelector<HTMLElement>('#hc-panel')!;
+  for (const [index, tab] of tabs.entries()) {
+    tab.addEventListener('click', () => {
+      const slug = tab.id.slice(7) as keyof typeof checks;
+      const data = checks[slug];
+      const name = tab.querySelector('.hc-tab-name')!.textContent!;
+      for (const t of tabs) {
+        t.setAttribute('aria-selected', String(t === tab));
+        t.classList.toggle('on', t === tab);
+        t.tabIndex = t === tab ? 0 : -1;
+      }
+      panel.setAttribute('aria-labelledby',tab.id);
+      for (const key of ['--c1','--c2']) panel.style.setProperty(key,tab.style.getPropertyValue(key));
+      panel.querySelector('.hc-h')!.replaceChildren(tab.firstElementChild!.cloneNode(true),name);
+      panel.querySelector('.hc-lead')!.textContent = data.lead;
+      panel.querySelector('.hc-list')!.replaceChildren(...data.checks.map(text => {
+        const li=document.createElement('li');const tick=document.createElement('span');
+        tick.textContent='✓';tick.setAttribute('aria-hidden','true');li.append(tick,text);return li;
+      }));
+      const link=panel.querySelector<HTMLAnchorElement>('.hc-more')!;
+      link.href='https://pagelyt.dev/features/'+slug;
+      link.firstElementChild!.textContent='More on '+name;
+      panel.querySelector('.hc-viz')!.setAttribute('aria-label','Sample '+name+' result');
+      panel.querySelector<HTMLElement>('.hc-ring')!.style.setProperty('--v',String(data.score));
+      panel.querySelector('.hc-ring b')!.textContent=String(data.score);
+      panel.querySelector('.hc-stat')!.textContent=data.stat;
+      panel.querySelector('.hc-find')!.textContent=data.finding;
+    });
+    tab.addEventListener('keydown',event=>{
+      const next = {ArrowRight:index+1,ArrowLeft:index-1,ArrowUp:index-1,ArrowDown:index+1,Home:0,End:tabs.length-1}[event.key];
+      if(next===undefined)return;
+      event.preventDefault();const target=tabs[(next+tabs.length)%tabs.length];target.click();target.focus();
+    });
+  }
+  root.querySelectorAll('.tf-chips button').forEach(button => button.addEventListener('click',()=>{
+    const filter=Array.from(button.classList).find(c=>c.startsWith('tc-'));
+    root.querySelectorAll('.tf-chips button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    root.querySelectorAll<HTMLElement>('.tf-feat > li').forEach(li=>li.hidden=!!filter&&!li.querySelector('.'+filter));
+  }));
+  root.querySelectorAll('.gcar-nav button').forEach((btn,i)=>btn.addEventListener('click',()=>{
+    const track=root.querySelector('.gcar-track')!;
+    track.scrollBy({left:(i?1:-1)*track.clientWidth,behavior:'smooth'});
+  }));
+  const stack=root.querySelector('.bs-cards')!;
+  const cards=Array.from(stack.children);
+  let fixed=0;
+  const mark=root.querySelector<HTMLButtonElement>('.bs-btn')!;
+  mark.addEventListener('click',()=>{
+    fixed=(fixed+1)%(cards.length+1);
+    cards.forEach((card,i)=>{
+      (card as HTMLElement).hidden=i<fixed;
+      (card as HTMLElement).style.setProperty('--d',String(i-fixed));
+      card.setAttribute('aria-hidden',String(i!==fixed));
+    });
+    mark.previousElementSibling!.textContent=(cards.length-fixed)+' to fix';
+    mark.textContent=fixed===cards.length?'Reset':'Mark fixed';
+  });
+  mark.previousElementSibling!.textContent=cards.length+' to fix';
+  root.querySelectorAll('button.btn').forEach(button=>button.addEventListener('click',()=>{
+    document.getElementById('audit-form')?.scrollIntoView();
+    document.querySelector<HTMLElement>('#audit-form bmon-audit-widget')?.focus({preventScroll:true});
+  }));
+</script>
+<style is:global>
+.audit-sections{--font-body:system-ui;--font-display:system-ui;text-align:left;overflow:clip}
+.audit-sections [hidden]{display:none!important}
+</style>

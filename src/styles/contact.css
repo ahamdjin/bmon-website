@@ -1,0 +1,24 @@
+.contact-inquiry{display:grid;grid-template-columns:1fr minmax(0,1.15fr);gap:clamp(32px,7vw,104px);align-items:start;width:min(1120px,calc(100% - 48px));margin:auto;padding-block:clamp(52px,8vw,112px);color:#20162d}
+.contact-inquiry h2{font-size:clamp(34px,4vw,64px);line-height:1.05;letter-spacing:-.05em;font-weight:600}
+.contact-inquiry p{max-width:38ch;margin-top:16px;color:#62596c}
+.contact-inquiry form{display:grid;gap:18px;padding:clamp(22px,4vw,40px);border:1px solid #ded9e3;border-radius:18px}
+.contact-inquiry form h2{font-size:24px;letter-spacing:-.03em}
+.contact-inquiry label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.contact-inquiry input,.contact-inquiry textarea{width:100%;border:1px solid #c8c0cd;border-radius:7px;padding:10px 12px;background:white;font:inherit;font-size:16px}
+.contact-inquiry .lp-input-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact-inquiry button{justify-self:start;border-radius:99px;padding:12px 24px;color:white;background:#251638;cursor:pointer;font-weight:600}
+.contact-inquiry .lp-status:empty{display:none}
+.contact-art{aspect-ratio:5/6;display:grid;place-items:center;overflow:hidden;border-radius:10px;padding:10%;background:#e8e4eb;color:#271c30}
+.contact-art>div{width:100%;display:grid;gap:12px;background:#fffc;border:1px solid white;border-radius:10px;padding:16px 12px;box-shadow:0 6px 16px #41204a15}
+.contact-art small,.site-peek small{font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+.contact-art b{font-size:clamp(14px,1.45vw,21px);letter-spacing:-.04em;line-height:1.12}
+.contact-art span,.site-peek span{font-size:12px;color:#625268}
+.art-search{background:repeating-linear-gradient(35deg,transparent 0 22px,#fff9 23px 27px),#d8e3d9}
+.art-inquiry{background:linear-gradient(146deg,#f6eacb,#d6c7a4)}
+.art-chat{background:linear-gradient(145deg,#dac7e8,#ae94c3)}
+.art-chat>div{border-bottom-left-radius:0}
+.art-follow{background:repeating-linear-gradient(0deg,#dddce9 0 23px,#f3f3fa 24px 25px)}
+.site-peek{display:grid;gap:5px;margin:8px;padding:14px;text-align:left;background:#f5f1f9;border-radius:8px}
+.site-peek b{font-size:11px;color:#69417f}
+.ct .v11-closing{background:radial-gradient(ellipse at 80% 100%,#774d95,transparent 62%),linear-gradient(135deg,#20132b,#432550)}
+@media(max-width:740px){.contact-inquiry{grid-template-columns:1fr}.contact-inquiry .lp-input-pair{grid-template-columns:1fr}.contact-art>div{padding:12px 8px}}

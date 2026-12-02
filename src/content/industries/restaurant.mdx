@@ -1,0 +1,86 @@
+---
+title: Restaurant Marketing and Direct Orders | BMON
+description: Help nearby diners find your restaurant, order directly, and come back.
+hero:
+  label: BMON for restaurants
+  lead: Help hungry diners
+  focus: find your restaurant.
+  rotate: [book a table., order directly., come back again.]
+  poster: /media/industries/bmon-restaurants/hero-audit-poster.webp
+  video: /media/industries/bmon-restaurants/hero-audit-loop.mp4
+  alt: Example BMON audit of a restaurant’s search visibility, nearby competitors and booking links
+---
+
+import Stories from '../../components/industry/RestaurantStories.astro';
+import Reviews from '../../components/industry/RestaurantReviews.astro';
+import Ordering from '../../components/industry/RestaurantOrdering.astro';
+import OwnerStories from '../../components/industry/RestaurantOwnerStories.astro';
+import Guides from '../../components/industry/RestaurantGuides.astro';
+import SalesPhone from '../../components/industry/RestaurantSalesPhone.astro';
+
+<Stories />
+<Features lead="With BMON, help diners find you," focus="order direct, and come back." panels={[
+  {tab:'Get discovered', label:'Local search and AI', text:'Help nearby diners find your menu when they ask where to eat.', poster:'/media/industries/bmon-restaurants/features/Discovery.webp', video:'/media/industries/bmon-restaurants/features/Discovery.mp4', duration:380/60, alt:'A nearby search finds the restaurant menu.'},
+  {tab:'Take direct orders', label:'Your ordering link', text:'Give hungry guests a direct path from your menu to checkout.', poster:'/media/industries/bmon-restaurants/features/Order.webp', video:'/media/industries/bmon-restaurants/features/Order.mp4', duration:578/60, alt:'Illustrated menu items are added to a direct order.'},
+  {tab:'Bring guests back', label:'Guest follow-up', text:'Invite past guests to book another table with a timely message.', poster:'/media/industries/bmon-restaurants/features/Follow.webp', video:'/media/industries/bmon-restaurants/features/Follow.mp4', duration:149/24, alt:'A follow-up message leads to a return booking.'},
+  {tab:'Reward regulars', label:'Guest rewards', text:'Give regulars a reason to order again with a reward they can use.', poster:'/media/industries/bmon-restaurants/features/Rewards.webp', alt:'An illustrated restaurant app shows progress toward a lunch reward.'}
+]} />
+<Reviews />
+<Ordering />
+<OwnerStories />
+
+<Beliefs heading="3 beliefs that guide our work with restaurants" beliefs={[
+  {title:'Your reputation should travel beyond the block.', text:'A regular knows you make great pizza. Someone asking Google or an AI assistant where to eat should be able to find you, too. We start with the details that help people choose you: your menu, location, hours, and guest reviews.'},
+  {title:'A busy dining room still needs someone on the phone.', text:'When the host is seating guests, a caller may just want to know if you have a table for six. We build AI into the front desk so routine questions get answered and your team can handle requests that need a person.'},
+  {title:'The guest relationship belongs to you.', text:'When someone orders from your own site, they know where to come back. Give them a direct link to their next meal and let guests who opt in hear from your restaurant again.'}
+]} />
+
+export const guides = [
+  {
+    "id": "local-search",
+    "title": "Can nearby diners find your restaurant?",
+    "steps": [
+      [
+        "Search like a guest.",
+        "On your phone, search for your cuisine and neighborhood. Open your listing and check the address, map pin, and hours, including holiday hours."
+      ],
+      [
+        "Follow the menu link.",
+        "Start from the search result. Check that it opens your current menu and that dishes and prices are readable on a phone."
+      ],
+      [
+        "Check the next step.",
+        "Tap the phone number and reservation link. Make sure each reaches the right location."
+      ]
+    ],
+    "intro": "Start where a hungry guest would start. Choose one dish you actually serve and follow the search result all the way to a menu or reservation.",
+    "example": "A guest searching for lunch on Saturday should land on the Saturday menu for the right location. If the listing points to a dinner PDF, send the listing manager both links and ask for the lunch menu to be a tap away."
+  },
+  {
+    "id": "direct-orders",
+    "title": "Try your own pickup experience",
+    "image": "/industries/restaurant/The AI Platform for Restaurants _ Owner_files/69b9330c8b70142e4e5f865f_guide-3 (1).jpg",
+    "steps": [
+      [
+        "Start at your homepage.",
+        "Open it on your phone as a first-time guest. Look for the pickup button before you start scrolling."
+      ],
+      [
+        "Build a real order.",
+        "Choose a popular dish and a modifier. Check when the guest first sees the total, pickup address, and earliest available time."
+      ],
+      [
+        "Read the confirmation.",
+        "Place a test order with your staff. Compare the time and instructions the guest receives with the ticket that reaches the kitchen."
+      ]
+    ],
+    "intro": "Walk through one pickup order with the person who handles tickets. Check both sides of the counter before you invite guests to use the link.",
+    "example": "Choose one dish with a modifier. The dish, modifier, price and pickup time should agree on the checkout screen, guest confirmation and kitchen ticket. Coordinate any test purchase or cancellation with staff."
+  }
+];
+
+<Guides industry="restaurant" guides={guides} />
+
+<Closing title="Grow your restaurant with more first orders and more regulars." description="Get a free website audit to see where nearby diners find you, how easily they can order, and what brings them back.">
+  <SalesPhone />
+</Closing>

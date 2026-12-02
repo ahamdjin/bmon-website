@@ -1,0 +1,83 @@
+---
+import restaurant from '../../data/landing/industries_restaurant.json';
+const media = '/media/industries/bmon-restaurants/owner-stories/';
+const defaults = {
+  'Marco Bianchi': { title:'A reservation after closing time', metric:'2 AM', label:'After-hours bookings', image:media+'reservation.svg', alt:'A Trattoria Luna reservation ticket recorded at 2 AM.' },
+  'Daniela Cruz': { title:'More guests leaving reviews', metric:'4.1 → 4.8', label:'Google rating in two months', image:media+'reviews.svg', alt:'Two rating cards show the change from 4.1 to 4.8.' },
+  'Tony Park': { title:'Takeout orders placed directly', metric:'20%', label:'Delivery app fee avoided on direct orders', image:media+'direct-order.svg', alt:'A Seoul Bowl Co. takeout bag and direct pickup receipt with no delivery app fee.' },
+};
+const {reviews=restaurant.reviews, details=defaults, audience='restaurant owners'} = Astro.props;
+---
+<section class="section-testimonials bmon-owner-stories" data-section-overlap="" aria-labelledby="restaurant-owner-stories">
+  <div class="container-large"><div class="testimonials-wrap">
+    <div class="testimonials-head">
+      <h2 class="h3" id="restaurant-owner-stories">In the words of <span class="text-color-muted">{audience}</span></h2>
+      <div class="story-arrows">
+        <button aria-label="Previous client story" aria-controls="restaurant-story-track" data-direction="-1">←</button>
+        <button aria-label="Next client story" aria-controls="restaurant-story-track" data-direction="1">→</button>
+      </div>
+    </div>
+    <div class="story-track" id="restaurant-story-track" tabindex="0" aria-label="Client stories" role="group">
+      {reviews.map(review => {
+        const story = details[review.name];
+        return <article class="story">
+          <div class="story-copy">
+            <h3>{story.title}</h3>
+            <blockquote>“{review.quote}”</blockquote>
+            <div class="author"><img src={review.photo} alt="" width="40" height="40" loading="lazy"/><div><strong>{review.name}</strong><span>{review.role}</span></div></div>
+            <div class="outcome"><strong>{story.metric}</strong><span>{story.label}</span></div>
+          </div>
+          <div class="illustration"><img src={story.image} alt={story.alt} loading="lazy"/></div>
+        </article>
+      })}
+    </div>
+  </div></div>
+</section>
+<script>
+  const track=document.querySelector<HTMLElement>('#restaurant-story-track');
+  if(track){
+    const cards=Array.from(track.children) as HTMLElement[];
+    const buttons=document.querySelectorAll<HTMLButtonElement>('.story-arrows button');
+    function current(){return cards.reduce((best,card,i)=>Math.abs(card.offsetLeft-track.scrollLeft)<Math.abs(cards[best].offsetLeft-track.scrollLeft)?i:best,0)}
+    function update(){buttons[0].disabled=current()===0;buttons[1].disabled=current()===cards.length-1}
+    buttons.forEach(button=>button.addEventListener('click',()=>{
+      const next=cards[current()+Number(button.dataset.direction)];
+      if(next)track.scrollTo({left:next.offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+    }));
+    track.addEventListener('scroll',update,{passive:true});
+    new ResizeObserver(update).observe(track);
+    update();
+  }
+</script>
+<style>
+.bmon-owner-stories {background:#fbf8fb;color:#281a2c}
+.testimonials-head {gap:1rem}
+.story-arrows {display:flex;gap:8px}
+.story-arrows button {border:1px solid #765e7e;background:transparent;color:#39223e;border-radius:50%;width:44px;height:44px;font:22px/1 system-ui;cursor:pointer}
+.story-arrows button:disabled {opacity:.38;cursor:default}
+.story-track {position:relative;display:flex;gap:1em;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.story {display:grid;grid-template-columns:1fr 1fr;min-width:100%;scroll-snap-align:start;border-radius:1.6em;overflow:hidden;background:white;border:1px solid #eadfec}
+.story-copy {padding:clamp(22px,3.5vw,58px);display:flex;flex-flow:column;align-items:flex-start;gap:1em}
+.story h3 {font-size:clamp(21px,2.4vw,40px);line-height:1.1;letter-spacing:-.035em}
+.story blockquote {border:0;padding:0;margin:0;font-size:clamp(16px,1.45vw,23px);line-height:1.45}
+.author {display:flex;gap:10px;align-items:center}.author img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.author span,.author strong,.outcome span,.outcome strong{display:block}.author,.outcome span{font-size:14px;line-height:1.4}
+.outcome {margin-top:auto;padding-top:1em;border-top:1px solid #e4d9e6;width:100%}.outcome strong{font-size:clamp(28px,3vw,48px);line-height:1.15;color:#73348c}
+.illustration {position:relative;min-width:0;overflow:hidden;background:#f5ebdf}
+.illustration img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.story:nth-child(1) .illustration {background:#d8c6e1}
+.story:nth-child(2) .illustration {background:#e3d8e9}
+.story:nth-child(3) .illustration {background:#eadad0}
+.story-copy {min-width:0}
+.story-arrows button:focus-visible,.story-track:focus-visible {outline:2px solid #73348c;outline-offset:3px}
+@media(min-width:768px){.story-copy {gap:clamp(14px,1.45vw,22px)}.outcome {margin-top:8px}}
+@media(max-width:767px){
+  .story {display:flex;flex-direction:column;flex:0 0 100%}
+  .illustration {order:-1;aspect-ratio:1.8;flex:none}
+  .story-copy {flex:1;gap:14px;padding:20px}
+  .story h3 {text-wrap:balance}
+  .testimonials-head {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}
+  .story-arrows {gap:4px}
+  .bmon-owner-stories .testimonials-wrap {gap:20px}
+}
+</style>

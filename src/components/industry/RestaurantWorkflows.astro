@@ -1,0 +1,87 @@
+---
+const workflows = [
+  {
+    label: 'Get found',
+    title: 'Show up while diners are deciding.',
+    description: 'Get your menu, hours, and reservation links in order so people who find you through Google or an AI recommendation can take the next step.',
+    image: 'local-discovery',
+    alt: 'An example AI search recommends the fictional pizzeria Fig & Ember.',
+  },
+  {
+    label: 'Earn direct orders',
+    title: 'Make the next order a direct one.',
+    description: 'Give visitors a clear route from your menu to your ordering page, with fewer steps between choosing a dish and checking out.',
+    image: 'direct-order',
+    alt: 'Example of a $34 direct order received for dinner for two.',
+  },
+  {
+    label: 'Bring guests back',
+    title: 'Give a good visit a second act.',
+    description: 'Follow up with guests who opted in and give them one easy link to order again.',
+    image: 'guest-return',
+    alt: 'A follow-up invites a guest back and the guest replies that they ordered again.',
+  },
+];
+---
+<section class="restaurant-workflows restaurant-width" aria-labelledby="restaurant-workflows-title">
+  <h2 id="restaurant-workflows-title">Give diners an easier way to choose you.</h2>
+  <div class="restaurant-workflow-grid">
+    {workflows.map(({label, title, description, image, alt}) => (
+      <article class="restaurant-workflow">
+        <div class="restaurant-workflow-copy">
+          <p class="restaurant-workflow-label">{label}</p>
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </div>
+        <div class="restaurant-workflow-visual">
+          <img src={`/media/industries/bmon-restaurants/${image}.webp`} alt={alt} width="1080" height="720" loading="lazy"/>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.animate(
+          [{ opacity: 0.55, transform: 'translateY(12px) scale(.985)' }, { opacity: 1, transform: 'none' }],
+          { duration: 550, easing: 'cubic-bezier(.2,.7,.2,1)' },
+        );
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.25 });
+    document.querySelectorAll('.restaurant-workflow-visual img').forEach(image => observer.observe(image));
+  }
+</script>
+<style>
+  .restaurant-workflows { padding: 0 0 clamp(48px, 8vw, 104px); }
+  .restaurant-workflows > h2 { max-width: 19ch; margin: 0 auto clamp(22px, 4vw, 44px); text-align: center; }
+  .restaurant-workflow-grid { display: grid; gap: clamp(18px, 3vw, 34px); }
+  .restaurant-workflow {
+    display: grid;
+    grid-template-columns: minmax(0, .68fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(16px, 4vw, 48px);
+    padding: clamp(18px, 3.5vw, 42px);
+    border: 1px solid #ebe1ed;
+    border-radius: clamp(16px, 2.5vw, 30px);
+    background: #fbf8fc;
+  }
+  .restaurant-workflow-copy h3 {
+    margin: 8px 0 12px;
+    max-width: 17ch;
+    font-size: clamp(26px, 3.5vw, 44px);
+    letter-spacing: -.045em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  .restaurant-workflow-copy p { margin: 0; color: var(--restaurant-muted); }
+  .restaurant-workflow-copy .restaurant-workflow-label { font-weight: 650; color: var(--restaurant-plum); }
+  .restaurant-workflow-visual { overflow: hidden; border-radius: 16px; background: #f6eee5; }
+  .restaurant-workflow-visual img { aspect-ratio: 3 / 2; object-fit: cover; }
+  @media (max-width: 750px) {
+    .restaurant-workflow { grid-template-columns: 1fr; }
+  }
+</style>

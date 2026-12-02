@@ -1,0 +1,141 @@
+{
+  "website-health": {
+    "lead": "Check whether customers can reach your website and open its pages.",
+    "checks": [
+      "Does the homepage open?",
+      "How quickly does it respond?",
+      "Is the connection secure?",
+      "Does the address lead to the right site?",
+      "Is your domain active?",
+      "Are any links broken?"
+    ],
+    "score": 92,
+    "stat": "99.98% uptime",
+    "finding": "3 redirect chains slow down /blog"
+  },
+  "performance": {
+    "lead": "See how quickly the main content appears and whether it moves while a visitor is trying to use it.",
+    "checks": [
+      "Desktop and mobile performance",
+      "Lighthouse performance audits",
+      "Largest Contentful Paint (LCP)",
+      "Interaction to Next Paint (INP)",
+      "Cumulative Layout Shift (CLS)",
+      "Image and resource optimisation opportunities"
+    ],
+    "score": 74,
+    "stat": "LCP 2.9 s on phones",
+    "finding": "Hero image is 2.4 MB: serve WebP"
+  },
+  "seo": {
+    "lead": "Check whether search engines can find your pages and tell them apart.",
+    "checks": [
+      "Page titles: missing, too long or duplicated",
+      "Meta descriptions: missing, too long or duplicated",
+      "Heading structure and a single clear H1",
+      "Canonical URLs",
+      "XML sitemap and robots.txt",
+      "Broken internal and external links",
+      "Image alt attributes",
+      "Noindex tags and indexability",
+      "Open Graph tags for social sharing",
+      "Content that hasn't been updated in years"
+    ],
+    "score": 82,
+    "stat": "42 pages crawled",
+    "finding": "4 pages share the same title"
+  },
+  "geo": {
+    "lead": "Check whether AI services can read your pages and understand what your business offers.",
+    "checks": [
+      "AI crawler access (GPTBot, ClaudeBot, PerplexityBot, Google-Extended)",
+      "llms.txt file",
+      "Structured data (JSON-LD) and its types",
+      "FAQ and question-and-answer content",
+      "Organisation and entity details",
+      "Content that only appears after JavaScript runs",
+      "Content freshness"
+    ],
+    "score": 68,
+    "stat": "4 of 5 AI crawlers allowed",
+    "finding": "No FAQ schema on /pricing"
+  },
+  "security": {
+    "lead": "Check how your website protects visitors while their browser loads a page.",
+    "checks": [
+      "HTTPS and HTTP-to-HTTPS redirects",
+      "TLS certificate validity and expiry",
+      "HSTS and Content-Security-Policy",
+      "X-Frame-Options and X-Content-Type-Options",
+      "Referrer-Policy and Permissions-Policy",
+      "Mixed content on HTTPS pages",
+      "Exposed files: .env, .git, backups and phpinfo",
+      "security.txt contact file"
+    ],
+    "score": 61,
+    "stat": "4 missing security headers",
+    "finding": "/.git/config is publicly readable"
+  },
+  "accessibility": {
+    "lead": "Look for things that make a page hard to read or use.",
+    "checks": [
+      "Colour contrast",
+      "Image alt text",
+      "Form field labels",
+      "Link and button names",
+      "Heading order",
+      "Page language",
+      "ARIA attributes and roles",
+      "Every issue tagged with its WCAG 2.2 rule and level"
+    ],
+    "score": 87,
+    "stat": "4 WCAG rules failing",
+    "finding": "12 images have no alt text"
+  },
+  "domain-email": {
+    "lead": "Check that your website address works and your email is set up properly.",
+    "checks": [
+      "Domain expiry date and registrar",
+      "Nameservers (at least two)",
+      "DNSSEC",
+      "CAA record",
+      "MX records",
+      "SPF record, including a dangerous +all",
+      "DKIM keys at common selectors",
+      "DMARC policy (none, quarantine or reject)"
+    ],
+    "score": 70,
+    "stat": "Domain renews in 281 days",
+    "finding": "DMARC is p=none: spoofed mail gets through"
+  },
+  "privacy": {
+    "lead": "Review what information your website collects when someone visits.",
+    "checks": [
+      "Privacy policy link",
+      "Terms of use link",
+      "Analytics and ad trackers on the page",
+      "A cookie consent tool when trackers are present",
+      "Number of third-party script sources",
+      "Password fields on non-HTTPS pages"
+    ],
+    "score": 79,
+    "stat": "3 trackers on the homepage",
+    "finding": "Trackers load before cookie consent"
+  },
+  "code-security": {
+    "lead": "Look for outdated software or private information visible in your public pages.",
+    "checks": [
+      "Libraries with known vulnerabilities (CVEs), such as old jQuery, Bootstrap and Lodash",
+      "Libraries that no longer get security fixes, such as AngularJS 1.x and Vue 2",
+      "Secret keys left in your scripts (Stripe, AWS, OpenAI, GitHub and more), shown masked",
+      "Public source maps that expose your original code",
+      "CDN scripts and stylesheets with no integrity (SRI) check",
+      "eval, document.write and risky DOM writes when there is no Content Security Policy",
+      "Forms that send data over plain HTTP",
+      "A list of every file we read, from a real browser load"
+    ],
+    "score": 86,
+    "stat": "4 files read, 4 libraries",
+    "finding": "jQuery 3.4.1 has known vulnerabilities"
+  }
+}

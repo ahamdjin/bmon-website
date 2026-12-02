@@ -1,0 +1,10 @@
+---
+import ReviewCard from './ReviewCard.astro';
+import type {Review} from '../lib/landing';
+const {title, rows, marquee=false} = Astro.props as {title:string;rows:Review[][];marquee?:boolean};
+---
+<section id="bmon-testimonials" class:list={[marquee?'bmon-testimonials':'landing-reviews']} aria-labelledby="bmon-testimonial-title">
+<h2 id="bmon-testimonial-title" class:list={[{'bmon-testimonial-title':marquee}]}>{title}</h2>
+{marquee && <span id="bmon-testimonial-instructions" class="bmon-search-day-label">Use the arrow keys to browse reviews.</span>}
+{rows.map(row=><div class:list={[{'bmon-testimonial-row':marquee}]} tabindex={marquee?'0':undefined} aria-label={marquee?title:undefined} role={marquee?'group':undefined}><div class:list={[{'bmon-testimonial-track':marquee}]}><ul class:list={[marquee?'bmon-testimonial-list':'review-grid']} role="list">{row.map(review=><li><ReviewCard review={review}/></li>)}</ul></div></div>)}
+</section>

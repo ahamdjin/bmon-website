@@ -1,12 +1,6 @@
 ---
-import Site from '../../layouts/Site.astro';
-import { capturedPage } from '../../lib/captured-page';
-import privacy from '../../../highlevel/privacy-policy/index.html?raw';
-
-const { styles, body } = capturedPage(privacy);
+import LandingPage from '../../components/landing/LandingPage.astro';
+import {records} from '../../lib/landing';
+const page=records.find(p=>p.path==='/privacy-policy/')!;
 ---
-
-<Site path="/privacy-policy/" bodyClass="bmon-page">
-  <Fragment slot="styles" set:html={styles} />
-  <Fragment set:html={body} />
-</Site>
+<LandingPage {page}/>

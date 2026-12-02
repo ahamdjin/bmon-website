@@ -1,0 +1,28 @@
+---
+import { industryStories } from '../../data/industry-stories';
+import type { Landing } from '../../lib/landing';
+import IndustryWorkflow from './IndustryWorkflow.astro';
+import ActionLink from './ActionLink.astro';
+const {page, category} = Astro.props as {page:Landing;category:string};
+const story = industryStories[page.base];
+const slug = page.base.split('/').pop();
+const archive = slug === 'earthwork' ? {caption:'Livingstone Channel',url:'https://www.loc.gov/resource/det.4a23436/'} : slug === 'survey' ? {caption:'Moyie River boundary survey',url:'https://www.loc.gov/pictures/item/2003652696/'} : undefined;
+---
+<section class="trade-hero">
+  <div class="trade-copy">
+    <p class="trade-category">{category}</p>
+    <h1>{story.headline} <em>{story.accent}</em></h1>
+    <p class="trade-intro">{story.intro}</p>
+    <ActionLink href="#website-audit">Get my free website audit</ActionLink>
+  </div>
+  <figure class:list={[{'dining-stage':slug==='restaurant'}]}>{slug!=='restaurant' && <img src={'/media/industries/'+slug+(archive?'-archive':'')+'.webp'} alt={story.alt} fetchpriority="high" width="720" height="620"/>}
+    {archive && <figcaption><a href={archive.url}>{archive.caption} · Library of Congress ↗</a></figcaption>}
+    <IndustryWorkflow base={page.base}/>
+  </figure>
+</section>
+<nav class="trade-index" aria-label="On this page">
+  <a href="#industry-services">Services <span aria-hidden="true">↓</span></a>
+  {page.offers.length>0 && <a href="#packages">Pricing <span aria-hidden="true">↓</span></a>}
+  {page.reviews.length>0 && <a href="#industry-reviews">Client reviews <span aria-hidden="true">↓</span></a>}
+  {page.sections.some(s=>s.title.includes('FAQs')) && <a href="#industry-faq">FAQs <span aria-hidden="true">↓</span></a>}
+</nav>

@@ -1,0 +1,337 @@
+---
+title: Marketing for Asbestos Professionals | BMON
+description: "Help property owners reach the right office for inspection, testing and project inquiries."
+hero:
+  label: BMON for asbestos professionals
+  lead: Help property owners
+  focus: find your team.
+  rotate: ["check your services.", "request a callback.", "arrange a visit."]
+  poster: /media/industries/bmon-asbestos/hero-audit-poster.webp
+  video: /media/industries/bmon-asbestos/hero-audit-loop.mp4
+  alt: "Illustrative visibility audit for asbestos professionals, with local search results and contact details."
+---
+
+import Stories from '../../components/industry/RestaurantStories.astro';
+import Reviews from '../../components/industry/RestaurantReviews.astro';
+import Ordering from '../../components/industry/RestaurantOrdering.astro';
+import OwnerStories from '../../components/industry/RestaurantOwnerStories.astro';
+import Guides from '../../components/industry/RestaurantGuides.astro';
+import SalesPhone from '../../components/industry/RestaurantSalesPhone.astro';
+import clients from '../../data/landing/industries_asbestos.json';
+
+export const motionLabels = {
+  "query": "Asbestos inspection near me",
+  "Your restaurant": "Your inspection team",
+  "Lunch menu  ·  Open now": "Inspection services",
+  "House burger": "Property address",
+  "Crispy fries": "Service needed",
+  "Garden bowl": "Contact number",
+  "$14.50": "King Street",
+  "$5.00": "Inspection",
+  "$12.00": "Number supplied",
+  "Your direct order": "Your inspection request",
+  "Guest follow-up": "Office follow-up",
+  "After their first visit": "After an inspection inquiry",
+  "Dinner for two": "Request received",
+  "Send a personal invite": "Confirm availability",
+  "Return table booked": "Office call booked",
+  "BMON  /  Guest activity": "BMON  /  Office activity",
+  "Your rewards": "Your inquiry desk",
+  "Next lunch reward": "King Street property",
+  "300 of 400 points": "3 of 4 details received",
+  "Earn on direct orders": "Waiting on access details",
+  "View rewards": "View inquiry"
+};
+
+export const auditLabels = {
+  "Your restaurant": "Your inspection team",
+  "Menu in search": "Inspection services",
+  "Oak Street Kitchen": "Nearby provider A",
+  "Fig & Rye": "Nearby provider B",
+  "The Corner Table": "Nearby provider C",
+  "Where guests get stuck": "Where people get stuck",
+  "Menu is hard to find": "Services are hard to find",
+  "Link your menu from your listing.": "Link your services from your listing.",
+  "Hours differ online": "Hours differ online",
+  "Match the hours on your website.": "Match the hours on your website.",
+  "No direct booking link": "No clear contact link",
+  "Give guests one way to reserve.": "Put contact details on the service page.",
+  "Illustrative restaurant audit": "Illustrative visibility audit"
+};
+
+<Stories id="asbestos-stories" heading={"Give owners a clear first step when they need an inspection."} cards={[
+  {
+    "title": "Explain the services you offer.",
+    "detail": "Distinguish inspections, testing and abatement inquiries so callers know which team to ask for.",
+    "labels": [
+      "Inspection services",
+      "Service inquiries",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Start with the property.",
+    "detail": "Ask for the building location and a contact who can arrange access.",
+    "labels": [
+      "Inspection services",
+      "Property details",
+      "New site",
+      "On file"
+    ]
+  },
+  {
+    "title": "Help owners reach a person.",
+    "detail": "Place the office number beside the inspection request link.",
+    "labels": [
+      "Inspection services",
+      "Office calls",
+      "Question",
+      "Callback"
+    ]
+  },
+  {
+    "title": "Collect the project date.",
+    "detail": "Ask when renovation is planned so the office can discuss scheduling.",
+    "labels": [
+      "Inspection services",
+      "Project dates",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Make reports easy to share.",
+    "detail": "Tell an owner how to send an existing report to the office for review.",
+    "labels": [
+      "Inspection services",
+      "Report inquiries",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Confirm the appointment.",
+    "detail": "Send the agreed visit time and the name of the person meeting the inspector.",
+    "labels": [
+      "Inspection services",
+      "Visit confirmations",
+      "Requested",
+      "Booked"
+    ]
+  },
+  {
+    "title": "Separate office questions.",
+    "detail": "Route questions about an existing report separately from new inspection requests.",
+    "labels": [
+      "Inspection services",
+      "Office routing",
+      "New",
+      "In progress"
+    ]
+  },
+  {
+    "title": "Keep the next step clear.",
+    "detail": "After an inquiry, tell the owner who will call and when the office is open.",
+    "labels": [
+      "Inspection services",
+      "Callbacks",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Read the listing on a phone.",
+    "detail": "Open your map listing as a property owner would. Tap the number and check that it reaches your office.",
+    "labels": [
+      "Inspection services",
+      "Listing visits",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Start with the right question.",
+    "detail": "Label the first field “Property address” so visitors know what detail to have ready.",
+    "labels": [
+      "Inspection services",
+      "Form starts",
+      "Opened",
+      "Started"
+    ]
+  },
+  {
+    "title": "Give the request a home.",
+    "detail": "Send each inspection request to the office with the original contact details attached.",
+    "labels": [
+      "Inspection services",
+      "Requests routed",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Answer after closing.",
+    "detail": "Let a property owner leave a message when the office is closed and pick it up next business day.",
+    "labels": [
+      "Inspection services",
+      "After-hours leads",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Confirm the next step.",
+    "detail": "Tell the sender when the office will reply and how to reach you if the details change.",
+    "labels": [
+      "Inspection services",
+      "Confirmations",
+      "Sent",
+      "Answered"
+    ]
+  },
+  {
+    "title": "See what is missing.",
+    "detail": "Flag an incomplete inspection request so the office can ask one follow-up question.",
+    "labels": [
+      "Inspection services",
+      "Open requests",
+      "Missing",
+      "Received"
+    ]
+  },
+  {
+    "title": "Make the reminder useful.",
+    "detail": "Include the agreed date and office contact when you confirm a callback.",
+    "labels": [
+      "Inspection services",
+      "Reminders",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Look back at the month.",
+    "detail": "Compare website inquiries with completed callbacks to see where the office can follow up.",
+    "labels": [
+      "Inspection services",
+      "Monthly inquiries",
+      "Week 1",
+      "Week 4"
+    ]
+  }
+]} />
+
+<Features lead={"When an owner asks about an inspection,"} focus="make it easy to reach you." panels={[
+  {
+    "tab": "Get found",
+    "label": "Local search",
+    "text": "Distinguish inspections, testing and abatement inquiries so callers know which team to ask for.",
+    "poster": "/media/industries/bmon-asbestos/features/Discovery.webp",
+    "alt": "Asbestos inspection near me. A local result appears.",
+    "video": "/media/industries/bmon-asbestos/features/Discovery.mp4",
+    "duration": 6.333333333333333
+  },
+  {
+    "tab": "Collect details",
+    "label": "Inspection request",
+    "text": "Ask for the property address, service needed and contact number so the office can make a useful first reply.",
+    "poster": "/media/industries/bmon-asbestos/features/Order.webp",
+    "alt": "Three fields collect property address, service needed and contact number.",
+    "video": "/media/industries/bmon-asbestos/features/Order.mp4",
+    "duration": 9.633333333333333
+  },
+  {
+    "tab": "Follow up",
+    "label": "Office follow-up",
+    "text": "Confirm the request arrived and give the property owner a way to arrange a callback.",
+    "poster": "/media/industries/bmon-asbestos/features/Follow.webp",
+    "alt": "Request received, then office call booked.",
+    "video": "/media/industries/bmon-asbestos/features/Follow.mp4",
+    "duration": 6.208333333333333
+  },
+  {
+    "tab": "Track requests",
+    "label": "Your inquiry desk",
+    "text": "See which inquiries are ready for the office and which are waiting for a reply.",
+    "poster": "/media/industries/bmon-asbestos/features/Rewards.webp",
+    "alt": "King Street property request status."
+  }
+]} />
+
+import restaurantClients from '../../data/landing/industries_restaurant.json';
+
+<Reviews rows={[clients.reviews,restaurantClients.reviews]} rowLabels={['BMON client reviews','More BMON client reviews']} />
+
+<Ordering heading={"From a local search to a callback"} captions={["Distinguish inspections, testing and abatement inquiries so callers know which team to ask for.", "Show up when a property owner searches for an asbestos inspection nearby.", "Give visitors a direct way to send an inspection request."]} photo={{"src": "/media/industries/asbestos.webp", "alt": "Inspection services project illustration"}} video="/media/industries/bmon-asbestos/features/Discovery.mp4" poster="/media/industries/bmon-asbestos/features/Discovery.webp" />
+
+<OwnerStories audience="BMON clients" reviews={clients.reviews} details={{
+  'Sarah Jenkins':{title:'Inquiries answered after hours',metric:'24/7',label:'Chat availability reported by Sarah',image:'/media/industries/bmon-earthwork/owner-stories/reservation.svg',alt:'Sarah reports that lead volume doubled in the first month.'},
+  'Marcus Thorne':{title:'A stronger Google rating',metric:'3.8 → 4.9',label:'Google rating reported by Marcus',image:'/media/industries/bmon-earthwork/owner-stories/reviews.svg',alt:'Two rating cards compare 3.8 stars with 4.9 stars.'},
+  'Elena Rodriguez':{title:'A website that brings in inquiries',metric:'Website',label:'A source of new leads for Elena’s team',image:'/media/industries/bmon-earthwork/owner-stories/direct-order.svg',alt:'A card identifies the website as a source of inquiries.'}
+}} />
+
+<Beliefs heading={"3 beliefs that guide our work with asbestos professionals"} beliefs={[
+  {
+    "title": "Explain the services you offer.",
+    "text": "Distinguish inspections, testing and abatement inquiries so callers know which team to ask for. Put that answer on the page where people first arrive."
+  },
+  {
+    "title": "Help owners reach a person.",
+    "text": "Place the office number beside the inspection request link. Let someone check this from a phone before making the call."
+  },
+  {
+    "title": "Keep the next step clear.",
+    "text": "After an inquiry, tell the owner who will call and when the office is open. Give your team the final say on scheduling and next steps."
+  }
+]} />
+
+export const guides = [
+  {
+    "id": "local-search-check",
+    "title": "Can a property owner find your inspection team?",
+    "steps": [
+      [
+        "Search from your phone.",
+        "Try “Asbestos inspection near me” in a town you serve. Look for your listing."
+      ],
+      [
+        "Open the result.",
+        "Open the website from the listing. Read the page heading and check that it names the service you searched for and the area you serve."
+      ],
+      [
+        "Try the contact link.",
+        "Check that the listed number reaches your office."
+      ]
+    ],
+    "intro": "Start with a property owner who needs to speak to an inspection office before a renovation. Look for the service area, a description of the appointment and a working contact number.",
+    "example": "Search for an inspection in a town you serve and open the listing on a phone. If a visitor lands on an unrelated removal service, give them a direct route to inspection inquiries."
+  },
+  {
+    "id": "test-your-form",
+    "title": "Try your own inspection request form",
+    "image": "bmon-asbestos/features/Order.webp",
+    "steps": [
+      [
+        "Start from your homepage.",
+        "Find the link for an inspection request on your phone."
+      ],
+      [
+        "Send a test.",
+        "Use fictional details for the property address, service needed and contact number. Mark the request as a test."
+      ],
+      [
+        "Check the reply.",
+        "Confirm your office received the details and can reply using the contact information provided."
+      ]
+    ],
+    "intro": "Use a fictional property to test the office handoff. Focus on whether staff can identify the requested service, reach the sender and discuss a visit.",
+    "example": "Submit a King Street inspection request with a test callback number and proposed date. Ask the office to confirm the request arrived in its scheduling inbox and the sender received an acknowledgment."
+  }
+];
+
+<Guides audience={"asbestos professionals"} cover="/media/industries/asbestos.webp" industry="asbestos" guides={guides} />
+
+<Closing title={"Make it easier for owners to request an inspection."} description={"Get a free website audit. See how someone looking for an asbestos inspection finds you and what happens when they try to reach your office."}>
+  <SalesPhone identity={"Your inquiry desk"} period="Inquiry activity · Last 30 days" label="Website inquiries" dailyInquiries={[0,1,0,1,2,1,0,1,1,0,2,1,1,2,1,0,2,1,2,1,2,2,1,2,1,2,1,3,2,2]} alt="Example inquiry dashboard" chartAlt="Illustrative inquiry activity over 30 days." stats={[["Callbacks", "24"], ["Callbacks booked", "9"]]} />
+</Closing>

@@ -1,0 +1,10 @@
+---
+import IndustryPage from '../../components/industry/IndustryPage.astro';
+import {publishedIndustries} from '../../lib/industry-pages';
+export async function getStaticPaths() {
+  return (await publishedIndustries()).filter(entry=>entry.path.startsWith('/industries/')).map(({slug,path,page})=>({
+    params:{industry:slug},props:{path,page},
+  }));
+}
+---
+<IndustryPage {...Astro.props}/>

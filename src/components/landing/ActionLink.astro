@@ -1,0 +1,4 @@
+---
+const {href,quiet=false} = Astro.props as {href:string; quiet?:boolean};
+---
+<a class:list={['lp-action',{quiet}]} href={href}><slot/><span aria-hidden="true">→</span></a>

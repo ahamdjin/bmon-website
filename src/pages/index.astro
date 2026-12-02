@@ -1,27 +1,47 @@
 ---
 import Site from '../layouts/Site.astro';
-import { capturedPage } from '../lib/captured-page';
-import homepage from '../../highlevel/index.html?raw';
-
-const { styles, body } = capturedPage(homepage, true);
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import reviewRows from '../data/home-reviews.json';
+import { homepageStyles } from '../lib/captured-page';
+import source from '../../highlevel/index.html?raw';
+import Hero from '../components/home/Hero.astro';
+import Reviews from '../components/Reviews.astro';
+import VideoOverview from '../components/home/VideoOverview.astro';
+import ExplainerDialog from '../components/home/ExplainerDialog.astro';
+import PlatformStats from '../components/home/PlatformStats.astro';
+import FeatureTabs from '../components/home/FeatureTabs.astro';
+import ClientLogos from '../components/home/ClientLogos.astro';
+import VisibilityAudit from '../components/home/VisibilityAudit.astro';
+import Authority from '../components/home/Authority.astro';
+import BookingStory from '../components/home/BookingStory.astro';
+import MobileDashboard from '../components/home/MobileDashboard.astro';
+import Pricing from '../components/home/Pricing.astro';
+import SuccessStories from '../components/home/SuccessStories.astro';
+import AuditRequest from '../components/home/AuditRequest.astro';
+const {styles} = homepageStyles(source);
 ---
-
 <Site path="/" bodyId="bmon-top">
   <Fragment slot="styles" set:html={styles} />
-  <noscript slot="styles"><style is:inline>.tab-content { display: block !important; }</style></noscript>
-  <Fragment set:html={body} />
+  <noscript slot="styles"><style is:inline>.tab-content {display:block!important}</style></noscript>
+  <Header/>
+  <div id="__nuxt"><main id="preview-container" class="preview-container hl_page-preview--content"><div>
+      <Hero />
+      <Reviews title="What our clients say" rows={reviewRows} marquee />
+      <VideoOverview />
+      <ExplainerDialog />
+      <PlatformStats />
+      <FeatureTabs />
+      <ClientLogos />
+      <VisibilityAudit />
+      <Authority />
+      <BookingStory />
+      <MobileDashboard />
+      <Pricing />
+      <SuccessStories />
+      <AuditRequest />
+  </div></main><Footer/></div>
+  
   <script is:inline src="/preview.js" defer></script>
 </Site>
-
-<style is:global>
-  a.hero-trial-button, a[class*="cbutton-"] { text-decoration: none; }
-
-  .bmon-reference-source {
-    width: min(1070px, calc(100% - 40px));
-    margin: 8px auto 0;
-    color: #485e74;
-    font: 400 .8rem/1.5 Poppins, system-ui, sans-serif;
-  }
-
-  .bmon-reference-source a { color: #195eaf; }
-</style>
+<style is:global>a.hero-trial-button, a[class*="cbutton-"] {text-decoration:none}</style>

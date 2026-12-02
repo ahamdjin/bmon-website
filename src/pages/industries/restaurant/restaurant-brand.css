@@ -1,0 +1,120 @@
+.restaurant-page {
+  --restaurant-ink: #271530;
+  --restaurant-plum: #542467;
+  --restaurant-muted: #635367;
+  color: var(--restaurant-ink);
+}
+.restaurant-width {
+  width: min(1160px, calc(100% - 40px));
+  margin-inline: auto;
+}
+.restaurant-page figure { margin: 0; }
+.restaurant-page img { display: block; width: 100%; height: auto; }
+.restaurant-hero {
+  text-align: center;
+  padding-block: clamp(42px, 6vw, 84px) 0;
+}
+.restaurant-hero .restaurant-eyebrow {
+  color: var(--restaurant-plum);
+  font-size: 14px;
+  font-weight: 650;
+}
+.restaurant-hero h1 {
+  margin: 12px auto 0;
+  max-width: 19ch;
+  font-size: clamp(39px, 6vw, 80px);
+  letter-spacing: -.065em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.restaurant-hero h1 span { color: var(--restaurant-plum); }
+.restaurant-hero p:not(.restaurant-eyebrow) {
+  max-width: 51ch;
+  margin: 18px auto 0;
+  color: var(--restaurant-muted);
+  text-wrap: pretty;
+}
+.restaurant-audit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: 24px;
+  padding: 12px 21px;
+  border-radius: 12px;
+  background: var(--restaurant-plum);
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+.restaurant-audit-button:hover { background: #6b3183; }
+.restaurant-hero figure {
+  width: min(100%, 900px);
+  margin: 32px auto 0;
+  overflow: hidden;
+  border-radius: clamp(18px, 3vw, 38px);
+  background: #f5edf7;
+}
+.restaurant-hero img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.restaurant-growth { padding-block: clamp(50px, 7vw, 102px); }
+.restaurant-page h2 {
+  margin: 0;
+  font-size: clamp(30px, 4.4vw, 54px);
+  line-height: 1.06;
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+.restaurant-growth > h2,
+.restaurant-growth > p { text-align: center; }
+.restaurant-growth > p {
+  margin: 9px 0 24px;
+  color: var(--restaurant-muted);
+  font-size: .875rem;
+}
+.restaurant-growth-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.3vw, 32px);
+}
+.restaurant-growth-grid img { border-radius: 18px; background: #f3e9db; }
+.restaurant-growth-grid h3 { margin: 13px 0 6px; font-size: 19px; line-height: 1.2; }
+.restaurant-growth-grid p { margin: 0; color: var(--restaurant-muted); font-size: 15px; }
+.restaurant-audit-panel {
+  padding-block: clamp(32px, 5vw, 70px);
+  background: #f4ebf8;
+  border-radius: clamp(18px, 3vw, 36px) clamp(18px, 3vw, 36px) 0 0;
+}
+.restaurant-audit-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 60px);
+}
+.restaurant-audit-layout figure { overflow: hidden; border-radius: 22px; }
+.restaurant-audit-layout .trade-audit {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.restaurant-audit-layout .lp-form h2 { font-size: 24px; }
+.restaurant-faq {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 30px;
+  padding-block: clamp(36px, 6vw, 84px);
+}
+.restaurant-faq details { border-top: 1px solid #e4d9e9; padding: 14px 0; }
+.restaurant-faq summary { cursor: pointer; font-weight: 650; }
+.restaurant-faq details p { margin: 8px 0 0; color: var(--restaurant-muted); }
+@media (max-width: 750px) {
+  .restaurant-growth-grid, .restaurant-audit-layout, .restaurant-faq { grid-template-columns: 1fr; }
+  .restaurant-growth-grid { gap: 26px; }
+}

@@ -1,0 +1,10 @@
+---
+const {step}=Astro.props as {step:number};
+---
+<div class="dining-room" aria-hidden="true">
+  <div class="room-counter"></div>
+  {[0,1,2,3,4,5].map(n=><i class:list={['room-table',{'selected-table':step>0 && n===4}]}>{step===2 && n===4?'✓':''}</i>)}
+</div>
+{step===0 ? <div class="diner-preview"><strong>Neighborhood Kitchen</strong><span>Menu · Hours · Reserve a table</span></div> :
+ step===1 ? <div class="diner-times" aria-label="Example availability"><span>7:00 pm</span><strong>7:30 pm</strong><span>8:00 pm</span></div> :
+ <div class="diner-preview booked"><strong>✓ Reservation confirmed</strong><span>Friday · 7:30 pm · 2 guests</span></div>}

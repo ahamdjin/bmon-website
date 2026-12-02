@@ -1,0 +1,70 @@
+---
+import { parseFragment, serialize, type DefaultTreeAdapterMap } from 'parse5';
+
+import { capturedSection } from '../../lib/industry-capture';
+const source = capturedSection('section-owner-stack');
+interface Panel {tab:string; label:string; text:string; poster:string; alt:string; video?:string; duration?:number}
+interface Props {lead:string; focus:string; panels:Panel[]}
+const {lead,focus,panels} = Astro.props;
+const esc = (s:string) => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+if (panels.length !== 4) throw new Error('The four-tab feature section needs four panels');
+const fragment = parseFragment(source);
+let tab = 0, panel = -1;
+function adapt(node: DefaultTreeAdapterMap['node']) {
+  if ('attrs' in node) {
+    const classes = node.attrs.find(a => a.name === 'class')?.value.split(/\s+/) ?? [];
+    const content = (markup:string) => {node.childNodes = parseFragment(markup).childNodes;};
+    if (node.tagName === 'h2') {
+      node.attrs.push({name:'id',value:'restaurant-features'});
+      content(`<span class="text-color-content-secondary">${esc(lead)} </span>${esc(focus)}`);
+      return;
+    }
+    if (classes.includes('owner-stack-menu_item')) {
+      const title=node.childNodes.find(el=>'tagName' in el && el.tagName==='p');
+      if (title && 'childNodes' in title) title.childNodes=parseFragment('<button type="button" class="bmon-feature-tab">'+esc(panels[tab++].tab)+'</button>').childNodes;
+    }
+    if (classes.includes('owner-stack-tabs_item')) panel++;
+    if (panel>=0 && classes.includes('h6')) {content(esc(panels[panel].label));return;}
+    if (panel>=0 && classes.includes('h4')) {content(esc(panels[panel].text));return;}
+    if (classes.includes('owner-stack-tabs_visual')) {
+      const item = panels[panel];
+      const poster = esc(item.poster), alt = esc(item.alt);
+      const still = `<img class="feature-still" src="${poster}" alt="${alt}" width="600" height="680">`;
+      const video = item.video ? `<video data-tab-video data-duration="${item.duration ?? 5}" muted playsinline preload="none" poster="${poster}" aria-label="${alt}" width="600" height="680"><source type="video/mp4" src="${esc(item.video)}"></video>` : '';
+      content(`<div class="bmon-feature-media">${video}${still}</div>`);
+      return;
+    }
+    if (classes.includes('slider-arrow')) node.attrs.push({name:'aria-label',value:node.attrs.find(a=>a.name==='data-arrow')?.value==='prev'?'Previous feature':'Next feature'});
+  }
+  if ('childNodes' in node) node.childNodes.forEach(adapt);
+}
+adapt(fragment);
+if(tab!==4 || panel!==3) throw new Error('Expected four restaurant feature tabs and panels');
+---
+<Fragment set:html={serialize(fragment)} />
+<style is:global>
+.section-owner-stack .owner-stack-tabs_item { background:#f2eaf4; }
+.section-owner-stack .owner-stack-tabs_item:nth-child(2) { background:#f8f1eb; }
+.section-owner-stack .owner-stack-tabs_item.cc-3 { background:#442b4c; }
+.section-owner-stack .owner-stack-tabs_item.cc-4 { background:#62406e; }
+.section-owner-stack .owner-stack-menu_progress { background:#87449e; }
+.section-owner-stack .bmon-feature-tab { border:0;padding:0;background:transparent;color:inherit;font:inherit;cursor:pointer; }
+.section-owner-stack .bmon-feature-tab:focus-visible { outline:2px solid #87449e;outline-offset:3px; }
+.section-owner-stack .bmon-feature-media { width:min(100%, 34em); }
+.section-owner-stack .bmon-feature-media :is(video,img) { display:block;width:100%;height:auto; }
+.section-owner-stack .bmon-feature-media video + img { display:none; }
+@media (max-width:767px) {
+  .section-owner-stack .owner-stack-tabs_item { height:auto;min-height:0;padding:24px 18px 18px;gap:12px; }
+  .section-owner-stack .owner-stack-tabs_content { max-width:34ch; }
+  .section-owner-stack .owner-stack-tabs_content .h4 { font-size:clamp(21px,5.5vw,27px);line-height:1.17;text-wrap:balance; }
+  .section-owner-stack .owner-stack-tabs_visual { flex:none; }
+  .section-owner-stack .bmon-feature-media { width:min(100%,360px);aspect-ratio:1.28;overflow:hidden; }
+  .section-owner-stack .bmon-feature-media :is(video,img) { width:100%;height:100%;object-fit:cover; }
+  .section-owner-stack .cc-4 .bmon-feature-media :is(video,img) { object-fit:contain; }
+  .section-owner-stack .slider-arrow { min-width:44px;min-height:44px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .section-owner-stack .bmon-feature-media video { display:none; }
+  .section-owner-stack .bmon-feature-media video + img { display:block; }
+}
+</style>

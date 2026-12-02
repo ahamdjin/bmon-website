@@ -1,0 +1,118 @@
+---
+title: Earthwork Contractor Marketing | BMON
+description: Help local builders find your earthwork services and request a bid.
+hero:
+  label: BMON for earthwork contractors
+  lead: Help local builders
+  focus: find your crew.
+  rotate: [see your work., send their plans., request a bid.]
+  poster: /media/industries/bmon-earthwork/hero-audit-poster.webp
+  video: /media/industries/bmon-earthwork/hero-audit-loop.mp4
+  alt: An example earthwork contractor audit shows local search visibility, nearby contractors, and ways to make bid requests easier.
+---
+
+import Stories from '../../components/industry/RestaurantStories.astro';
+import Reviews from '../../components/industry/RestaurantReviews.astro';
+import Ordering from '../../components/industry/RestaurantOrdering.astro';
+import OwnerStories from '../../components/industry/RestaurantOwnerStories.astro';
+import Guides from '../../components/industry/RestaurantGuides.astro';
+import SalesPhone from '../../components/industry/RestaurantSalesPhone.astro';
+import earthwork from '../../data/landing/industries_earthwork.json';
+
+export const motionLabels = {"query": "Grading contractor near me", "Your restaurant": "Your grading crew", "Lunch menu  \u00b7  Open now": "Pad grading  \u00b7  Local crew", "House burger": "Job location", "Crispy fries": "Grading plans", "Garden bowl": "Bid deadline", "$14.50": "Mill Road", "$5.00": "Plan attached", "$12.00": "Friday at noon", "Your direct order": "Your bid request", "Guest follow-up": "Bid follow-up", "After their first visit": "After a builder sends plans", "Dinner for two": "Plans received", "Send a personal invite": "Arrange a site walk", "Return table booked": "Site visit booked", "BMON  /  Guest activity": "BMON  /  Bid activity", "Your rewards": "Your bid desk", "Next lunch reward": "North yard grading", "300 of 400 points": "3 of 4 details received", "Earn on direct orders": "Waiting on the bid date", "View rewards": "View request"};
+
+<Stories id="earthwork-stories" heading="Help local builders find your crew and request a bid." cards={[
+  {title:"Show up for grading jobs.", detail:"List the grading work you do and the towns your crew serves.", labels:["Site grading", "Local searches", "Mon", "Sun"]},
+  {title:"Hear from past builders.", detail:"Give builders who know your crew a quick way to send their next set of plans.", labels:["Repeat work", "Builder inquiries", "New", "Returning"]},
+  {title:"Get a usable bid request.", detail:"Ask for the site address, a drawing and the bid date in one place.", labels:["Bid requests", "Plans received", "Inquiry", "Plans in"]},
+  {title:"Catch calls from the field.", detail:"Let callers leave job details while your crew is on site.", labels:["Field calls", "Calls received", "7 AM", "Noon"]},
+  {title:"Put excavation work on the map.", detail:"Show builders where you dig foundations and trenches.", labels:["Excavation", "Map searches", "Mon", "Sun"]},
+  {title:"Book the site walk.", detail:"Offer a visit when a builder sends a grading plan.", labels:["Site visits", "Walks booked", "Asked", "Booked"]},
+  {title:"Bring a builder back.", detail:"Make your estimator easy to reach when the next lot is ready.", labels:["Repeat work", "Return visits", "First visit", "Return"]},
+  {title:"See which bids need a reply.", detail:"Keep each request with its deadline so your estimator can follow up.", labels:["Estimating", "Bid follow-ups", "Mon", "Fri"]},
+  {title:"Reach nearby job sites.", detail:"Name your service area so builders can check whether you work there.", labels:["Service area", "Local searches", "Week 1", "Week 4"]},
+  {title:"Get the plans up front.", detail:"Give builders a place to attach drawings with their request.", labels:["Plan intake", "Plans attached", "Inquiry", "Plans in"]},
+  {title:"Show the work you take.", detail:"Give pad grading and trenching their own descriptions on your site.", labels:["Services", "Service page visits", "Mon", "Sun"]},
+  {title:"Pick up weekend leads.", detail:"Let builders send a request even when the office is closed.", labels:["After hours", "New inquiries", "Fri", "Sun"]},
+  {title:"Make site visits easy.", detail:"Send the builder a time and a meeting point for the walk.", labels:["Site walks", "Visits booked", "Morning", "Afternoon"]},
+  {title:"Keep track of estimates.", detail:"Record when your team sends a bid and when the builder replies.", labels:["Bid desk", "Estimate replies", "Sent", "Reply"]},
+  {title:"Catch late inquiries.", detail:"Let a builder share the job address after the workday ends.", labels:["After hours", "Bid requests", "4 PM", "9 PM"]},
+  {title:"Stay on the bid list.", detail:"Give repeat builders a direct link to request another estimate.", labels:["Repeat work", "Returning builders", "Week 1", "Week 4"]},
+]} />
+
+export const media = '/media/industries/bmon-earthwork/';
+
+<Features lead="When a builder needs a grading crew," focus="make the next step easy." panels={[
+  {tab:'Get found',label:'Local search',text:'Show up when a builder searches for grading contractors in the towns you serve.',poster:media+'features/Discovery.webp',video:media+'features/Discovery.mp4',duration:380/60,alt:'A local grading search brings up your crew.'},
+  {tab:'Collect job details',label:'Bid requests',text:'Ask for the site address, plans and bid date while the builder has them handy.',poster:media+'features/Order.webp',video:media+'features/Order.mp4',duration:578/60,alt:'A bid request gathers the job location, grading plans and deadline.'},
+  {tab:'Book a site walk',label:'Builder follow-up',text:'Confirm the plans came through and give the builder a way to schedule a site visit.',poster:media+'features/Follow.webp',video:media+'features/Follow.mp4',duration:149/24,alt:'A follow-up after plans arrive leads to a booked site walk.'},
+  {tab:'Track open bids',label:'Your bid desk',text:'See which requests are ready for your estimator and which still need a detail.',poster:media+'features/Rewards.webp',alt:'A grading inquiry is waiting for its bid date.'}
+]} />
+
+import restaurantClients from '../../data/landing/industries_restaurant.json';
+
+<Reviews rows={[earthwork.reviews,restaurantClients.reviews]} rowLabels={['BMON client reviews','More BMON client reviews']} />
+
+<Ordering heading="From a local search to a set of plans" captions={['Show builders the kind of ground your crew works on.','Make your service area easy to find when a builder searches nearby.','Give builders one place to send plans and request a bid.']} photo={{src:'/media/industries/earthwork-archive.webp',alt:'Earthmoving equipment working on the Livingstone Channel excavation.'}} video={media+'features/Discovery.mp4'} poster={media+'features/Discovery.webp'} />
+
+<OwnerStories audience="BMON clients" reviews={earthwork.reviews} details={{
+  'Sarah Jenkins':{title:'Inquiries answered after hours',metric:'24/7',label:'Chat availability reported by Sarah',image:media+'owner-stories/reservation.svg',alt:'Sarah reports that lead volume doubled in the first month.'},
+  'Marcus Thorne':{title:'A stronger Google rating',metric:'3.8 → 4.9',label:'Google rating reported by Marcus',image:media+'owner-stories/reviews.svg',alt:'Two rating cards compare 3.8 stars with 4.9 stars.'},
+  'Elena Rodriguez':{title:'A website that brings in inquiries',metric:'Website',label:'A source of new leads for Elena’s team',image:media+'owner-stories/direct-order.svg',alt:'A card identifies the website as a source of inquiries.'}
+}} />
+
+<Beliefs heading="3 beliefs that guide our work with earthwork crews" beliefs={[
+  {title:'Builders need to know where you work.',text:'A builder with a pad to grade needs two answers right away. Do you take that kind of job, and will you mobilize to that site? Put your services and the towns you cover together.'},
+  {title:'A useful inquiry starts with the site.',text:'An address, a plan and a bid date give your estimator a place to start. When quantities are still unknown, let the builder send what they have.'},
+  {title:'Your estimator makes the call.',text:'A follow-up can confirm the plans arrived or arrange a walk. Your team checks access, verifies quantities and decides what to bid.'}
+]} />
+
+export const guides = [
+  {
+    "id": "check-local-search",
+    "title": "Can a local builder find your crew?",
+    "steps": [
+      [
+        "Try a search from the job site.",
+        "On your phone, search for pad grading or excavation and the name of a town you serve. See what a builder sees."
+      ],
+      [
+        "Read your listing.",
+        "Check the phone number, service area and website link. Open the link and look for the type of work you searched for."
+      ],
+      [
+        "Find a way to send plans.",
+        "Starting on that page, count the taps it takes to reach the person who handles bid invitations."
+      ]
+    ],
+    "intro": "Choose one town your crew serves and one job you want, such as rough grading a building pad. Check whether a builder can discover that service and reach estimating from a phone.",
+    "example": "Start with “pad grading in [town].” If the listing opens a page about excavation equipment, add a clear route to grading services and the bid desk. Repeat the search-to-contact walk after the edit."
+  },
+  {
+    "id": "test-bid-request",
+    "title": "Try your own bid request form",
+    "image": "earthwork-archive.webp",
+    "steps": [
+      [
+        "Pick a recent job.",
+        "Use a test address and a drawing you have permission to share. Mark the request as a test."
+      ],
+      [
+        "Send it from a phone.",
+        "Check that you can attach the drawing, enter the bid date and leave quantities blank if they are unknown."
+      ],
+      [
+        "Check the estimator’s inbox.",
+        "Confirm the drawing opens, the date is visible and the estimator can reply directly to the sender."
+      ]
+    ],
+    "intro": "Trace one test inquiry from a builder’s phone to the estimating desk. You are looking for lost attachments and missing details that force a second call.",
+    "example": "Use a fictional North Yard job, one clearly marked test drawing and a Friday bid date. Ask your estimator to read the date back and open the drawing before you mark the form checked."
+  }
+];
+
+<Guides audience="earthwork contractors" cover="/media/industries/earthwork.webp" industry="earthwork" guides={guides} />
+
+<Closing title="Make your crew easier to find when the next job goes out to bid." description="Get a free website audit. See how builders find your grading services and where they might get stuck when they try to send plans.">
+  <SalesPhone identity="Your bid desk" period="Bid activity · Last 30 days" label="Value of bids requested" alt="Illustrative earthwork bid dashboard" chartAlt="Illustrative daily value of bid requests over 30 days." stats={[['Bid requests','12'],['Site walks','5']]} />
+</Closing>

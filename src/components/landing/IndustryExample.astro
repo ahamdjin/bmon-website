@@ -1,0 +1,13 @@
+---
+import type { StorySection } from '../../lib/landing';
+const {section, base} = Astro.props as {section:StorySection;base:string};
+const dining = base.endsWith('/restaurant'), search = base.endsWith('/general-contractors');
+const heading = dining ? 'Keep track of the next sitting.' : search ? 'Be findable for the work you build.' : 'Find the project before bids go out.';
+const intro = dining ? 'See reservation requests and the waitlist together, including details your team can use before guests arrive.' : search ? 'An owner looking for a contractor often starts with a building type and a location. Your project pages can answer both.' : 'Planning decisions and permit updates give your team a starting point for researching upcoming jobs.';
+---
+<section class="lp-section trade-example">
+  <div><h2>{heading}</h2><p class="lp-lead">{intro}</p></div>
+  <div class="trade-ledger"><h3>{dining?'Reservation examples':search?'Example project searches':'Planning notice examples'}</h3>
+    <ul>{section.lead.slice(1).map(item=><li>{item}</li>)}</ul>
+  </div>
+</section>

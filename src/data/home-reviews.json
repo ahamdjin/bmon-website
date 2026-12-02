@@ -1,0 +1,42 @@
+[
+  [
+    {
+      "name": "Sarah Jenkins",
+      "role": "Operations Director",
+      "quote": "“Our lead volume doubled in the first month.”",
+      "photo": "/media/testimonials/sarah-jenkins.jpg"
+    },
+    {
+      "name": "Marcus Thorne",
+      "role": "CEO",
+      "quote": "“We went from 3.8 to 4.9 stars on Google…”",
+      "photo": "/media/testimonials/marcus-thorne.jpg"
+    },
+    {
+      "name": "Elena Rodriguez",
+      "role": "Marketing Head",
+      "quote": "“It’s a lead generation machine.”",
+      "photo": "/media/testimonials/elena-rodriguez.jpg"
+    }
+  ],
+  [
+    {
+      "name": "Marco Bianchi",
+      "role": "Owner, Trattoria Luna",
+      "quote": "“The AI books reservations at 2 AM…”",
+      "photo": "/media/testimonials/marco-bianchi.jpg"
+    },
+    {
+      "name": "Daniela Cruz",
+      "role": "GM, The Harbor Room",
+      "quote": "“The automated review requests do all the work for us.”",
+      "photo": "/media/testimonials/daniela-cruz.jpg"
+    },
+    {
+      "name": "Tony Park",
+      "role": "Owner, Seoul Bowl Co.",
+      "quote": "“No more 20% fees to delivery apps.”",
+      "photo": "/media/testimonials/tony-park.jpg"
+    }
+  ]
+]

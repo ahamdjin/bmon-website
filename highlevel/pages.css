@@ -4,7 +4,7 @@
   flex-direction: column;
   margin: 0;
   background: #fff;
-  color: #102a46;
+  color: #331046;
   font: 400 1rem/1.65 Poppins, system-ui, sans-serif;
 }
 
@@ -14,7 +14,7 @@
 }
 
 .bmon-page-header {
-  border-bottom: 1px solid #e5edf6;
+  border-bottom: 1px solid #f0e5f6;
 }
 
 .bmon-page-nav {
@@ -35,13 +35,13 @@
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  color: #172f4b;
+  color: #38174b;
   font-size: .9rem;
   font-weight: 650;
   text-decoration: none;
 }
 
-.bmon-page-nav a[aria-current="page"] { color: #1764b9; }
+.bmon-page-nav a[aria-current="page"] { color: #7d1db3; }
 
 .bmon-page-nav a:hover {
   text-decoration: underline;
@@ -50,7 +50,7 @@
 
 .bmon-page h1 {
   margin: 0;
-  color: #0c233e;
+  color: #2c0c3e;
   font-size: clamp(2.35rem, 6.4vw, 4.1rem);
   font-weight: 750;
   letter-spacing: -.035em;
@@ -60,7 +60,7 @@
 
 .bmon-page main :is(a, button):focus-visible,
 .bmon-page-header a:focus-visible {
-  outline: 2px solid #1764b9;
+  outline: 2px solid #7d1db3;
   outline-offset: 4px;
 }
 
@@ -71,26 +71,26 @@
 
 .bmon-policy p {
   margin: 12px 0 0;
-  color: #3f566f;
+  color: #5e3f6f;
   text-wrap: pretty;
 }
 
 .bmon-policy .bmon-page-date {
   margin-bottom: 22px;
-  color: #536d88;
+  color: #755388;
   font-size: .88rem;
 }
 
 .bmon-policy section {
   margin-top: 30px;
   padding-top: 22px;
-  border-top: 1px solid #e0eaf5;
+  border-top: 1px solid #ede0f5;
 }
 
 .bmon-policy h2,
 .bmon-contact-details h2 {
   margin: 0;
-  color: #102a46;
+  color: #331046;
   font-size: clamp(1.15rem, 3vw, 1.45rem);
   font-weight: 720;
   line-height: 1.3;
@@ -98,7 +98,7 @@
 }
 
 .bmon-page main a {
-  color: #1764b9;
+  color: #7d1db3;
   text-underline-offset: .16em;
 }
 
@@ -110,15 +110,15 @@
   align-items: center;
   gap: clamp(24px, 5vw, 60px);
   padding: clamp(24px, 5.5vw, 64px);
-  border: 1px solid #dcebf8;
+  border: 1px solid #eedcf8;
   border-radius: 24px;
-  background: linear-gradient(150deg, #f8fcff 20%, #e3f3ff 100%);
+  background: linear-gradient(150deg, #fcf9fe 20%, #f4e7fb 100%);
 }
 
 .bmon-contact-panel p {
   max-width: 46ch;
   margin: 18px 0 0;
-  color: #3f566f;
+  color: #5e3f6f;
   text-wrap: pretty;
 }
 
@@ -138,7 +138,7 @@
   padding: 9px 14px;
   border: 1px solid transparent;
   border-radius: 8px;
-  color: #102a46;
+  color: #331046;
   font-size: .9rem;
   font-weight: 700;
   text-align: center;
@@ -149,15 +149,15 @@
 .bmon-contact-primary:hover { background: #ffdf56; }
 
 .bmon-page main .bmon-contact-secondary {
-  border-color: #b3cce4;
+  border-color: #d2b3e4;
   background: #fff;
 }
 
-.bmon-contact-secondary:hover { box-shadow: 0 4px 12px #193b6518; }
+.bmon-contact-secondary:hover { box-shadow: 0 4px 12px #4a196518; }
 
 .bmon-contact-details {
   padding: clamp(18px, 3vw, 30px);
-  border: 1px solid #dcebf8;
+  border: 1px solid #eedcf8;
   border-radius: 16px;
   background: #fff;
 }
@@ -166,7 +166,7 @@
   display: grid;
   gap: 6px;
   margin-top: 12px;
-  color: #4b647f;
+  color: #6c4b7f;
   font-style: normal;
 }
 
@@ -180,7 +180,7 @@
 
 .bmon-contact-audit {
   margin: 20px 0 0;
-  color: #3f566f;
+  color: #5e3f6f;
   text-wrap: pretty;
 }
 

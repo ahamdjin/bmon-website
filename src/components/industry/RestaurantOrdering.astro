@@ -1,0 +1,89 @@
+---
+import { capturedSection } from '../../lib/industry-capture';
+const source = capturedSection('section-restaurant');
+const defaultCaptions = [
+  'Give diners a mobile menu they can order from directly.',
+  'Put your menu in reach when someone nearby searches for dinner.',
+  'A website that turns visits into reservations.',
+];
+const {heading='From a local search to your restaurant', captions=defaultCaptions, photo, video, poster} = Astro.props;
+const esc = (s:string) => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const clips = ['search'];
+let clip = 0;
+let caption = 0;
+let section = source
+  .replace('class="section-restaurant"', 'class="section-restaurant bmon-ordering" aria-labelledby="restaurant-ordering"')
+  .replace(/<h2 class="h3">[\s\S]*?<\/h2>/, `<h2 class="h3" id="restaurant-ordering">${esc(heading)}</h2>`)
+  .replace(/<div [^>]*class="restaurant-wrap_box-lottie"[^>]*data-src="[^"]*animation%204.json"[^>]*>[\s\S]*?<\/svg><\/div>/,  `<picture class="restaurant-site-demo" id="restaurant-smart-website"><source media="(prefers-reduced-motion: reduce)" srcset="/media/industries/bmon-restaurants/ordering/smart-website-still.webp"><img src="/media/industries/bmon-restaurants/ordering/smart-website.gif" width="428" height="392" alt="BMON Smart Website demo" loading="lazy"></picture>`)
+  .replace(/<div\b[^>]*class="restaurant-wrap_box-lottie"[^>]*>/g, () => `<div class="restaurant-wrap_box-lottie" aria-hidden="true" data-ordering-clip="/media/industries/bmon-restaurants/ordering/${clips[clip++]}.json">`)
+  .replace(/<div class="h5">[^<]*<\/div>/g, () => `<div class="h5">${esc(captions[caption++])}</div>`);
+if (photo) section = section.replace(/<img\b[^>]*class="img-cover"[^>]*>/, `<img class="img-cover" src="${esc(photo.src)}" alt="${esc(photo.alt)}" loading="lazy">`);
+if (video) section = section.replace(/<div class="restaurant-wrap_box-lottie"[^>]*>[\s\S]*?<\/svg><\/div>/, `<video class="earth-search-preview" muted loop playsinline preload="none" poster="${esc(poster)}"><source src="${esc(video)}" type="video/mp4"></video>`);
+if (clip !== clips.length || caption !== captions.length) throw new Error('Unexpected restaurant ordering card count');
+---
+<Fragment set:html={section} />
+<script is:inline>
+  document.querySelectorAll('.earth-search-preview').forEach(v=>{
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    let visible=false;
+    const sync=()=>visible && !motion.matches ? v.play().catch(()=>{}) : v.pause();
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(v);
+    motion.addEventListener('change',sync);
+  });
+  window.Webflow = window.Webflow || [];
+  window.Webflow.push(() => {
+    const player = window.Webflow.require('lottie')?.lottie;
+    if (!player) return;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll('[data-ordering-clip]').forEach(card => {
+      let animation;
+      let visible = false;
+      function sync() {
+        if (!visible || reduced.matches || document.hidden) {
+          animation?.pause();
+          return;
+        }
+        if (!animation) {
+          const layer = document.createElement('div');
+          layer.className = 'ordering-player';
+          card.append(layer);
+          animation = player.loadAnimation({container:layer, renderer:'svg', loop:true, autoplay:false, path:card.dataset.orderingClip});
+          animation.addEventListener('DOMLoaded', () => {
+            card.classList.add('ordering-loaded');
+            sync();
+          });
+        }
+        animation.play();
+      }
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      }).observe(card);
+      reduced.addEventListener('change', sync);
+      document.addEventListener('visibilitychange', sync);
+    });
+  });
+</script>
+<style is:global>
+.earth-search-preview {display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+.ordering-player {position:absolute;inset:0}
+.ordering-loaded > svg {visibility:hidden}
+@media(prefers-reduced-motion:reduce){
+  .earth-search-preview {display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+.ordering-player {display:none}
+  .ordering-loaded > svg {visibility:visible}
+}
+.bmon-ordering .restaurant-wrap_box-card.cc-gradient {
+  background:linear-gradient(155deg,#f8f1fb,#e2c7ed);
+  color:#2b1934;
+}
+.bmon-ordering .restaurant-wrap_box-inner > .restaurant-wrap_box-card:last-child {
+  background:#f8f5f9;
+  color:#2b1934;
+}
+.bmon-ordering .cc-gradient .restaurant-wrap_box-lottie {filter:hue-rotate(160deg)}
+.bmon-ordering .restaurant-wrap_box-inner > .restaurant-wrap_box-card:last-child {display:grid;grid-template-rows:minmax(0,1fr) auto;gap:1em;padding:clamp(18px,3vw,42px)}
+.restaurant-site-demo {display:grid;place-items:center;align-self:stretch;min-width:0;min-height:0}
+.restaurant-site-demo img {display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:center}
+.bmon-ordering .h3 {text-wrap:balance}
+</style>

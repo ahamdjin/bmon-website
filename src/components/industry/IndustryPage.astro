@@ -1,0 +1,12 @@
+---
+import IndustryLanding from '../../layouts/IndustryLanding.astro';
+import Features from './RestaurantFeatures.astro';
+import Beliefs from './RestaurantBeliefs.astro';
+import Closing from './RestaurantClosing.astro';
+
+const {path,page} = Astro.props;
+const {Content,frontmatter:{hero,title,description,footerAudit}} = page;
+---
+<IndustryLanding {path} {hero} {title} {description} {footerAudit}>
+  <Content components={{Beliefs,Closing,Features}}/>
+</IndustryLanding>

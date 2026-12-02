@@ -1,0 +1,337 @@
+---
+title: Marketing for Chiropractic Practices | BMON
+description: "Help nearby patients find your practice and contact the front desk about a first visit."
+hero:
+  label: BMON for chiropractic practices
+  lead: Help nearby patients
+  focus: find your practice.
+  rotate: ["get directions.", "ask about a visit.", "request a time."]
+  poster: /media/industries/bmon-chiropractor-marketing/hero-audit-poster.webp
+  video: /media/industries/bmon-chiropractor-marketing/hero-audit-loop.mp4
+  alt: "Illustrative visibility audit for chiropractic practices, with local search results and contact details."
+---
+
+import Stories from '../../components/industry/RestaurantStories.astro';
+import Reviews from '../../components/industry/RestaurantReviews.astro';
+import Ordering from '../../components/industry/RestaurantOrdering.astro';
+import OwnerStories from '../../components/industry/RestaurantOwnerStories.astro';
+import Guides from '../../components/industry/RestaurantGuides.astro';
+import SalesPhone from '../../components/industry/RestaurantSalesPhone.astro';
+import clients from '../../data/landing/industries_general-contractors.json';
+
+export const motionLabels = {
+  "query": "Chiropractor near me",
+  "Your restaurant": "Your chiropractic office",
+  "Lunch menu  ·  Open now": "Practice information",
+  "House burger": "Preferred day",
+  "Crispy fries": "Contact method",
+  "Garden bowl": "Visit type",
+  "$14.50": "Wednesday",
+  "$5.00": "Phone call",
+  "$12.00": "First visit",
+  "Your direct order": "Your visit request",
+  "Guest follow-up": "Front desk follow-up",
+  "After their first visit": "After a first-visit request",
+  "Dinner for two": "Request received",
+  "Send a personal invite": "Offer a visit time",
+  "Return table booked": "First visit booked",
+  "BMON  /  Guest activity": "BMON  /  Desk activity",
+  "Your rewards": "Your front desk",
+  "Next lunch reward": "First visit request",
+  "300 of 400 points": "3 of 4 details received",
+  "Earn on direct orders": "Waiting on a time choice",
+  "View rewards": "View request"
+};
+
+export const auditLabels = {
+  "Your restaurant": "Your chiropractic office",
+  "Menu in search": "Clinic information",
+  "Oak Street Kitchen": "Nearby provider A",
+  "Fig & Rye": "Nearby provider B",
+  "The Corner Table": "Nearby provider C",
+  "Where guests get stuck": "Where people get stuck",
+  "Menu is hard to find": "Services are hard to find",
+  "Link your menu from your listing.": "Link your services from your listing.",
+  "Hours differ online": "Hours differ online",
+  "Match the hours on your website.": "Match the hours on your website.",
+  "No direct booking link": "No clear contact link",
+  "Give guests one way to reserve.": "Put contact details on the service page.",
+  "Illustrative restaurant audit": "Illustrative visibility audit"
+};
+
+<Stories id="chiropractor-marketing-stories" heading={"Give new patients a clear path to their first visit."} cards={[
+  {
+    "title": "Make the first visit easy to find.",
+    "detail": "Put the new-patient appointment link beside the practice phone number.",
+    "labels": [
+      "Clinic information",
+      "First visits",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Show the right office.",
+    "detail": "Keep your address, suite number and opening hours consistent across your listings.",
+    "labels": [
+      "Clinic information",
+      "Map searches",
+      "Map view",
+      "Directions"
+    ]
+  },
+  {
+    "title": "Explain what to expect.",
+    "detail": "Tell new patients how long to allow and what to bring to reception.",
+    "labels": [
+      "Clinic information",
+      "Visit information",
+      "Inquiry",
+      "Booked"
+    ]
+  },
+  {
+    "title": "Offer a callback.",
+    "detail": "Let someone choose a contact method without entering a health history in the inquiry form.",
+    "labels": [
+      "Clinic information",
+      "Callback requests",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Give directions from the street.",
+    "detail": "Describe parking, the entrance and how to find the front desk.",
+    "labels": [
+      "Clinic information",
+      "Direction requests",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Help patients change a time.",
+    "detail": "Make the office contact easy to find in the appointment confirmation.",
+    "labels": [
+      "Clinic information",
+      "Schedule changes",
+      "Requested",
+      "Changed"
+    ]
+  },
+  {
+    "title": "Answer payment questions.",
+    "detail": "Tell visitors who can confirm fees or check a coverage question before they book.",
+    "labels": [
+      "Clinic information",
+      "Front desk calls",
+      "New",
+      "Returning"
+    ]
+  },
+  {
+    "title": "Keep returning visits simple.",
+    "detail": "Give established patients a direct path to book their next visit.",
+    "labels": [
+      "Clinic information",
+      "Return visits",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Read the listing on a phone.",
+    "detail": "Open your map listing as a new patient would. Tap the number and check that it reaches your front desk.",
+    "labels": [
+      "Clinic information",
+      "Listing visits",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Start with the right question.",
+    "detail": "Label the first field “Preferred day” so visitors know what detail to have ready.",
+    "labels": [
+      "Clinic information",
+      "Form starts",
+      "Opened",
+      "Started"
+    ]
+  },
+  {
+    "title": "Give the request a home.",
+    "detail": "Send each visit request to the front desk with the original contact details attached.",
+    "labels": [
+      "Clinic information",
+      "Requests routed",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Answer after closing.",
+    "detail": "Let a new patient leave a message when the office is closed and pick it up next business day.",
+    "labels": [
+      "Clinic information",
+      "After-hours leads",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Confirm the next step.",
+    "detail": "Tell the sender when the front desk will reply and how to reach you if the details change.",
+    "labels": [
+      "Clinic information",
+      "Confirmations",
+      "Sent",
+      "Answered"
+    ]
+  },
+  {
+    "title": "See what is missing.",
+    "detail": "Flag an incomplete visit request so the office can ask one follow-up question.",
+    "labels": [
+      "Clinic information",
+      "Open requests",
+      "Missing",
+      "Received"
+    ]
+  },
+  {
+    "title": "Make the reminder useful.",
+    "detail": "Include the agreed date and office contact when you confirm a first visit.",
+    "labels": [
+      "Clinic information",
+      "Reminders",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Look back at the month.",
+    "detail": "Compare website inquiries with completed callbacks to see where the front desk can follow up.",
+    "labels": [
+      "Clinic information",
+      "Monthly inquiries",
+      "Week 1",
+      "Week 4"
+    ]
+  }
+]} />
+
+<Features lead={"When a patient is choosing a practice,"} focus="make it easy to reach you." panels={[
+  {
+    "tab": "Get found",
+    "label": "Local search",
+    "text": "Put the new-patient appointment link beside the practice phone number.",
+    "poster": "/media/industries/bmon-chiropractor-marketing/features/Discovery.webp",
+    "alt": "Chiropractor near me. A local result appears.",
+    "video": "/media/industries/bmon-chiropractor-marketing/features/Discovery.mp4",
+    "duration": 6.333333333333333
+  },
+  {
+    "tab": "Collect details",
+    "label": "Visit request",
+    "text": "Ask for the preferred day, contact method and visit type so the front desk can make a useful first reply.",
+    "poster": "/media/industries/bmon-chiropractor-marketing/features/Order.webp",
+    "alt": "Three fields collect preferred day, contact method and visit type.",
+    "video": "/media/industries/bmon-chiropractor-marketing/features/Order.mp4",
+    "duration": 9.633333333333333
+  },
+  {
+    "tab": "Follow up",
+    "label": "Front desk follow-up",
+    "text": "Confirm the request arrived and give the new patient a way to arrange a first visit.",
+    "poster": "/media/industries/bmon-chiropractor-marketing/features/Follow.webp",
+    "alt": "Request received, then first visit booked.",
+    "video": "/media/industries/bmon-chiropractor-marketing/features/Follow.mp4",
+    "duration": 6.208333333333333
+  },
+  {
+    "tab": "Track requests",
+    "label": "Your front desk",
+    "text": "See which inquiries are ready for the front desk and which are waiting for a reply.",
+    "poster": "/media/industries/bmon-chiropractor-marketing/features/Rewards.webp",
+    "alt": "First visit request request status."
+  }
+]} />
+
+import restaurantClients from '../../data/landing/industries_restaurant.json';
+
+<Reviews rows={[clients.reviews,restaurantClients.reviews]} rowLabels={['BMON client reviews','More BMON client reviews']} />
+
+<Ordering heading={"From a local search to a first visit"} captions={["Put the new-patient appointment link beside the practice phone number.", "Show up when a new patient searches for a chiropractor nearby.", "Give visitors a direct way to send a visit request."]} photo={{"src": "/media/industries/practice-site-1.webp", "alt": "Clinic information project illustration"}} video="/media/industries/bmon-chiropractor-marketing/features/Discovery.mp4" poster="/media/industries/bmon-chiropractor-marketing/features/Discovery.webp" />
+
+<OwnerStories audience="BMON clients" reviews={clients.reviews} details={{
+  'Sarah Jenkins':{title:'Inquiries answered after hours',metric:'24/7',label:'Chat availability reported by Sarah',image:'/media/industries/bmon-earthwork/owner-stories/reservation.svg',alt:'Sarah reports that lead volume doubled in the first month.'},
+  'Marcus Thorne':{title:'A stronger Google rating',metric:'3.8 → 4.9',label:'Google rating reported by Marcus',image:'/media/industries/bmon-earthwork/owner-stories/reviews.svg',alt:'Two rating cards compare 3.8 stars with 4.9 stars.'},
+  'Elena Rodriguez':{title:'A website that brings in inquiries',metric:'Website',label:'A source of new leads for Elena’s team',image:'/media/industries/bmon-earthwork/owner-stories/direct-order.svg',alt:'A card identifies the website as a source of inquiries.'}
+}} />
+
+<Beliefs heading={"3 beliefs that guide our work with chiropractic practices"} beliefs={[
+  {
+    "title": "Make the first visit easy to find.",
+    "text": "Put the new-patient appointment link beside the practice phone number. Put that answer on the page where people first arrive."
+  },
+  {
+    "title": "Explain what to expect.",
+    "text": "Tell new patients how long to allow and what to bring to reception. Let someone check this from a phone before making the call."
+  },
+  {
+    "title": "Keep returning visits simple.",
+    "text": "Give established patients a direct path to book their next visit. Give your team the final say on scheduling and next steps."
+  }
+]} />
+
+export const guides = [
+  {
+    "id": "local-search-check",
+    "title": "Can a new patient find your chiropractic office?",
+    "steps": [
+      [
+        "Search from your phone.",
+        "Try “Chiropractor near me” in a town you serve. Look for your listing."
+      ],
+      [
+        "Open the result.",
+        "Open the website from the listing. Read the page heading and check that it names the service you searched for and the area you serve."
+      ],
+      [
+        "Try the contact link.",
+        "Check that the listed number reaches your front desk."
+      ]
+    ],
+    "intro": "Look at your practice listing as someone planning a first visit. Check how easily they can find your office, understand where to park and reach reception.",
+    "example": "Follow the listing to your mobile site. Look for a first-visit link and directions to the correct suite. If you have multiple offices, confirm the phone number belongs to that location."
+  },
+  {
+    "id": "test-your-form",
+    "title": "Try your own visit request form",
+    "image": "practice-site-1.webp",
+    "steps": [
+      [
+        "Start from your homepage.",
+        "Find the link for a visit request on your phone."
+      ],
+      [
+        "Send a test.",
+        "Use fictional details for the preferred day, contact method and visit type. Mark the request as a test."
+      ],
+      [
+        "Check the reply.",
+        "Confirm your front desk received the details and can reply using the contact information provided."
+      ]
+    ],
+    "intro": "Use a fictional name and a contact method your front desk controls. Walk through a first-visit request together, using only scheduling details.",
+    "example": "Request a Wednesday callback. Check whether the confirmation clearly says a time is requested or an appointment is booked. Reception and the patient should see the same status."
+  }
+];
+
+<Guides audience={"chiropractic practices"} cover="/media/industries/chiropractor-marketing.webp" industry="chiropractor-marketing" guides={guides} />
+
+<Closing title={"Help the next patient find your front desk."} description={"Get a free website audit. See how someone looking for a chiropractic appointment finds you and what happens when they try to reach your front desk."}>
+  <SalesPhone identity={"Your front desk"} period="Inquiry activity · Last 30 days" label="Website inquiries" dailyInquiries={[0,1,0,1,2,1,0,1,1,0,2,1,1,2,1,0,2,1,2,1,2,2,1,2,1,2,1,3,2,2]} alt="Example inquiry dashboard" chartAlt="Illustrative inquiry activity over 30 days." stats={[["Callbacks", "24"], ["First visits", "9"]]} />
+</Closing>

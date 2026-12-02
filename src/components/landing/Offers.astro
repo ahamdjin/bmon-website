@@ -1,0 +1,8 @@
+---
+import {labels,localized,type Landing} from '../../lib/landing';
+import ActionLink from './ActionLink.astro';
+const {page} = Astro.props as {page:Landing};
+---
+<section class="lp-section" id="packages"><h2>{page.offersTitle}</h2><div class="lp-offers">{page.offers.map(o=><article>
+<h3>{o.title}</h3><strong>{o.price}</strong><p>{o.text}</p><ul>{o.features.map(f=><li>{f}</li>)}</ul>
+<ActionLink quiet href={localized(page.lang,'checkout')}>{labels[page.lang].order}</ActionLink></article>)}</div></section>

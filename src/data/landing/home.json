@@ -1,0 +1,114 @@
+{
+  "path": "/",
+  "lang": "en",
+  "base": "",
+  "title": "Get More Customers Without Chasing Them",
+  "intro": "AI-powered business optimization that brings new leads and keeps customers coming back, without lifting a finger.",
+  "sections": [
+    {
+      "title": "Our Work",
+      "lead": [
+        "A deeper look into how our AI-driven systems optimize your business."
+      ],
+      "cards": [
+        {
+          "title": "A cleaner first impression for every visit",
+          "text": "Your website is your digital storefront, but most are just static brochures. We build smart, AI-driven websites that actively work to convert visitors into leads. From local search optimization to seamless mobile experiences, your new site will be a 24/7 sales machine.",
+          "points": []
+        },
+        {
+          "title": "Answer leads the moment they reach out",
+          "text": "Never miss a lead again. Our trained AI receptionist handles inquiries, answers questions, and books appointments around the clock. Whether they text or call, your customers get instant, accurate responses, keeping your pipeline full even while you sleep.",
+          "points": []
+        },
+        {
+          "title": "Show up when nearby buyers start searching",
+          "text": "Stop hiding on the second page of Google. Our compounding SEO strategies prioritize local search visibility, ensuring your business shows up exactly when nearby customers are ready to buy. Build long-term authority and reduce your reliance on expensive paid ads.",
+          "points": []
+        },
+        {
+          "title": "Turn good service into visible trust",
+          "text": "Trust is the currency of the internet. We help you automatically generate more 5-star reviews while intercepting negative feedback before it goes public. Turn your best customers into your loudest advocates and make choosing your business a no-brainer.",
+          "points": []
+        }
+      ],
+      "points": []
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Sarah Jenkins",
+      "role": "Operations Director",
+      "quote": "Our lead volume doubled in the first month. The AI chatbot handles inquiries 24/7, and we just wake up to booked appointments.",
+      "photo": "/media/testimonials/sarah-jenkins.jpg"
+    },
+    {
+      "name": "Marcus Thorne",
+      "role": "CEO",
+      "quote": "The review management system completely transformed our online reputation. We went from 3.8 to 4.9 stars on Google in weeks.",
+      "photo": "/media/testimonials/marcus-thorne.jpg"
+    },
+    {
+      "name": "Elena Rodriguez",
+      "role": "Marketing Head",
+      "quote": "Finally, a website that actually works for us instead of just looking pretty. It's a lead generation machine.",
+      "photo": "/media/testimonials/elena-rodriguez.jpg"
+    }
+  ],
+  "offers": [
+    {
+      "title": "Smart Website",
+      "text": "A polished website that explains the offer quickly, feels credible on mobile, and moves more visitors toward a call or form.",
+      "price": "$ 497 /mo",
+      "features": [
+        "Custom site for your business",
+        "Local search ready structure",
+        "Monthly content and design updates",
+        "Fast mobile and desktop pages",
+        "SEO Friendly and Calendar",
+        "AI contact form included"
+      ]
+    },
+    {
+      "title": "AI Chatbot + Voice",
+      "text": "Chat and voice coverage that responds instantly, qualifies intent, and keeps conversations moving even after hours.",
+      "price": "$ 497 /mo",
+      "features": [
+        "AI assistant for your business",
+        "Chat and voice coverage",
+        "Instant lead capture and routing",
+        "Calendar booking integration",
+        "Missed call follow up",
+        "Multi language support included"
+      ]
+    },
+    {
+      "title": "Local SEO",
+      "text": "A steadier local search presence built to help the right customers find you first and convert with more confidence.",
+      "price": "$ 997 /mo",
+      "features": [
+        "Google ranking growth strategy",
+        "Target keyword mapping",
+        "Monthly optimization and reporting",
+        "Local SEO priority",
+        "Compounding search visibility",
+        "Less reliance on paid ads"
+      ]
+    },
+    {
+      "title": "Review Management",
+      "text": "Automated review flows that increase positive signals, protect reputation, and make choosing your business feel easier.",
+      "price": "$ 347 /mo",
+      "features": [
+        "Email and SMS review asks",
+        "Brand voice review replies",
+        "Google profile optimization",
+        "Review monitoring and alerts",
+        "Private complaint recovery flow",
+        "Instant review scan card"
+      ]
+    }
+  ],
+  "offersTitle": "Packages",
+  "reviewsTitle": "What Our Clients Say"
+}

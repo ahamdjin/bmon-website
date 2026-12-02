@@ -1,0 +1,57 @@
+---
+import AboutOpening from './AboutOpening.astro';
+import ClinicStudy from '../industry/ClinicStudy.astro';
+import TestingStudy from '../industry/TestingStudy.astro';
+import ContractorStudy from '../industry/ContractorStudy.astro';
+import DemolitionStudy from '../industry/DemolitionStudy.astro';
+import PropertyStudy from '../industry/PropertyStudy.astro';
+import SurveyStudy from '../industry/SurveyStudy.astro';
+import RestaurantStudy from '../industry/RestaurantStudy.astro';
+import EarthworkStudy from '../industry/EarthworkStudy.astro';
+import Site from '../../layouts/Site.astro';
+import Header from '../Header.astro';
+import Footer from '../Footer.astro';
+import Reviews from '../Reviews.astro';
+import Hero from './Hero.astro';
+import {workflows} from '../../data/industry-workflows';
+import {industryStories} from '../../data/industry-stories';
+import IndustryAudit from './IndustryAudit.astro';
+import IndustryExample from './IndustryExample.astro';
+import IndustryHero from './IndustryHero.astro';
+import '../../styles/industry.css';
+import StorySection from './StorySection.astro';
+import Offers from './Offers.astro';
+import ConversionPage from './ConversionPage.astro';
+import ActionLink from './ActionLink.astro';
+import {industries,industryName,labels,localized,type Landing} from '../../lib/landing';
+import '../../styles/landings.css';
+import '../../styles/buyer-studies.css';
+const {page,path=page.path}=Astro.props as {page:Landing;path?:string};
+const {lang,base}=page, industry=industries.find(i=>i[0]===base);
+const photo=industry?'/media/industries/'+base.split('/').pop()+'.webp':(!base?'/media/bmon-search-visibility-poster.webp':undefined);
+const conversion=['contactform','calendar','checkout','trial'].includes(base);
+const category=industry?industryName(industry,lang):undefined;
+const servicesSection=page.sections.find(s=>s.title.startsWith('Engineered for') || s.title.startsWith('Everything Your Practice')) ?? page.sections.find(s=>s.title==='Our Work');
+const description=industryStories[base]?.intro || page.intro || page.title;
+const faqPattern=/faq|자주|常见/i, portfolioPattern=/websites we've built|제작한|打造的|建设的|建成的/i;
+---
+<Site {path} {lang} {base} title={page.title+' | BMON'} {description} bodyClass="lp-page">
+<link slot="styles" rel="stylesheet" href="/preview.css" />
+<Header/>
+<main id="main" class:list={['lp-main', {'trade-page':industry}]}>
+{base==='industries/restaurant' ? <RestaurantStudy/> : base==='industries/earthwork' ? <EarthworkStudy/> : base==='industries/survey' && lang==='en' ? <SurveyStudy/> : base==='industries/property-management' && lang==='en' ? <PropertyStudy/> : base==='industries/demolition' && lang==='en' ? <DemolitionStudy/> : base==='industries/general-contractors' && lang==='en' ? <ContractorStudy/> : base==='industries/asbestos' && lang==='en' ? <TestingStudy/> : base==='chiropractor-marketing' && lang==='en' ? <ClinicStudy/> : conversion ? <ConversionPage {page}/> : page.legal ?
+  <article class="lp-legal"><h1>{page.title}</h1><div set:html={page.legal}/></article> :
+  <>
+    {base==='about' && lang==='en' ? <AboutOpening title={page.title}/> : industry && category ? <IndustryHero {page} {category}/> : <Hero {page} {photo} {category}/>}
+    {page.sections.map((section,i)=>industry && i===0 && ['industries/asbestos','industries/demolition','industries/general-contractors','industries/restaurant'].includes(base) ? <IndustryExample {section} {base}/> : <StorySection id={industry ? section===servicesSection?'industry-services':faqPattern.test(section.title)?'industry-faq':undefined : undefined} {section} faq={faqPattern.test(section.title)} portfolio={base==='chiropractor-marketing'&&portfolioPattern.test(section.title)}/>)}
+    {industry && <section class="lp-section trade-answer"><h2>{workflows[base].question}</h2><div><p>{workflows[base].answer}</p><ActionLink quiet href="/booking/">Discuss your setup</ActionLink></div></section>}
+    {base==='about' && <ActionLink href="/booking/">Book a call</ActionLink>}
+    {page.offers.length>0 && <Offers {page}/>}
+    {page.reviews.length>0 && <div id="industry-reviews"><Reviews title={page.reviewsTitle || labels[lang].stories} rows={[page.reviews]}/></div>}
+    {industry && category && <IndustryAudit industry={category}/>}
+    {base==='bmondata' && <ActionLink quiet href={localized(lang,'contactform')}>{labels[lang].contact}</ActionLink>}
+  </>}
+</main>
+<Footer/>
+
+</Site>

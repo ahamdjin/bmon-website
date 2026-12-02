@@ -1,0 +1,76 @@
+{
+  "path": "/about/",
+  "lang": "en",
+  "base": "about",
+  "title": "Good local businesses shouldn't lose customers because of bad systems.",
+  "intro": "About BMON",
+  "sections": [
+    {
+      "title": "The problem we saw",
+      "lead": [
+        "Small and local businesses are often excellent at the actual work they do. But they lose customers because their digital systems are fragmented, outdated, slow, or require too much manual effort.",
+        "The owner ends up becoming the integration between websites, leads, calls, texts, calendars, reviews, Google listings, and CRM systems. That's the gap BMON was created to close."
+      ],
+      "cards": [],
+      "points": []
+    },
+    {
+      "title": "Why BMON exists",
+      "lead": [
+        "Technology should reduce work, not create more of it. AI should solve practical business problems instead of being added simply because it's fashionable.",
+        "The goal isn't to sell businesses more software. The goal is to build and manage systems that quietly work behind the business — helping attract customers, respond faster, automate repetitive work, improve local visibility, and create a better customer experience.",
+        "Automation should help a business respond faster, operate consistently, and allow the owner and staff to focus on customers and actual operations."
+      ],
+      "cards": [],
+      "points": []
+    },
+    {
+      "title": "What we build",
+      "lead": [
+        "We connect the customer journey instead of selling disconnected services. Each step hands off cleanly to the next."
+      ],
+      "cards": [],
+      "points": []
+    },
+    {
+      "title": "The human + technology side",
+      "lead": [
+        "Automation does not mean removing humans. The purpose is to automate repetitive work and improve response time while allowing people to focus on conversations, service, judgment, and relationships where humans matter.",
+        "On the technology side, Ahmad Yar works across AI automation, connected business systems, backend infrastructure, and the workflows that allow BMON's solutions to operate as one system rather than a collection of disconnected tools."
+      ],
+      "cards": [],
+      "points": []
+    },
+    {
+      "title": "Who BMON is for",
+      "lead": [
+        "Businesses that are good at what they do but need better systems around how customers find them, contact them, and move through the business."
+      ],
+      "cards": [],
+      "points": []
+    },
+    {
+      "title": "Our approach",
+      "lead": [],
+      "cards": [],
+      "points": [
+        "01 Understand the business first",
+        "02 Find the bottlenecks",
+        "03 Connect the systems",
+        "04 Automate what should be automated",
+        "05 Keep humans where humans add value",
+        "06 Measure what actually affects the business"
+      ]
+    },
+    {
+      "title": "If your business is already doing good work but the systems around it are slowing growth down, that's where we can help.",
+      "lead": [],
+      "cards": [],
+      "points": [
+        "Book a call"
+      ]
+    }
+  ],
+  "reviews": [],
+  "offers": []
+}

@@ -1,0 +1,169 @@
+{
+  "path": "/industries/asbestos/",
+  "lang": "en",
+  "base": "industries/asbestos",
+  "title": "Websites and Consultation Requests for Asbestos Testing Firms",
+  "intro": "The data-driven growth engine built specifically for asbestos and environmental testing firms.",
+  "sections": [
+    {
+      "title": "Live Updates on Planning & Permits",
+      "lead": [
+        "Stop waiting for clients to find you. We provide our asbestos testing partners with real-time, live updates on Planning Department decisions and Building & Safety new permit statuses. Know exactly when a commercial or residential project is approved, so you can pitch your abatement and testing services before the competition even knows the project exists.",
+        "GOVERNMENT OPERATIONS COMMITTEE REPORT relative to Proposed First Amendment...",
+        "PLANNING AND LAND USE MANAGEMENT COMMITTEE REPORT relative to executing...",
+        "HEARING PROTEST, APPEALS OR OBJECTIONS to Building and Safety Department... 4120 South Normandie Ave",
+        "HEARING PROTEST, APPEALS OR OBJECTIONS to Building and Safety Department... 5036 North Vineland Ave"
+      ],
+      "cards": [],
+      "points": [
+        "Real-time Building & Safety permit status alerts",
+        "Planning Department decision tracking",
+        "Direct outreach integration to project owners"
+      ]
+    },
+    {
+      "title": "Engineered for Asbestos Professionals",
+      "lead": [
+        "We replace generic marketing with highly informative, data-driven systems designed specifically for environmental compliance and testing."
+      ],
+      "cards": [
+        {
+          "title": "Capture High-Intent Searches",
+          "text": "When property owners discover potential hazards, they search immediately. We position your firm at the top of local search results to capture emergency and compliance-driven traffic.",
+          "points": []
+        },
+        {
+          "title": "Automated Pre-Qualification",
+          "text": "Filter out low-value residential inquiries. Our AI intake system asks precise questions about square footage, material types, and timeline before booking.",
+          "points": []
+        },
+        {
+          "title": "Permit-Triggered Outreach",
+          "text": "Combine our live Planning Department data with automated outreach to contact property developers the moment their renovation or demolition permits are filed.",
+          "points": []
+        },
+        {
+          "title": "Compliance & Trust Building",
+          "text": "Asbestos testing requires immense trust. We automate the collection of 5-star reviews and showcase your certifications prominently to convert visitors faster.",
+          "points": []
+        },
+        {
+          "title": "Instant Response Systems",
+          "text": "Property managers need fast answers. Our AI handles inquiries 24/7, providing accurate information about your testing protocols and turnaround times.",
+          "points": []
+        },
+        {
+          "title": "Seamless Scheduling",
+          "text": "Integrate your field team's calendar directly into the site, allowing commercial clients to book site visits without endless email chains.",
+          "points": []
+        }
+      ],
+      "points": []
+    },
+    {
+      "title": "Our Work",
+      "lead": [
+        "A deeper look into how our specialized systems optimize environmental testing businesses."
+      ],
+      "cards": [
+        {
+          "title": "A highly credible first impression for property owners",
+          "text": "When dealing with hazardous materials, trust is everything. We build smart, authoritative websites that highlight your certifications, showcase your compliance expertise, and actively work to convert property managers into booked site visits. From local search optimization to seamless mobile experiences, your new site acts as a 24/7 digital estimator.",
+          "points": []
+        },
+        {
+          "title": "Answer emergency requests the moment they reach out",
+          "text": "Never miss a high-value commercial lead again. Our trained AI receptionist handles inquiries, asks the right questions about square footage and material types, and books inspections around the clock. Whether they text or call, your customers get instant, accurate responses, keeping your dispatch schedule full even while you sleep.",
+          "points": []
+        },
+        {
+          "title": "Show up when local developers start pulling permits",
+          "text": "Stop hiding on the second page of Google. Our compounding SEO strategies prioritize local search visibility for high-intent keywords like 'commercial asbestos survey' or 'demolition hazard testing'. Ensure your business shows up exactly when nearby contractors and property owners are ready to buy.",
+          "points": []
+        },
+        {
+          "title": "Turn compliant service into visible local trust",
+          "text": "Property managers rely on reviews when choosing an environmental consultant. We help you automatically generate more 5-star reviews after successful clearances, while intercepting negative feedback before it goes public. Turn your best clients into your loudest advocates.",
+          "points": []
+        }
+      ],
+      "points": []
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Sarah Jenkins",
+      "role": "Operations Director",
+      "quote": "Our lead volume doubled in the first month. The AI chatbot handles inquiries 24/7, and we just wake up to booked appointments.",
+      "photo": "/media/testimonials/sarah-jenkins.jpg"
+    },
+    {
+      "name": "Marcus Thorne",
+      "role": "CEO",
+      "quote": "The review management system completely transformed our online reputation. We went from 3.8 to 4.9 stars on Google in weeks.",
+      "photo": "/media/testimonials/marcus-thorne.jpg"
+    },
+    {
+      "name": "Elena Rodriguez",
+      "role": "Marketing Head",
+      "quote": "Finally, a website that actually works for us instead of just looking pretty. It's a lead generation machine.",
+      "photo": "/media/testimonials/elena-rodriguez.jpg"
+    }
+  ],
+  "offers": [
+    {
+      "title": "Smart Website",
+      "text": "A polished website that explains the offer quickly, feels credible on mobile, and moves more asbestos visitors toward a call or form.",
+      "price": "$ 497 /mo",
+      "features": [
+        "Custom site for your asbestos business",
+        "Local search ready structure",
+        "Monthly content and design updates",
+        "Fast mobile and desktop pages",
+        "SEO Friendly and Calendar",
+        "AI contact form included"
+      ]
+    },
+    {
+      "title": "AI Chatbot + Voice",
+      "text": "Chat and voice coverage that responds instantly, qualifies intent, and keeps asbestos conversations moving even after hours.",
+      "price": "$ 497 /mo",
+      "features": [
+        "AI assistant for your asbestos business",
+        "Chat and voice coverage",
+        "Instant lead capture and routing",
+        "Calendar booking integration",
+        "Missed call follow up",
+        "Multi language support included"
+      ]
+    },
+    {
+      "title": "Local SEO",
+      "text": "A steadier local search presence built to help the right asbestos customers find you first and convert with more confidence.",
+      "price": "$ 997 /mo",
+      "features": [
+        "Google ranking growth strategy",
+        "Target keyword mapping",
+        "Monthly optimization and reporting",
+        "Local SEO priority",
+        "Compounding search visibility",
+        "Less reliance on paid ads"
+      ]
+    },
+    {
+      "title": "Review Management",
+      "text": "Automated review flows that increase positive signals, protect reputation, and make choosing your asbestos business feel easier.",
+      "price": "$ 347 /mo",
+      "features": [
+        "Email and SMS review asks",
+        "Brand voice review replies",
+        "Google profile optimization",
+        "Review monitoring and alerts",
+        "Private complaint recovery flow",
+        "Instant review scan card"
+      ]
+    }
+  ],
+  "offersTitle": "Packages",
+  "reviewsTitle": "What Our Clients Say"
+}

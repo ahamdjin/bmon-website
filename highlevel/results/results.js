@@ -87,8 +87,7 @@ for (const card of track.querySelectorAll(".v11-slide")) {
   const series = resultSeries[metric];
   const last = series.points.length - 1;
 
-  chart.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch") return;
+  function inspectPoint(event) {
     const bounds = chart.getBoundingClientRect();
     const x = event.clientX - bounds.left;
     const y = event.clientY - bounds.top;
@@ -104,8 +103,19 @@ for (const card of track.querySelectorAll(".v11-slide")) {
       }
     }
     showReading(chart, series, nearest, bounds);
+  }
+  chart.addEventListener("pointermove", event => {
+    if (event.pointerType !== "touch") inspectPoint(event);
   });
-  chart.addEventListener("pointerleave", hideReading);
+  chart.addEventListener("click", event => {
+    if (event.pointerType === "touch") {
+      event.preventDefault();
+      inspectPoint(event);
+    }
+  });
+  chart.addEventListener("pointerleave", event => {
+    if (event.pointerType !== "touch") hideReading();
+  });
 
   card.setAttribute("aria-keyshortcuts", "ArrowLeft ArrowRight Home End");
   card.addEventListener("keydown", (event) => {

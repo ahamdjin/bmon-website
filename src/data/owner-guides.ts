@@ -1,0 +1,45 @@
+export const ownerGuides = [
+  {
+    slug: 'website-updates',
+    title: 'What to ask the person who maintains your website',
+    description: 'Find out who handles updates, how they protect your site before a change, and how they check that customers can still reach you.',
+    image: 'shop-key',
+    intro: 'Imagine a customer tapping “Request a quote” the morning after a website update. The page opens, but the message never reaches you. A good maintenance check follows that customer all the way to your inbox.',
+    steps: [
+      ['Find out who handles updates', 'Ask the person who built your site, “Which updates happen automatically, and which ones do you handle for me?” A hosted website builder may handle its own software while someone on your team manages the booking tool. Write down a name and contact details for each part.'],
+      ['Ask what happens if a change goes wrong', 'Before anyone changes the site, ask how they could restore the previous version and when they last checked that the backup worked. Keep their answer somewhere you can find it if the website itself is down.'],
+      ['Try the task customers rely on', 'After the update, open your site on your phone. Try your busiest route, such as opening the menu, calling the shop, or requesting a quote. For a contact form, send a message marked “Test from the owner” and check that it arrives.'],
+    ],
+    takeaway: 'A message you can send today',
+    example: '“When did you last check our website for updates? Who would restore it if something broke? After the next change, could we test the contact form together?”',
+  },
+  {
+    slug: 'first-audit-fix',
+    title: 'How to choose the first thing to fix in your website audit',
+    description: 'Pick an issue that affects a real customer, check it yourself, and give the right person one clear task.',
+    image: 'report-checklist',
+    intro: 'Say your report flags two things. A photo loads slowly, and an old listing sends calls to your former office. The phone number deserves attention first. Someone who wants to book today could already be calling the wrong place.',
+    steps: [
+      ['Pick one thing a customer needs to do', 'Think about your last few customers. Did they need directions, a phone number, or a way to book? Open the part of your report that covers that task. For example, look at business listings if people visit you in person.'],
+      ['Check the finding yourself', 'Follow the same path a customer would take. Search for your business on your phone, open the listing mentioned in the report, and tap the number. Write down what actually happened. If it already works, move to the next finding.'],
+      ['Give one person the fix', 'Send the page link, what you saw, and what should appear instead. For a wrong number, include the correct number in the message. Ask whoever manages that listing to tell you when the change is visible.'],
+      ['Try it once more', 'Open the public listing again and tap Call. Does the right phone ring? Record the date you checked it. That gives you a clear finish line before you work on the next issue.'],
+    ],
+    takeaway: 'A useful request is specific',
+    example: '“Our map listing still calls the old front desk. Here is the listing and the correct number. Please update it and let me know when I can test the call.”',
+  },
+  {
+    slug: 'test-your-contact-form',
+    title: 'Can a customer contact you from their phone?',
+    description: 'Walk through your contact page as a customer and check that a real message reaches your team.',
+    image: 'website-address',
+    intro: 'A form can show a happy “Thank you” on the screen while the message goes to an inbox nobody reads. To check your contact page, you need your phone and access to the inbox where inquiries should arrive.',
+    steps: [
+      ['Start at the homepage', 'Open the site as a visitor. Imagine you want a price or an appointment. Look for the words you would naturally tap, such as “Call us” or “Request a quote.” If you have to hunt through several menus, note where you expected to find the link.'],
+      ['Read and complete the form', 'Can you read each question without zooming? Tap each label and enter your own details. Send a short message such as “Owner test, Tuesday morning. Please confirm you received this.” Keep an eye out for fields that are hard to tap or error messages that leave you guessing.'],
+      ['Check the other end', 'Ask the person who handles inquiries to find your message and reply. Check that the reply reaches you. If the message is missing, give your website manager the page address, the time you sent it, and the message you saw on screen.'],
+    ],
+    takeaway: 'What a passing test looks like',
+    example: 'You can find the form, send the message, and receive a reply from the person who normally helps customers.',
+  },
+];

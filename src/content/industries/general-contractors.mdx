@@ -1,0 +1,337 @@
+---
+title: Marketing for General Contractors | BMON
+description: "Help owners find comparable projects and send your preconstruction team a bid invitation."
+hero:
+  label: BMON for general contractors
+  lead: Help project owners
+  focus: find your firm.
+  rotate: ["see your projects.", "send their drawings.", "invite you to bid."]
+  poster: /media/industries/bmon-general-contractors/hero-audit-poster.webp
+  video: /media/industries/bmon-general-contractors/hero-audit-loop.mp4
+  alt: "Illustrative visibility audit for general contractors, with local search results and contact details."
+---
+
+import Stories from '../../components/industry/RestaurantStories.astro';
+import Reviews from '../../components/industry/RestaurantReviews.astro';
+import Ordering from '../../components/industry/RestaurantOrdering.astro';
+import OwnerStories from '../../components/industry/RestaurantOwnerStories.astro';
+import Guides from '../../components/industry/RestaurantGuides.astro';
+import SalesPhone from '../../components/industry/RestaurantSalesPhone.astro';
+import clients from '../../data/landing/industries_general-contractors.json';
+
+export const motionLabels = {
+  "query": "Commercial builder near me",
+  "Your restaurant": "Your contracting firm",
+  "Lunch menu  ·  Open now": "Commercial build-outs",
+  "House burger": "Project address",
+  "Crispy fries": "Drawing set",
+  "Garden bowl": "Bid deadline",
+  "$14.50": "Market Street",
+  "$5.00": "Plans attached",
+  "$12.00": "May 20",
+  "Your direct order": "Your bid invitation",
+  "Guest follow-up": "Prebid follow-up",
+  "After their first visit": "After the drawings arrive",
+  "Dinner for two": "Plans received",
+  "Send a personal invite": "Confirm bid interest",
+  "Return table booked": "Prebid walk booked",
+  "BMON  /  Guest activity": "BMON  /  Bid activity",
+  "Your rewards": "Your bid desk",
+  "Next lunch reward": "Market St build-out",
+  "300 of 400 points": "3 of 4 details received",
+  "Earn on direct orders": "Waiting on the bid date",
+  "View rewards": "View invitation"
+};
+
+export const auditLabels = {
+  "Your restaurant": "Your contracting firm",
+  "Menu in search": "Commercial build-outs",
+  "Oak Street Kitchen": "Nearby provider A",
+  "Fig & Rye": "Nearby provider B",
+  "The Corner Table": "Nearby provider C",
+  "Where guests get stuck": "Where people get stuck",
+  "Menu is hard to find": "Services are hard to find",
+  "Link your menu from your listing.": "Link your services from your listing.",
+  "Hours differ online": "Hours differ online",
+  "Match the hours on your website.": "Match the hours on your website.",
+  "No direct booking link": "No clear contact link",
+  "Give guests one way to reserve.": "Put contact details on the service page.",
+  "Illustrative restaurant audit": "Illustrative visibility audit"
+};
+
+<Stories id="general-contractors-stories" heading={"Put your work in front of the owners inviting bids."} cards={[
+  {
+    "title": "Lead with a similar project.",
+    "detail": "Help a retail owner find a completed tenant improvement before they send you a drawing.",
+    "labels": [
+      "Commercial build-outs",
+      "Portfolio visits",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Receive the drawing set.",
+    "detail": "Place plan upload instructions where an owner requests a preconstruction call.",
+    "labels": [
+      "Commercial build-outs",
+      "Drawing sets",
+      "New set",
+      "Revision"
+    ]
+  },
+  {
+    "title": "Route bid invitations.",
+    "detail": "Send the project type and bid deadline to the right person in preconstruction.",
+    "labels": [
+      "Commercial build-outs",
+      "Bid invitations",
+      "Invited",
+      "Accepted"
+    ]
+  },
+  {
+    "title": "Show your project range.",
+    "detail": "Describe which building types and project sizes your firm takes on.",
+    "labels": [
+      "Commercial build-outs",
+      "Project fit",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Plan a prebid walk.",
+    "detail": "Confirm the meeting point and who can provide access before the team heads out.",
+    "labels": [
+      "Commercial build-outs",
+      "Prebid walks",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Record the owner’s timeline.",
+    "detail": "Ask about the target opening date so the first call starts with the schedule.",
+    "labels": [
+      "Commercial build-outs",
+      "Target dates",
+      "Target set",
+      "Confirmed"
+    ]
+  },
+  {
+    "title": "Keep revisions together.",
+    "detail": "Give the owner one contact for the latest drawing set.",
+    "labels": [
+      "Commercial build-outs",
+      "Plan updates",
+      "Original",
+      "Revision"
+    ]
+  },
+  {
+    "title": "Stay on the shortlist.",
+    "detail": "Make it easy for a past client to invite your team to the next project.",
+    "labels": [
+      "Commercial build-outs",
+      "Repeat invitations",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Read the listing on a phone.",
+    "detail": "Open your map listing as a project owner would. Tap the number and check that it reaches your preconstruction team.",
+    "labels": [
+      "Commercial build-outs",
+      "Listing visits",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Start with the right question.",
+    "detail": "Label the first field “Project address” so visitors know what detail to have ready.",
+    "labels": [
+      "Commercial build-outs",
+      "Form starts",
+      "Opened",
+      "Started"
+    ]
+  },
+  {
+    "title": "Give the request a home.",
+    "detail": "Send each bid invitation to the preconstruction team with the original contact details attached.",
+    "labels": [
+      "Commercial build-outs",
+      "Requests routed",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Answer after closing.",
+    "detail": "Let a project owner leave a message when the office is closed and pick it up next business day.",
+    "labels": [
+      "Commercial build-outs",
+      "After-hours leads",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Confirm the next step.",
+    "detail": "Tell the sender when the preconstruction team will reply and how to reach you if the details change.",
+    "labels": [
+      "Commercial build-outs",
+      "Confirmations",
+      "Sent",
+      "Answered"
+    ]
+  },
+  {
+    "title": "See what is missing.",
+    "detail": "Flag an incomplete bid invitation so the office can ask one follow-up question.",
+    "labels": [
+      "Commercial build-outs",
+      "Open requests",
+      "Missing",
+      "Received"
+    ]
+  },
+  {
+    "title": "Make the reminder useful.",
+    "detail": "Include the agreed date and office contact when you confirm a prebid walk.",
+    "labels": [
+      "Commercial build-outs",
+      "Reminders",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Look back at the month.",
+    "detail": "Compare website inquiries with completed callbacks to see where the preconstruction team can follow up.",
+    "labels": [
+      "Commercial build-outs",
+      "Monthly inquiries",
+      "Week 1",
+      "Week 4"
+    ]
+  }
+]} />
+
+<Features lead={"When an owner is shortlisting contractors,"} focus="make it easy to reach you." panels={[
+  {
+    "tab": "Get found",
+    "label": "Local search",
+    "text": "Help a retail owner find a completed tenant improvement before they send you a drawing.",
+    "poster": "/media/industries/bmon-general-contractors/features/Discovery.webp",
+    "alt": "Commercial builder near me. A local result appears.",
+    "video": "/media/industries/bmon-general-contractors/features/Discovery.mp4",
+    "duration": 6.333333333333333
+  },
+  {
+    "tab": "Collect details",
+    "label": "Bid invitation",
+    "text": "Ask for the project address, drawing set and bid deadline so the preconstruction team can make a useful first reply.",
+    "poster": "/media/industries/bmon-general-contractors/features/Order.webp",
+    "alt": "Three fields collect project address, drawing set and bid deadline.",
+    "video": "/media/industries/bmon-general-contractors/features/Order.mp4",
+    "duration": 9.633333333333333
+  },
+  {
+    "tab": "Follow up",
+    "label": "Prebid follow-up",
+    "text": "Confirm the request arrived and give the project owner a way to arrange a prebid walk.",
+    "poster": "/media/industries/bmon-general-contractors/features/Follow.webp",
+    "alt": "Plans received, then prebid walk booked.",
+    "video": "/media/industries/bmon-general-contractors/features/Follow.mp4",
+    "duration": 6.208333333333333
+  },
+  {
+    "tab": "Track requests",
+    "label": "Your bid desk",
+    "text": "See which inquiries are ready for the preconstruction team and which are waiting for a reply.",
+    "poster": "/media/industries/bmon-general-contractors/features/Rewards.webp",
+    "alt": "Market St build-out request status."
+  }
+]} />
+
+import restaurantClients from '../../data/landing/industries_restaurant.json';
+
+<Reviews rows={[clients.reviews,restaurantClients.reviews]} rowLabels={['BMON client reviews','More BMON client reviews']} />
+
+<Ordering heading={"From a local search to a prebid walk"} captions={["Help a retail owner find a completed tenant improvement before they send you a drawing.", "Show up when a project owner searches for a local commercial contractor.", "Give visitors a direct way to send a bid invitation."]} photo={{"src": "/media/industries/gc-guest-room-concept.webp", "alt": "Commercial build-outs project illustration"}} video="/media/industries/bmon-general-contractors/features/Discovery.mp4" poster="/media/industries/bmon-general-contractors/features/Discovery.webp" />
+
+<OwnerStories audience="BMON clients" reviews={clients.reviews} details={{
+  'Sarah Jenkins':{title:'Inquiries answered after hours',metric:'24/7',label:'Chat availability reported by Sarah',image:'/media/industries/bmon-earthwork/owner-stories/reservation.svg',alt:'Sarah reports that lead volume doubled in the first month.'},
+  'Marcus Thorne':{title:'A stronger Google rating',metric:'3.8 → 4.9',label:'Google rating reported by Marcus',image:'/media/industries/bmon-earthwork/owner-stories/reviews.svg',alt:'Two rating cards compare 3.8 stars with 4.9 stars.'},
+  'Elena Rodriguez':{title:'A website that brings in inquiries',metric:'Website',label:'A source of new leads for Elena’s team',image:'/media/industries/bmon-earthwork/owner-stories/direct-order.svg',alt:'A card identifies the website as a source of inquiries.'}
+}} />
+
+<Beliefs heading={"3 beliefs that guide our work with general contractors"} beliefs={[
+  {
+    "title": "Lead with a similar project.",
+    "text": "Help a retail owner find a completed tenant improvement before they send you a drawing. Put that answer on the page where people first arrive."
+  },
+  {
+    "title": "Route bid invitations.",
+    "text": "Send the project type and bid deadline to the right person in preconstruction. Let someone check this from a phone before making the call."
+  },
+  {
+    "title": "Stay on the shortlist.",
+    "text": "Make it easy for a past client to invite your team to the next project. Give your team the final say on scheduling and next steps."
+  }
+]} />
+
+export const guides = [
+  {
+    "id": "local-search-check",
+    "title": "Can a project owner find your contracting firm?",
+    "steps": [
+      [
+        "Search from your phone.",
+        "Try “Commercial builder near me” in a town you serve. Look for your listing."
+      ],
+      [
+        "Open the result.",
+        "Can an owner go from a tenant-improvement project photo to the person handling bid invitations?"
+      ],
+      [
+        "Try the contact link.",
+        "Check that the listed number reaches your preconstruction team."
+      ]
+    ],
+    "intro": "Put yourself in the position of an owner drawing up a shortlist for a commercial build-out. Open the local result and look for a project of the same type.",
+    "example": "Can an owner go from a tenant-improvement project photo to the person handling bid invitations? If the only link opens a careers form, add the preconstruction contact beside the project."
+  },
+  {
+    "id": "test-your-form",
+    "title": "Try your own bid invitation form",
+    "image": "gc-guest-room-concept.webp",
+    "steps": [
+      [
+        "Start from your homepage.",
+        "Find the link for a bid invitation on your phone."
+      ],
+      [
+        "Send a test.",
+        "Use fictional details for the project address, drawing set and bid deadline. Mark the request as a test."
+      ],
+      [
+        "Check the reply.",
+        "Confirm your preconstruction team received the details and can reply using the contact information provided."
+      ]
+    ],
+    "intro": "Send a practice invitation through the same route an owner or architect uses. Ask preconstruction to show you exactly what appeared at their end.",
+    "example": "Use a fictional Market Street build-out with a test drawing set and a May 20 bid date. Check the attachment, deadline and reply address in the message your coordinator receives."
+  }
+];
+
+<Guides audience={"general contractors"} cover="/media/industries/general-contractors.webp" industry="general-contractors" guides={guides} />
+
+<Closing title={"Be easier to invite to the next build-out."} description={"Get a free website audit. See how someone looking for a commercial build-out finds you and what happens when they try to reach your preconstruction team."}>
+  <SalesPhone identity={"Your bid desk"} period="Inquiry activity · Last 30 days" label="Website inquiries" dailyInquiries={[0,1,0,1,2,1,0,1,1,0,2,1,1,2,1,0,2,1,2,1,2,2,1,2,1,2,1,3,2,2]} alt="Example inquiry dashboard" chartAlt="Illustrative inquiry activity over 30 days." stats={[["Callbacks", "24"], ["Prebid walks", "9"]]} />
+</Closing>

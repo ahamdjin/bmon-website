@@ -1,0 +1,21 @@
+---
+import ActionLink from "../ui/ActionLink.astro";
+const scores = [
+  ['Website health',91],['AI search visibility',71],['Technology stack',40],['Online reputation',30],
+  ['Google Business Profile',20],['Listings',11],['Business details',0],['Local SEO heatmaps',0],
+] as const;
+---
+<div class="hero-prev2" id="report-preview">
+  <div class="mock scan-card">
+    <div class="scan-top"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><div class="addr">uni-cm.com</div><span class="pill lime">Example report</span></div>
+    <div class="scan-body">
+      <div class="scan-list">{scores.map(([name,score])=><div class="srow done"><span class="indicator" style={`--score-color:${score>=80?'#27845f':score>=40?'#ac761d':'#be554f'}`} aria-hidden="true"></span><span>{name}</span><b class:list={['pill',score>=80?'good':score>=40?'warn':'bad']}>{score}%</b></div>)}</div>
+      <div class="scan-side">
+        <div class="score-head"><div class="score-ring">33<span>%</span></div><div><div class="mock-sub">Overall score</div><p class="score-verdict">Needs attention</p></div></div>
+        <p class="report-finding">The website scored 91% for health, but only 11% for listing accuracy.</p>
+        <div class="opp"><strong>First fix</strong><br/>Check that your business name, address, and phone number agree across directories.</div>
+        <ActionLink href="https://prod.analyzemy.business/share/report/6b107fbd356b765ae5b3efec/?reportLanguage=en-US">Read the full sample audit</ActionLink>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+---
+import type {Review} from '../lib/landing';
+const {review} = Astro.props as {review:Review};
+---
+<figure class="bmon-testimonial-quote">
+  <span class="bmon-testimonial-stars" aria-label="5 / 5" role="img">★★★★★</span>
+  <blockquote><p>{review.quote}</p></blockquote>
+  <figcaption><img class="bmon-testimonial-avatar" src={review.photo} alt="" width="40" height="40" loading="lazy" decoding="async" draggable="false"/><strong>{review.name}</strong><span>{review.role}</span></figcaption>
+</figure>

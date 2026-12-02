@@ -1,0 +1,13 @@
+---
+import RestaurantPreview from './RestaurantPreview.astro';
+import {workflows} from '../../data/industry-workflows';
+const {base}=Astro.props as {base:string};
+const {steps}=workflows[base];
+---
+<fieldset class="workflow"><legend class="workflow-label">Explore an example</legend>
+ {steps.map(([label,title,detail,status],i)=><Fragment>
+  <input class="workflow-radio" type="radio" name="workflow-step" id={'workflow-'+i} checked={i===0}/>
+  <label for={'workflow-'+i}>{label}</label>
+  <div class="workflow-panel"><small>{status}</small><strong>{title}</strong>{base==='industries/restaurant' ? <RestaurantPreview step={i}/> : <p>{detail}</p>}</div>
+ </Fragment>)}
+</fieldset>

@@ -1,0 +1,337 @@
+---
+title: Marketing for Property Managers | BMON
+description: "Help rental owners find your management services and arrange a conversation about their property."
+hero:
+  label: BMON for property managers
+  lead: Help rental owners
+  focus: find your team.
+  rotate: ["check your area.", "explore your fees.", "book an owner call."]
+  poster: /media/industries/bmon-property-management/hero-audit-poster.webp
+  video: /media/industries/bmon-property-management/hero-audit-loop.mp4
+  alt: "Illustrative visibility audit for property managers, with local search results and contact details."
+---
+
+import Stories from '../../components/industry/RestaurantStories.astro';
+import Reviews from '../../components/industry/RestaurantReviews.astro';
+import Ordering from '../../components/industry/RestaurantOrdering.astro';
+import OwnerStories from '../../components/industry/RestaurantOwnerStories.astro';
+import Guides from '../../components/industry/RestaurantGuides.astro';
+import SalesPhone from '../../components/industry/RestaurantSalesPhone.astro';
+import clients from '../../data/landing/industries_property-management.json';
+
+export const motionLabels = {
+  "query": "Rental manager near me",
+  "Your restaurant": "Your management firm",
+  "Lunch menu  ·  Open now": "Rental management",
+  "House burger": "Property address",
+  "Crispy fries": "Unit count",
+  "Garden bowl": "Owner goal",
+  "$14.50": "Park Avenue",
+  "$5.00": "Four units",
+  "$12.00": "Management quote",
+  "Your direct order": "Your owner inquiry",
+  "Guest follow-up": "Owner follow-up",
+  "After their first visit": "After an owner gets in touch",
+  "Dinner for two": "Inquiry received",
+  "Send a personal invite": "Discuss the property",
+  "Return table booked": "Owner call booked",
+  "BMON  /  Guest activity": "BMON  /  Owner activity",
+  "Your rewards": "Your owner desk",
+  "Next lunch reward": "Park Avenue rental",
+  "300 of 400 points": "3 of 4 details received",
+  "Earn on direct orders": "Waiting on property type",
+  "View rewards": "View inquiry"
+};
+
+export const auditLabels = {
+  "Your restaurant": "Your management firm",
+  "Menu in search": "Rental management",
+  "Oak Street Kitchen": "Nearby provider A",
+  "Fig & Rye": "Nearby provider B",
+  "The Corner Table": "Nearby provider C",
+  "Where guests get stuck": "Where people get stuck",
+  "Menu is hard to find": "Services are hard to find",
+  "Link your menu from your listing.": "Link your services from your listing.",
+  "Hours differ online": "Hours differ online",
+  "Match the hours on your website.": "Match the hours on your website.",
+  "No direct booking link": "No clear contact link",
+  "Give guests one way to reserve.": "Put contact details on the service page.",
+  "Illustrative restaurant audit": "Illustrative visibility audit"
+};
+
+<Stories id="property-management-stories" heading={"Turn a search for a manager into an owner conversation."} cards={[
+  {
+    "title": "Give owners their own entrance.",
+    "detail": "Put management inquiries beside a separate link for residents requesting maintenance.",
+    "labels": [
+      "Rental management",
+      "Owner inquiries",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Ask about the property.",
+    "detail": "Collect the address, property type and unit count before the first conversation.",
+    "labels": [
+      "Rental management",
+      "Property details",
+      "New owner",
+      "Returning"
+    ]
+  },
+  {
+    "title": "Show the neighborhoods you serve.",
+    "detail": "Help an owner check whether their rental is within your management area.",
+    "labels": [
+      "Rental management",
+      "Local searches",
+      "Search",
+      "Inquiry"
+    ]
+  },
+  {
+    "title": "Explain your leasing service.",
+    "detail": "Describe how your team handles vacancies, showings and applications.",
+    "labels": [
+      "Rental management",
+      "Leasing inquiries",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Book an owner consultation.",
+    "detail": "Offer a time to talk through the owner’s priorities and current leases.",
+    "labels": [
+      "Rental management",
+      "Owner calls",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Answer the fee question.",
+    "detail": "Tell owners which services are included and how to request a proposal.",
+    "labels": [
+      "Rental management",
+      "Proposal requests",
+      "Asked",
+      "Sent"
+    ]
+  },
+  {
+    "title": "Route resident messages.",
+    "detail": "Keep repair requests with the service team so leasing inquiries stay easy to find.",
+    "labels": [
+      "Rental management",
+      "Resident requests",
+      "New",
+      "Assigned"
+    ]
+  },
+  {
+    "title": "Invite the next property.",
+    "detail": "Give existing clients a direct way to ask about adding another address.",
+    "labels": [
+      "Rental management",
+      "Portfolio additions",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Read the listing on a phone.",
+    "detail": "Open your map listing as a rental owner would. Tap the number and check that it reaches your management team.",
+    "labels": [
+      "Rental management",
+      "Listing visits",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Start with the right question.",
+    "detail": "Label the first field “Property address” so visitors know what detail to have ready.",
+    "labels": [
+      "Rental management",
+      "Form starts",
+      "Opened",
+      "Started"
+    ]
+  },
+  {
+    "title": "Give the request a home.",
+    "detail": "Send each owner inquiry to the management team with the original contact details attached.",
+    "labels": [
+      "Rental management",
+      "Requests routed",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Answer after closing.",
+    "detail": "Let a rental owner leave a message when the office is closed and pick it up next business day.",
+    "labels": [
+      "Rental management",
+      "After-hours leads",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Confirm the next step.",
+    "detail": "Tell the sender when the management team will reply and how to reach you if the details change.",
+    "labels": [
+      "Rental management",
+      "Confirmations",
+      "Sent",
+      "Answered"
+    ]
+  },
+  {
+    "title": "See what is missing.",
+    "detail": "Flag an incomplete owner inquiry so the office can ask one follow-up question.",
+    "labels": [
+      "Rental management",
+      "Open requests",
+      "Missing",
+      "Received"
+    ]
+  },
+  {
+    "title": "Make the reminder useful.",
+    "detail": "Include the agreed date and office contact when you confirm an owner consultation.",
+    "labels": [
+      "Rental management",
+      "Reminders",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Look back at the month.",
+    "detail": "Compare website inquiries with completed callbacks to see where the management team can follow up.",
+    "labels": [
+      "Rental management",
+      "Monthly inquiries",
+      "Week 1",
+      "Week 4"
+    ]
+  }
+]} />
+
+<Features lead={"When an owner is comparing management firms,"} focus="make it easy to reach you." panels={[
+  {
+    "tab": "Get found",
+    "label": "Local search",
+    "text": "Put management inquiries beside a separate link for residents requesting maintenance.",
+    "poster": "/media/industries/bmon-property-management/features/Discovery.webp",
+    "alt": "Rental manager near me. A local result appears.",
+    "video": "/media/industries/bmon-property-management/features/Discovery.mp4",
+    "duration": 6.333333333333333
+  },
+  {
+    "tab": "Collect details",
+    "label": "Owner inquiry",
+    "text": "Ask for the property address, unit count and owner goal so the management team can make a useful first reply.",
+    "poster": "/media/industries/bmon-property-management/features/Order.webp",
+    "alt": "Three fields collect property address, unit count and owner goal.",
+    "video": "/media/industries/bmon-property-management/features/Order.mp4",
+    "duration": 9.633333333333333
+  },
+  {
+    "tab": "Follow up",
+    "label": "Owner follow-up",
+    "text": "Confirm the request arrived and give the rental owner a way to arrange an owner consultation.",
+    "poster": "/media/industries/bmon-property-management/features/Follow.webp",
+    "alt": "Inquiry received, then owner call booked.",
+    "video": "/media/industries/bmon-property-management/features/Follow.mp4",
+    "duration": 6.208333333333333
+  },
+  {
+    "tab": "Track requests",
+    "label": "Your owner desk",
+    "text": "See which inquiries are ready for the management team and which are waiting for a reply.",
+    "poster": "/media/industries/bmon-property-management/features/Rewards.webp",
+    "alt": "Park Avenue rental request status."
+  }
+]} />
+
+import restaurantClients from '../../data/landing/industries_restaurant.json';
+
+<Reviews rows={[clients.reviews,restaurantClients.reviews]} rowLabels={['BMON client reviews','More BMON client reviews']} />
+
+<Ordering heading={"From a local search to an owner consultation"} captions={["Put management inquiries beside a separate link for residents requesting maintenance.", "Show up when a rental owner searches for rental property management nearby.", "Give visitors a direct way to send an owner inquiry."]} photo={{"src": "/media/industries/property-management.webp", "alt": "Rental management project illustration"}} video="/media/industries/bmon-property-management/features/Discovery.mp4" poster="/media/industries/bmon-property-management/features/Discovery.webp" />
+
+<OwnerStories audience="BMON clients" reviews={clients.reviews} details={{
+  'Sarah Jenkins':{title:'Inquiries answered after hours',metric:'24/7',label:'Chat availability reported by Sarah',image:'/media/industries/bmon-earthwork/owner-stories/reservation.svg',alt:'Sarah reports that lead volume doubled in the first month.'},
+  'Marcus Thorne':{title:'A stronger Google rating',metric:'3.8 → 4.9',label:'Google rating reported by Marcus',image:'/media/industries/bmon-earthwork/owner-stories/reviews.svg',alt:'Two rating cards compare 3.8 stars with 4.9 stars.'},
+  'Elena Rodriguez':{title:'A website that brings in inquiries',metric:'Website',label:'A source of new leads for Elena’s team',image:'/media/industries/bmon-earthwork/owner-stories/direct-order.svg',alt:'A card identifies the website as a source of inquiries.'}
+}} />
+
+<Beliefs heading={"3 beliefs that guide our work with property managers"} beliefs={[
+  {
+    "title": "Give owners their own entrance.",
+    "text": "Put management inquiries beside a separate link for residents requesting maintenance. Put that answer on the page where people first arrive."
+  },
+  {
+    "title": "Show the neighborhoods you serve.",
+    "text": "Help an owner check whether their rental is within your management area. Let someone check this from a phone before making the call."
+  },
+  {
+    "title": "Invite the next property.",
+    "text": "Give existing clients a direct way to ask about adding another address. Give your team the final say on scheduling and next steps."
+  }
+]} />
+
+export const guides = [
+  {
+    "id": "local-search-check",
+    "title": "Can a rental owner find your management firm?",
+    "steps": [
+      [
+        "Search from your phone.",
+        "Try “Rental manager near me” in a town you serve. Look for your listing."
+      ],
+      [
+        "Open the result.",
+        "Open the website from the listing. Read the page heading and check that it names the service you searched for and the area you serve."
+      ],
+      [
+        "Try the contact link.",
+        "Check that the listed number reaches your management team."
+      ]
+    ],
+    "intro": "Follow the route a rental owner takes when comparing management firms. Check the management area, type of property and route to an owner consultation.",
+    "example": "Try a search for rental management in your area. If the most prominent contact button goes to maintenance, add a clearly labeled owner inquiry beside the resident link."
+  },
+  {
+    "id": "test-your-form",
+    "title": "Try your own owner inquiry form",
+    "image": "bmon-property-management/features/Order.webp",
+    "steps": [
+      [
+        "Start from your homepage.",
+        "Find the link for an owner inquiry on your phone."
+      ],
+      [
+        "Send a test.",
+        "Use fictional details for the property address, unit count and owner goal. Mark the request as a test."
+      ],
+      [
+        "Check the reply.",
+        "Confirm your management team received the details and can reply using the contact information provided."
+      ]
+    ],
+    "intro": "Test the owner inquiry separately from your resident portal. Trace one fictional property from the website to the team that handles management proposals.",
+    "example": "Use a four-unit property on Park Avenue. Ask your team to confirm the address, unit count and owner contact arrived together and that the request stayed out of the maintenance queue."
+  }
+];
+
+<Guides audience={"property managers"} cover="/media/industries/property-management.webp" industry="property-management" guides={guides} />
+
+<Closing title={"Meet the owner behind the next management inquiry."} description={"Get a free website audit. See how someone looking for rental property management finds you and what happens when they try to reach your management team."}>
+  <SalesPhone identity={"Your owner desk"} period="Inquiry activity · Last 30 days" label="Website inquiries" dailyInquiries={[0,1,0,1,2,1,0,1,1,0,2,1,1,2,1,0,2,1,2,1,2,2,1,2,1,2,1,3,2,2]} alt="Example inquiry dashboard" chartAlt="Illustrative inquiry activity over 30 days." stats={[["Callbacks", "24"], ["Owner calls", "9"]]} />
+</Closing>

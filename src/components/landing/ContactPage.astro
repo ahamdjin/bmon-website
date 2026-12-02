@@ -1,0 +1,32 @@
+---
+import InquiryForm from './InquiryForm.astro';
+---
+<section class="studio contact-page">
+  <header><h1>Where are customers getting stuck?</h1>
+    <p>Start with one moment: the call you missed, the quote request that went quiet, or the booking page customers keep asking about.</p>
+  </header>
+  <nav class="contact-paths" aria-label="Choose how to contact BMON">
+    <a href="#send-message"><strong>Show us what’s not working</strong><span>Describe the issue. The BMON team will reply by email with a next step.</span><b>Send a message ↓</b></a>
+    <a href="/booking/"><strong>Walk through your website with us</strong><span>Bring a public URL and one example. We’ll follow the customer’s path together.</span><b>Book a 30-minute call ↗</b></a>
+  </nav>
+  <div class="contact-content">
+    <div id="send-message" tabindex="-1"><InquiryForm contact/></div>
+    <aside class="contact-example"><p class="contact-label">Inside a walkthrough</p>
+      <h2>“People click Book, then call us anyway.”</h2>
+      <p>Here’s how we’d look at that example together.</p>
+      <ol><li><strong>Open the page on a phone.</strong> Start where the customer starts. Can they find the right location and appointment type?</li>
+        <li><strong>Follow the booking link.</strong> Check whether it opens an available calendar, a request form, or a dead end.</li>
+        <li><strong>Identify the first change.</strong> If the page says “Book” but only requests a callback, make the button and confirmation explain what happens next.</li></ol>
+      <p class="contact-fallback">Prefer email? <a href="mailto:support@bmon.ai">support@bmon.ai</a></p>
+    </aside>
+  </div>
+</section>
+<style is:inline>
+.contact-page{--contact-line:#d9cfdb;--contact-ink:#322137}
+.contact-page>header{max-width:800px}.contact-page>header h1{font-size:clamp(2.75rem,5.9vw,5.8rem);max-width:15ch}.contact-page>header p{max-width:61ch;margin-top:16px}
+.contact-paths{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--contact-line);margin:clamp(22px,3vw,40px) 0}
+.contact-paths a{display:grid;align-content:start;gap:7px;padding:20px 24px;text-decoration:none;color:var(--contact-ink);background:#f6f2f7}.contact-paths a:first-child{background:#39253f;color:#fff}.contact-paths strong{font-size:clamp(1.1rem,1.65vw,1.5rem);line-height:1.2}.contact-paths span{max-width:46ch;font-size:.95rem}.contact-paths b{margin-top:4px;text-decoration:underline;text-underline-offset:4px}.contact-paths a:hover b{text-decoration-thickness:2px}.contact-paths a:focus-visible{outline-offset:-4px}
+.contact-content{display:grid;grid-template-columns:1fr .86fr;gap:clamp(32px,7vw,95px);align-items:start}
+.contact-example{padding:22px 24px;background:#f7f5f1;border-top:3px solid #604668}.contact-example .contact-label{font:600 .8rem/1.45 ui-monospace,monospace;color:#67496c}.contact-example h2{font:500 clamp(1.7rem,3vw,2.7rem)/1.08 Georgia,serif;letter-spacing:-.04em;margin:10px 0}.contact-example ol{padding-left:22px;margin:18px 0}.contact-example li{padding:9px 0 9px 5px;border-top:1px solid var(--contact-line)}.contact-example li strong{display:block}.contact-example a{color:#62416b;text-underline-offset:3px}.contact-example .contact-fallback{font-size:.94rem}.contact-page .lp-status:not(:empty){padding:12px 15px;border-left:3px solid #72517c;background:#f4f0f5;color:#38293c}.contact-page #send-message:focus-visible{outline:2px solid #85579a;outline-offset:5px}
+@media(max-width:700px){.contact-page{padding-top:20px}.contact-page>header p{margin-top:10px}.contact-paths,.contact-content{grid-template-columns:1fr}.contact-paths{margin:18px 0 26px}.contact-paths a{padding:13px 16px;gap:4px}.contact-paths b{margin:0}.contact-example{padding:18px}}
+</style>

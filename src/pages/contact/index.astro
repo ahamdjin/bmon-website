@@ -1,12 +1,4 @@
 ---
-import Site from '../../layouts/Site.astro';
-import { capturedPage } from '../../lib/captured-page';
-import contact from '../../../highlevel/contact/index.html?raw';
-
-const { styles, body } = capturedPage(contact);
+import ContactDocument from '../../components/ContactDocument.astro';
 ---
-
-<Site path="/contact/" bodyClass="bmon-page">
-  <Fragment slot="styles" set:html={styles} />
-  <Fragment set:html={body} />
-</Site>
+<ContactDocument/>

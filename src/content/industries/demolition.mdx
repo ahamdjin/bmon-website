@@ -1,0 +1,337 @@
+---
+title: Marketing for Demolition Contractors | BMON
+description: "Help builders find the demolition scopes you take and schedule a walk-through with your estimator."
+hero:
+  label: BMON for demolition contractors
+  lead: Help local builders
+  focus: find your demo crew.
+  rotate: ["check your scope.", "share marked plans.", "schedule a walk."]
+  poster: /media/industries/bmon-demolition/hero-audit-poster.webp
+  video: /media/industries/bmon-demolition/hero-audit-loop.mp4
+  alt: "Illustrative visibility audit for demolition contractors, with local search results and contact details."
+---
+
+import Stories from '../../components/industry/RestaurantStories.astro';
+import Reviews from '../../components/industry/RestaurantReviews.astro';
+import Ordering from '../../components/industry/RestaurantOrdering.astro';
+import OwnerStories from '../../components/industry/RestaurantOwnerStories.astro';
+import Guides from '../../components/industry/RestaurantGuides.astro';
+import SalesPhone from '../../components/industry/RestaurantSalesPhone.astro';
+import clients from '../../data/landing/industries_demolition.json';
+
+export const motionLabels = {
+  "query": "Demolition contractor near me",
+  "Your restaurant": "Your demolition crew",
+  "Lunch menu  ·  Open now": "Selective demolition",
+  "House burger": "Job address",
+  "Crispy fries": "Work requested",
+  "Garden bowl": "Walk-through date",
+  "$14.50": "Elm Street",
+  "$5.00": "Interior strip-out",
+  "$12.00": "Tuesday morning",
+  "Your direct order": "Your quote request",
+  "Guest follow-up": "Site walk follow-up",
+  "After their first visit": "After a builder gets in touch",
+  "Dinner for two": "Scope received",
+  "Send a personal invite": "Confirm site access",
+  "Return table booked": "Walk-through booked",
+  "BMON  /  Guest activity": "BMON  /  Site activity",
+  "Your rewards": "Your job desk",
+  "Next lunch reward": "Elm Street interior",
+  "300 of 400 points": "3 of 4 details received",
+  "Earn on direct orders": "Waiting on access notes",
+  "View rewards": "View request"
+};
+
+export const auditLabels = {
+  "Your restaurant": "Your demolition crew",
+  "Menu in search": "Selective demolition",
+  "Oak Street Kitchen": "Nearby provider A",
+  "Fig & Rye": "Nearby provider B",
+  "The Corner Table": "Nearby provider C",
+  "Where guests get stuck": "Where people get stuck",
+  "Menu is hard to find": "Services are hard to find",
+  "Link your menu from your listing.": "Link your services from your listing.",
+  "Hours differ online": "Hours differ online",
+  "Match the hours on your website.": "Match the hours on your website.",
+  "No direct booking link": "No clear contact link",
+  "Give guests one way to reserve.": "Put contact details on the service page.",
+  "Illustrative restaurant audit": "Illustrative visibility audit"
+};
+
+<Stories id="demolition-stories" heading={"Show builders what comes down and what stays."} cards={[
+  {
+    "title": "Show the scopes you take.",
+    "detail": "Separate interior strip-outs from full building removal so builders contact the right crew.",
+    "labels": [
+      "Selective demolition",
+      "Scope inquiries",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Start with the address.",
+    "detail": "Let the builder share the job location before asking for a detailed takeoff.",
+    "labels": [
+      "Selective demolition",
+      "Job locations",
+      "New site",
+      "Known site"
+    ]
+  },
+  {
+    "title": "Ask what stays.",
+    "detail": "Give builders space to describe which rooms or structures must remain.",
+    "labels": [
+      "Selective demolition",
+      "Scope notes",
+      "Requested",
+      "Scoped"
+    ]
+  },
+  {
+    "title": "Get the drawings.",
+    "detail": "Keep a marked-up plan with the request so the estimator can review it before calling.",
+    "labels": [
+      "Selective demolition",
+      "Plans received",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Confirm site access.",
+    "detail": "Ask who holds the keys and what hours a crew can visit.",
+    "labels": [
+      "Selective demolition",
+      "Access details",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Arrange the walk.",
+    "detail": "Send the site contact a meeting time and the estimator’s name.",
+    "labels": [
+      "Selective demolition",
+      "Site walks",
+      "Requested",
+      "Booked"
+    ]
+  },
+  {
+    "title": "Show a finished strip-out.",
+    "detail": "Put a relevant project beside your service description.",
+    "labels": [
+      "Selective demolition",
+      "Project views",
+      "Before",
+      "After"
+    ]
+  },
+  {
+    "title": "Keep the builder in the loop.",
+    "detail": "Confirm the request reached the estimating team and say who will reply.",
+    "labels": [
+      "Selective demolition",
+      "Replies sent",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Read the listing on a phone.",
+    "detail": "Open your map listing as a builder would. Tap the number and check that it reaches your estimating team.",
+    "labels": [
+      "Selective demolition",
+      "Listing visits",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Start with the right question.",
+    "detail": "Label the first field “Job address” so visitors know what detail to have ready.",
+    "labels": [
+      "Selective demolition",
+      "Form starts",
+      "Opened",
+      "Started"
+    ]
+  },
+  {
+    "title": "Give the request a home.",
+    "detail": "Send each quote request to the estimating team with the original contact details attached.",
+    "labels": [
+      "Selective demolition",
+      "Requests routed",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Answer after closing.",
+    "detail": "Let a builder leave a message when the office is closed and pick it up next business day.",
+    "labels": [
+      "Selective demolition",
+      "After-hours leads",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Confirm the next step.",
+    "detail": "Tell the sender when the estimating team will reply and how to reach you if the details change.",
+    "labels": [
+      "Selective demolition",
+      "Confirmations",
+      "Sent",
+      "Answered"
+    ]
+  },
+  {
+    "title": "See what is missing.",
+    "detail": "Flag an incomplete quote request so the office can ask one follow-up question.",
+    "labels": [
+      "Selective demolition",
+      "Open requests",
+      "Missing",
+      "Received"
+    ]
+  },
+  {
+    "title": "Make the reminder useful.",
+    "detail": "Include the agreed date and office contact when you confirm a site walk.",
+    "labels": [
+      "Selective demolition",
+      "Reminders",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Look back at the month.",
+    "detail": "Compare website inquiries with completed callbacks to see where the estimating team can follow up.",
+    "labels": [
+      "Selective demolition",
+      "Monthly inquiries",
+      "Week 1",
+      "Week 4"
+    ]
+  }
+]} />
+
+<Features lead={"When a builder is planning demolition,"} focus="make it easy to reach you." panels={[
+  {
+    "tab": "Get found",
+    "label": "Local search",
+    "text": "Separate interior strip-outs from full building removal so builders contact the right crew.",
+    "poster": "/media/industries/bmon-demolition/features/Discovery.webp",
+    "alt": "Demolition contractor near me. A local result appears.",
+    "video": "/media/industries/bmon-demolition/features/Discovery.mp4",
+    "duration": 6.333333333333333
+  },
+  {
+    "tab": "Collect details",
+    "label": "Quote request",
+    "text": "Ask for the job address, work requested and walk-through date so the estimating team can make a useful first reply.",
+    "poster": "/media/industries/bmon-demolition/features/Order.webp",
+    "alt": "Three fields collect job address, work requested and walk-through date.",
+    "video": "/media/industries/bmon-demolition/features/Order.mp4",
+    "duration": 9.633333333333333
+  },
+  {
+    "tab": "Follow up",
+    "label": "Site walk follow-up",
+    "text": "Confirm the request arrived and give the builder a way to arrange a site walk.",
+    "poster": "/media/industries/bmon-demolition/features/Follow.webp",
+    "alt": "Scope received, then walk-through booked.",
+    "video": "/media/industries/bmon-demolition/features/Follow.mp4",
+    "duration": 6.208333333333333
+  },
+  {
+    "tab": "Track requests",
+    "label": "Your job desk",
+    "text": "See which inquiries are ready for the estimating team and which are waiting for a reply.",
+    "poster": "/media/industries/bmon-demolition/features/Rewards.webp",
+    "alt": "Elm Street interior request status."
+  }
+]} />
+
+import restaurantClients from '../../data/landing/industries_restaurant.json';
+
+<Reviews rows={[clients.reviews,restaurantClients.reviews]} rowLabels={['BMON client reviews','More BMON client reviews']} />
+
+<Ordering heading={"From a local search to a site walk"} captions={["Separate interior strip-outs from full building removal so builders contact the right crew.", "Show up when a builder searches for selective demolition nearby.", "Give visitors a direct way to send a quote request."]} photo={{"src": "/media/industries/demolition.webp", "alt": "Selective demolition project illustration"}} video="/media/industries/bmon-demolition/features/Discovery.mp4" poster="/media/industries/bmon-demolition/features/Discovery.webp" />
+
+<OwnerStories audience="BMON clients" reviews={clients.reviews} details={{
+  'Sarah Jenkins':{title:'Inquiries answered after hours',metric:'24/7',label:'Chat availability reported by Sarah',image:'/media/industries/bmon-earthwork/owner-stories/reservation.svg',alt:'Sarah reports that lead volume doubled in the first month.'},
+  'Marcus Thorne':{title:'A stronger Google rating',metric:'3.8 → 4.9',label:'Google rating reported by Marcus',image:'/media/industries/bmon-earthwork/owner-stories/reviews.svg',alt:'Two rating cards compare 3.8 stars with 4.9 stars.'},
+  'Elena Rodriguez':{title:'A website that brings in inquiries',metric:'Website',label:'A source of new leads for Elena’s team',image:'/media/industries/bmon-earthwork/owner-stories/direct-order.svg',alt:'A card identifies the website as a source of inquiries.'}
+}} />
+
+<Beliefs heading={"3 beliefs that guide our work with demolition contractors"} beliefs={[
+  {
+    "title": "Show the scopes you take.",
+    "text": "Separate interior strip-outs from full building removal so builders contact the right crew. Put that answer on the page where people first arrive."
+  },
+  {
+    "title": "Ask what stays.",
+    "text": "Give builders space to describe which rooms or structures must remain. Let someone check this from a phone before making the call."
+  },
+  {
+    "title": "Keep the builder in the loop.",
+    "text": "Confirm the request reached the estimating team and say who will reply. Give your team the final say on scheduling and next steps."
+  }
+]} />
+
+export const guides = [
+  {
+    "id": "local-search-check",
+    "title": "Can a builder find your demolition crew?",
+    "steps": [
+      [
+        "Search from your phone.",
+        "Try “Demolition contractor near me” in a town you serve. Look for your listing."
+      ],
+      [
+        "Open the result.",
+        "Open the website from the listing. Read the page heading and check that it names the service you searched for and the area you serve."
+      ],
+      [
+        "Try the contact link.",
+        "Check that the listed number reaches your estimating team."
+      ]
+    ],
+    "intro": "Choose one scope you want to win. A builder looking for an interior strip-out needs to know quickly whether you take selective work in that town.",
+    "example": "Follow a local listing to your site. Can you find a selective demolition project and a site-walk contact without having to read about full building removal first?"
+  },
+  {
+    "id": "test-your-form",
+    "title": "Try your own quote request form",
+    "image": "bmon-demolition/features/Order.webp",
+    "steps": [
+      [
+        "Start from your homepage.",
+        "Find the link for a quote request on your phone."
+      ],
+      [
+        "Send a test.",
+        "Use fictional details for the job address, work requested and walk-through date. Mark the request as a test."
+      ],
+      [
+        "Check the reply.",
+        "Confirm your estimating team received the details and can reply using the contact information provided."
+      ]
+    ],
+    "intro": "Check that a builder can describe what needs removing, what stays and who controls site access. Your estimator should receive those notes together.",
+    "example": "Send an Elm Street test inquiry for an interior strip-out. Include an access contact and a preferred walk-through time. Ask the estimator where each detail appears in the request."
+  }
+];
+
+<Guides audience={"demolition contractors"} cover="/media/industries/demolition.webp" industry="demolition" guides={guides} />
+
+<Closing title={"Make the next demolition inquiry worth a site walk."} description={"Get a free website audit. See how someone looking for selective demolition finds you and what happens when they try to reach your estimating team."}>
+  <SalesPhone identity={"Your job desk"} period="Inquiry activity · Last 30 days" label="Website inquiries" dailyInquiries={[0,1,0,1,2,1,0,1,1,0,2,1,1,2,1,0,2,1,2,1,2,2,1,2,1,2,1,3,2,2]} alt="Example inquiry dashboard" chartAlt="Illustrative inquiry activity over 30 days." stats={[["Callbacks", "24"], ["Site walks", "9"]]} />
+</Closing>

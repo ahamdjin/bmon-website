@@ -1,0 +1,60 @@
+---
+const originalPhotos = '/industries/restaurant/The AI Platform for Restaurants _ Owner_files/';
+const searchPhoto = originalPhotos+'66903d1dfa445e87864fbcea_guide-2.jpg';
+import { industryGuideSlug, type IndustryGuide } from '../../lib/industry-guides';
+interface Props { guides:IndustryGuide[]; industry:string; audience?:string; cover?:string }
+const {guides, industry, audience='restaurant owners', cover=originalPhotos+'69cdd227da5c1fd850f00c54_homepage-enga-photo-m.jpg'} = Astro.props;
+const resources = [
+  {id:'restaurant-film', title:'See how BMON works', image:cover},
+  ...guides.map(guide=>({...guide,image:guide.image?.startsWith('/') ? guide.image : guide.image ? '/media/industries/'+guide.image : searchPhoto})),
+];
+---
+<section class="section-guides" data-section-overlap="" aria-labelledby="restaurant-guides">
+  <div class="container-large"><div class="guides-wrap">
+    <div class="max-width-582"><h2 class="h3" id="restaurant-guides"><span class="text-color-muted">Free guides for </span>{audience}</h2></div>
+    <div class="guides-grid">
+      {resources.map((resource,index)=>{
+        const Tag = index === 0 ? "button" : "a";
+        return (
+        <div class:list={['guide-cell',{'guide-feature':index===0}]}>
+          <Tag class:list={['gudies-card',{'w-variant-e81bd491-09b9-c3ce-ac83-9bc2ff000427':index===0}]}
+             {...(index===0 ? {type:'button','data-open':resource.id,'aria-haspopup':'dialog','aria-controls':resource.id} : {href:'/guides/'+industryGuideSlug(industry,resource.id)+'/'})}>
+            <img class="img-cover" src={resource.image} alt="" loading="lazy"/>
+            <span class="gudies-card_inner">
+              <span class="h5">{resource.title}</span>
+              {index===0 && <span class="play-button w-variant-1d3ac81c-b13a-2eab-3bda-d9ce490a3058" aria-hidden="true"><svg class="icon-16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2a1 1 0 0 1 1.5-.86l9 6a1 1 0 0 1 0 1.72l-9 6A1 1 0 0 1 3 14z"/></svg></span>}
+            </span>
+            <span class:list={['guides-card_overlay',{'w-variant-e81bd491-09b9-c3ce-ac83-9bc2ff000427':index===0}]}></span>
+          </Tag>
+        </div>
+      )})}
+      <a href="/booking/" class="guides-grid_link">
+        <div><div class="u-mb-4 h5">Book a website walkthrough</div><div class="body-m text-color-muted">See where customers find you and how they get in touch.</div></div>
+        <span class="gudes-grid_link-circle" aria-hidden="true"><svg class="icon-24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m10 8 4 4-4 4"/></svg></span>
+      </a>
+    </div>
+  </div></div>
+  <dialog id="restaurant-film" aria-labelledby="restaurant-film-title"><div class="dialog-head"><h3 id="restaurant-film-title">See how BMON works</h3><form method="dialog"><button aria-label="Close video">×</button></form></div><video controls playsinline preload="none" src="/media/bmon-explainer.mp4"></video></dialog>
+</section>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.section-guides [data-open]').forEach(button=>{
+    const dialog=document.getElementById(button.dataset.open!) as HTMLDialogElement;
+    button.addEventListener('click',()=>{dialog.showModal();dialog.querySelector('video')?.play().catch(()=>{});});
+    dialog.addEventListener('close',()=>dialog.querySelector('video')?.pause());
+  });
+</script>
+<style>
+.guide-cell {grid-area:span 3 / span 2;min-width:0}
+.guide-feature {grid-area:span 4 / span 4}
+.guides-grid_link {grid-area:span 1 / span 4;background-color:#ead9ef}
+.gudies-card {border:0;text-align:start;color:inherit;cursor:pointer;background:#302035}
+.gudies-card .img-cover {object-fit:cover}
+.guides-grid :is(button,a):focus-visible {outline:3px solid #79408b;outline-offset:3px}
+@media(max-width:991px){
+  .guide-cell {grid-area:span 1 / span 1}
+  .guide-feature,.guides-grid_link {grid-area:span 1 / span 2}
+}
+dialog {position:fixed;inset:0;margin:auto;width:min(92vw,640px);max-height:85dvh;overflow:auto;border:0;border-radius:20px;background:#fff;color:#332238;padding:clamp(20px,3vw,36px)}
+dialog::backdrop {background:#190e20ae}.dialog-head {display:flex;align-items:start;justify-content:space-between;gap:14px}.dialog-head h3 {font-size:clamp(22px,3vw,32px);line-height:1.15}.dialog-head button {border:0;border-radius:50%;min-width:44px;height:44px;font-size:25px;background:#f2eaf3;cursor:pointer}
+dialog ol {padding-left:22px;font-size:16px;line-height:1.45}dialog li {margin-top:18px}dialog p {margin:4px 0 0}dialog video {width:100%;margin-top:16px}
+</style>

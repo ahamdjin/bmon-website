@@ -1,0 +1,11 @@
+---
+import InquiryForm from './InquiryForm.astro';
+const {industry, heading="Where does your website lose inquiries?", intro="Send your website to BMON for a free review of how customers find you and get in touch. We’ll follow up by email about what to address first."} = Astro.props as {industry:string; heading?:string; intro?:string};
+---
+<section class="trade-audit lp-section" id="website-audit" aria-labelledby="website-audit-heading">
+  <div><h2 id="website-audit-heading" tabindex="-1">{heading}</h2>
+    <p class="lp-lead">{intro}</p>
+    <a class="lp-inline-link" href="/booking/">Book a 30-minute walkthrough instead ↗</a>
+  </div>
+  <InquiryForm auditIndustry={industry}/>
+</section>

@@ -1,0 +1,41 @@
+---
+import ActionLink from '../landing/ActionLink.astro';
+import IndustryAudit from '../landing/IndustryAudit.astro';
+const examples = [
+  {label:'A fence', quote:'“We’re replacing the fence along our driveway.”', property:'Maple Avenue, Pasadena. Parcel number unknown.', timing:'The fence crew is pencilled in for June 12.', document:'The owner has an older plat.', next:'Which side of the property is involved, and could you send the plat for review?', route:'Send the owner’s description and timing to the surveyor who reviews residential requests.'},
+  {label:'A closing', quote:'“Our title company asked for a survey before closing.”', property:'An office property on Lake Avenue, Pasadena.', timing:'The buyer expects to close June 28.', document:'The title officer emailed a list of requirements.', next:'Could you forward the written request and tell us who should receive the response?', route:'Pass the title officer’s requirements and closing date to the licensed surveyor reviewing the transaction.'},
+  {label:'A permit', quote:'“The permit office asked us for a drawing of our lot.”', property:'A house on Oak Street, Pasadena.', timing:'The permit resubmission is due July 8.', document:'The homeowner has the plan checker’s comments.', next:'Which comment mentions the drawing, and do you have the plan you submitted?', route:'Give the surveyor the agency’s wording and the proposed work so they can clarify the scope.'},
+];
+---
+<article class="survey-study">
+  <div class="survey-opening"><header>
+    <p class="trade-category">BMON for land surveying firms</p>
+    <h1>“I need a survey.”</h1><p class="survey-deck">The next question is what for.</p>
+    <p class="survey-intro">A fence, a closing and a permit can all start with the same request. BMON helps local owners find your firm and explain what they need before your office calls back.</p>
+    <ActionLink href="#website-audit">Get my free website audit</ActionLink>
+  </header>
+  <section class="survey-desk" aria-labelledby="desk-title"><div class="survey-desk-head"><h2 id="desk-title">What brings you here?</h2><p>Choose an owner’s request to see the office’s next question.</p></div>
+    <fieldset><legend>Reason for the request</legend>
+    {examples.map((item,i)=><input class="survey-choice" type="radio" name="survey-purpose" id={'purpose-'+i} checked={i===0} aria-controls={'response-'+i} aria-label={item.label}/>)}
+    <div class="survey-switch">{examples.map((item,i)=><label for={'purpose-'+i}>{item.label}</label>)}</div>
+    {examples.map((item,i)=><section class="survey-record" id={'response-'+i} aria-label={item.label+' worked example'}><div><p class="survey-overline">Example owner inquiry</p><blockquote>{item.quote}</blockquote>
+      <dl>{[['Property',item.property],['Deadline',item.timing],['On hand',item.document]].map(([name,value])=><div><dt>{name}</dt><dd>{value}</dd></div>)}</dl></div>
+      <aside><p class="survey-overline">Office follow-up</p><h3>{item.next}</h3><p>{item.route}</p></aside>
+    </section>)}</fieldset>
+  </section>
+  </div>
+  <section class="survey-local"><h2>Let owners start with what they know.</h2><div><p>Show the counties you serve and the situations your office handles. An owner without a street address can give a road and cross street, or a parcel number if they have one.</p><p>If the owner is unsure, their own description is enough to open the conversation. Your licensed surveyor reviews the request and determines the scope, fee and schedule.</p></div></section>
+  <IndustryAudit industry="Land surveying" heading="What would an owner send your office?" intro="We’ll email you where your website makes your service area or request process hard to find, which details your office still has to chase, and what to change first."/>
+</article>
+<style is:inline>
+.survey-study{--ink:#291d2c;--rule:#d1c6ce;color:var(--ink)}.survey-opening{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:6%;align-items:start;padding-block:clamp(28px,4.5vw,68px)}
+.survey-study .trade-category,.survey-study .survey-overline,.survey-desk legend,.survey-record dt{font:600 .78rem/1.45 ui-monospace,monospace;color:#704464}
+.survey-opening h1{font:500 clamp(3.1rem,5.5vw,5.2rem)/1.04 Georgia,serif;letter-spacing:-.07em;margin:16px 0 4px}.survey-study .survey-deck{font-size:clamp(1.3rem,2.4vw,2.1rem);font-weight:600;letter-spacing:-.045em;color:var(--ink)}.survey-study .survey-intro{max-width:47ch;margin-top:18px}
+.survey-desk{border-block:1px solid var(--rule);padding:clamp(18px,2.1vw,32px);background:#f8f4f6}.survey-desk-head p{margin-top:7px}.survey-desk fieldset{border:0;padding:0;margin:24px 0 0;min-width:0}.survey-desk legend{padding:0 0 7px}
+.survey-choice{position:absolute;width:1px;height:1px;clip-path:inset(50%)}.survey-switch{display:inline-flex;gap:2px;border:1px solid var(--rule);padding:3px;background:white;border-radius:8px}.survey-switch label{cursor:pointer;min-height:42px;padding:9px 18px;border-radius:5px;font-weight:600}
+#purpose-0:checked~.survey-switch label:nth-child(1),#purpose-1:checked~.survey-switch label:nth-child(2),#purpose-2:checked~.survey-switch label:nth-child(3){background:#48283f;color:white}
+#purpose-0:focus-visible~.survey-switch label:nth-child(1),#purpose-1:focus-visible~.survey-switch label:nth-child(2),#purpose-2:focus-visible~.survey-switch label:nth-child(3){outline:3px solid #9449aa;outline-offset:2px}
+.survey-record{display:none;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:24px;border-top:1px solid var(--rule);padding-top:24px}.survey-record aside{border-left:2px solid #ab839e;padding-left:24px}.survey-record blockquote{margin:10px 0 22px;font:500 clamp(1.5rem,2.7vw,2.6rem)/1.15 Georgia,serif}.survey-record dl{margin:0}.survey-record dl div{display:grid;grid-template-columns:74px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--rule)}.survey-record dd{margin:0}.survey-record h3{margin:12px 0;line-height:1.35}.survey-local{display:grid;grid-template-columns:.85fr 1fr;gap:8%;padding-block:clamp(35px,6vw,76px)}.survey-local p+p{margin-top:1em}
+#purpose-0:checked~#response-0,#purpose-1:checked~#response-1,#purpose-2:checked~#response-2{display:grid}
+@media(max-width:800px){.survey-opening,.survey-record,.survey-local{grid-template-columns:1fr;gap:20px}.survey-record aside{padding-left:15px}.survey-switch{width:100%}.survey-switch label{text-align:center;flex:1;padding:10px 4px}.survey-record dl div{grid-template-columns:60px 1fr}.survey-study .survey-intro{margin-top:12px}}
+</style>

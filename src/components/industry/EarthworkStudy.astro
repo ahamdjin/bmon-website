@@ -1,0 +1,32 @@
+---
+const {showOpening = true} = Astro.props;
+import '../../styles/earthwork-study.css';
+import SiteSketch from './SiteSketch.astro';
+import ActionLink from '../landing/ActionLink.astro';
+import IndustryAudit from '../landing/IndustryAudit.astro';
+---
+<article class="earth-intake">
+  {showOpening && <header class="earth-opening"><div class="earth-pitch">
+    <p class="trade-category">BMON for Earthwork contractors</p>
+    <h1>Know the job before you call back.</h1>
+    <p>Help builders find the grading work you take on. When they request a bid, give your estimator the site, scope and deadline in one place.</p>
+    <ActionLink href="#website-audit">Get my free website audit</ActionLink>
+  </div>
+  <section class="earth-sheet" aria-labelledby="grading-title">
+    <div class="earth-sheet-head"><small>Worked example · Bid inquiry</small><h2 id="grading-title">North yard grading</h2><p>180 Mill Road, east yard · Pasadena, CA</p></div>
+    <figure><SiteSketch/><figcaption>The hatched pad is the work area. Trucks and deliveries share the east gate on Mill Road.</figcaption></figure>
+    <dl><div><dt>Work requested</dt><dd>Strip topsoil and rough-grade a building pad.</dd></div>
+    <div><dt>Cut quantity</dt><dd>About 600 yd³, supplied by the builder.</dd></div>
+    <div><dt>Bid due</dt><dd>Thursday by 4 pm Pacific.</dd></div></dl>
+  </section></header>}
+  <section class="earth-handoff"><div><p class="earth-kicker">At the bid desk</p><h2>One gate changes the first call.</h2></div>
+    <div><h3>Ready to route</h3><p>Send the estimator the builder’s scope, rough quantity, access note and bid deadline together.</p>
+    <h3>Still to confirm</h3><blockquote>“Can a loaded truck turn inside the east gate?”</blockquote><p>Ask the superintendent for the latest grading plan and delivery windows. Your team verifies quantities and decides whether to visit or bid.</p></div>
+  </section>
+  <section class="earth-questions"><div><p class="earth-kicker">From search to inquiry</p><h2>Help the right builder reach you.</h2><p>A builder searching for pad grading in Pasadena needs to know whether you mobilize there, do that work and have a way to receive the plans.</p></div>
+    <div><details open><summary>What if the builder has no quantities yet?</summary><p>Ask for the location, type of work and bid date. Let the builder mark quantities as unknown and send plans when available.</p></details>
+    <details><summary>How do we handle work outside our area?</summary><p>Show your service area before the request. Flag an out-of-area site for office review before assigning estimator time.</p></details>
+    <details><summary>Who prepares the estimate?</summary><p>Your estimator does, using your existing tools. BMON helps organize the inquiry and agree with your office on where it should go.</p></details></div>
+  </section>
+  <IndustryAudit industry="Earthwork" heading="What reaches your bid desk?" intro="We’ll email you a review of how builders find your grading services, which bid details your form misses, and what to fix first. If you book a walkthrough, a redacted bid invitation is useful for comparison."/>
+</article>

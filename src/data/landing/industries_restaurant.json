@@ -1,0 +1,169 @@
+{
+  "path": "/industries/restaurant/",
+  "lang": "en",
+  "base": "industries/restaurant",
+  "title": "Fill Every Seat Without Lifting a Finger",
+  "intro": "The data-driven growth engine built specifically for restaurants and hospitality.",
+  "sections": [
+    {
+      "title": "Watch Reservations & Reviews Roll In",
+      "lead": [
+        "Stop relying on walk-ins and third-party apps that eat your margins. We give restaurant owners a real-time view of every reservation, review, and missed call — all captured, followed up, and booked automatically. Know exactly when a diner reaches out, so no table goes empty and no review goes unanswered.",
+        "Marcus T. — Party of 4, patio requested",
+        "Priya K. — Party of 2, anniversary dinner",
+        "Walk-in waitlist — 6 parties waiting",
+        "James R. — Party of 6, large group"
+      ],
+      "cards": [],
+      "points": [
+        "Real-time reservation & waitlist alerts",
+        "Automated review collection after every visit",
+        "Missed-call text-back so no diner slips away"
+      ]
+    },
+    {
+      "title": "Engineered for Restaurant Owners",
+      "lead": [
+        "We replace generic marketing with a hungry-diner growth system designed specifically for restaurants and hospitality."
+      ],
+      "cards": [
+        {
+          "title": "Capture Hungry Searches",
+          "text": "When diners search 'restaurants near me,' they pick whoever shows up first. We put you at the top of Google Maps and local results so the table they book is yours.",
+          "points": []
+        },
+        {
+          "title": "Never Miss a Call",
+          "text": "During the dinner rush, every missed call is a lost table. Our AI instantly texts back missed callers, answers questions, and books their reservation before they dial your competitor.",
+          "points": []
+        },
+        {
+          "title": "Automated Review Engine",
+          "text": "After every visit, we automatically request a 5-star review. Bury old bad reviews with a flood of fresh praise and climb the local rankings week after week.",
+          "points": []
+        },
+        {
+          "title": "AI Reservation Assistant",
+          "text": "Our AI answers questions, takes reservations, and handles takeout orders 24/7 across chat, voice, and SMS — so you can focus on the kitchen, not the phone.",
+          "points": []
+        },
+        {
+          "title": "Social That Books Tables",
+          "text": "Mouth-watering content, reels, and consistent posting that turns scrollers into regulars and keeps your restaurant top-of-mind every week.",
+          "points": []
+        },
+        {
+          "title": "Direct Ordering, No Fees",
+          "text": "Integrate your menu and ordering straight into your site so diners order from you — not a third-party app eating 15–30% of every ticket.",
+          "points": []
+        }
+      ],
+      "points": []
+    },
+    {
+      "title": "Our Work",
+      "lead": [
+        "A deeper look into how our specialized systems fill your restaurant's seats."
+      ],
+      "cards": [
+        {
+          "title": "A mouth-watering first impression for every diner",
+          "text": "Your menu online should make people hungry the moment they land. We build smart, AI-driven websites that showcase your dishes, take reservations, and turn hungry visitors into booked tables. From mobile-first design to seamless online ordering, your new site is a 24/7 host that never calls in sick.",
+          "points": []
+        },
+        {
+          "title": "Answer diners the moment they reach out",
+          "text": "Never miss a reservation again. Our trained AI handles inquiries, answers menu questions, and books tables around the clock. Whether they text, call, or message online, your diners get instant, accurate responses — keeping your reservation book full even during the off-hours.",
+          "points": []
+        },
+        {
+          "title": "Show up when hungry diners start searching",
+          "text": "Stop hiding on the second page of Google Maps. Our compounding SEO strategies prioritize local search visibility for high-intent keywords like 'best restaurants near me' or 'dinner reservations tonight.' Ensure your restaurant shows up exactly when nearby diners are ready to eat.",
+          "points": []
+        },
+        {
+          "title": "Turn great meals into visible trust",
+          "text": "Diners choose where to eat based on reviews. We help you automatically generate more 5-star reviews after every visit, while intercepting negative feedback before it goes public. Turn your regulars into your loudest advocates and make choosing your restaurant a no-brainer.",
+          "points": []
+        }
+      ],
+      "points": []
+    }
+  ],
+  "reviews": [
+    {
+      "name": "Marco Bianchi",
+      "role": "Owner, Trattoria Luna",
+      "quote": "We filled tables we didn't even know we were losing. The AI books reservations at 2 AM and we just check the book in the morning.",
+      "photo": "/media/testimonials/marco-bianchi.jpg"
+    },
+    {
+      "name": "Daniela Cruz",
+      "role": "GM, The Harbor Room",
+      "quote": "Our Google rating climbed from 4.1 to 4.8 in two months. The automated review requests do all the work for us.",
+      "photo": "/media/testimonials/daniela-cruz.jpg"
+    },
+    {
+      "name": "Tony Park",
+      "role": "Owner, Seoul Bowl Co.",
+      "quote": "No more 20% fees to delivery apps. Direct ordering on our site paid for itself in the first week.",
+      "photo": "/media/testimonials/tony-park.jpg"
+    }
+  ],
+  "offers": [
+    {
+      "title": "Smart Website",
+      "text": "A polished website that explains the offer quickly, feels credible on mobile, and moves more restaurant visitors toward a call or form.",
+      "price": "$ 497 /mo",
+      "features": [
+        "Custom site for your restaurant business",
+        "Local search ready structure",
+        "Monthly content and design updates",
+        "Fast mobile and desktop pages",
+        "SEO Friendly and Calendar",
+        "AI contact form included"
+      ]
+    },
+    {
+      "title": "AI Chatbot + Voice",
+      "text": "Chat and voice coverage that responds instantly, qualifies intent, and keeps restaurant conversations moving even after hours.",
+      "price": "$ 497 /mo",
+      "features": [
+        "AI assistant for your restaurant business",
+        "Chat and voice coverage",
+        "Instant lead capture and routing",
+        "Calendar booking integration",
+        "Missed call follow up",
+        "Multi language support included"
+      ]
+    },
+    {
+      "title": "Local SEO",
+      "text": "A steadier local search presence built to help the right restaurant customers find you first and convert with more confidence.",
+      "price": "$ 997 /mo",
+      "features": [
+        "Google ranking growth strategy",
+        "Target keyword mapping",
+        "Monthly optimization and reporting",
+        "Local SEO priority",
+        "Compounding search visibility",
+        "Less reliance on paid ads"
+      ]
+    },
+    {
+      "title": "Review Management",
+      "text": "Automated review flows that increase positive signals, protect reputation, and make choosing your restaurant business feel easier.",
+      "price": "$ 347 /mo",
+      "features": [
+        "Email and SMS review asks",
+        "Brand voice review replies",
+        "Google profile optimization",
+        "Review monitoring and alerts",
+        "Private complaint recovery flow",
+        "Instant review scan card"
+      ]
+    }
+  ],
+  "offersTitle": "Packages",
+  "reviewsTitle": "What Our Clients Say"
+}

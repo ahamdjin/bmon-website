@@ -1,0 +1,337 @@
+---
+title: Marketing for Land Surveying Firms | BMON
+description: "Help owners find your survey office and request a quote with the parcel details at hand."
+hero:
+  label: BMON for land surveyors
+  lead: Help property owners
+  focus: find your survey crew.
+  rotate: ["compare survey types.", "send a parcel number.", "request a quote."]
+  poster: /media/industries/bmon-survey/hero-audit-poster.webp
+  video: /media/industries/bmon-survey/hero-audit-loop.mp4
+  alt: "Illustrative visibility audit for land surveyors, with local search results and contact details."
+---
+
+import Stories from '../../components/industry/RestaurantStories.astro';
+import Reviews from '../../components/industry/RestaurantReviews.astro';
+import Ordering from '../../components/industry/RestaurantOrdering.astro';
+import OwnerStories from '../../components/industry/RestaurantOwnerStories.astro';
+import Guides from '../../components/industry/RestaurantGuides.astro';
+import SalesPhone from '../../components/industry/RestaurantSalesPhone.astro';
+import clients from '../../data/landing/industries_survey.json';
+
+export const motionLabels = {
+  "query": "Surveyor near me",
+  "Your restaurant": "Your survey office",
+  "Lunch menu  ·  Open now": "Boundary surveys",
+  "House burger": "Property address",
+  "Crispy fries": "Survey needed",
+  "Garden bowl": "Closing date",
+  "$14.50": "Oak Avenue",
+  "$5.00": "Boundary survey",
+  "$12.00": "June 18",
+  "Your direct order": "Your quote request",
+  "Guest follow-up": "Survey follow-up",
+  "After their first visit": "After a quote request",
+  "Dinner for two": "Address received",
+  "Send a personal invite": "Confirm survey scope",
+  "Return table booked": "Survey call booked",
+  "BMON  /  Guest activity": "BMON  /  Survey activity",
+  "Your rewards": "Your survey desk",
+  "Next lunch reward": "Oak Avenue parcel",
+  "300 of 400 points": "3 of 4 details received",
+  "Earn on direct orders": "Waiting on the parcel ID",
+  "View rewards": "View request"
+};
+
+export const auditLabels = {
+  "Your restaurant": "Your survey office",
+  "Menu in search": "Boundary surveys",
+  "Oak Street Kitchen": "Nearby provider A",
+  "Fig & Rye": "Nearby provider B",
+  "The Corner Table": "Nearby provider C",
+  "Where guests get stuck": "Where people get stuck",
+  "Menu is hard to find": "Services are hard to find",
+  "Link your menu from your listing.": "Link your services from your listing.",
+  "Hours differ online": "Hours differ online",
+  "Match the hours on your website.": "Match the hours on your website.",
+  "No direct booking link": "No clear contact link",
+  "Give guests one way to reserve.": "Put contact details on the service page.",
+  "Illustrative restaurant audit": "Illustrative visibility audit"
+};
+
+<Stories id="survey-stories" heading={"From a parcel number to a survey quote."} cards={[
+  {
+    "title": "Start with the parcel.",
+    "detail": "Let an owner send a street address or parcel number, even if they do not yet have a deed.",
+    "labels": [
+      "Boundary surveys",
+      "Parcel details",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Be there before closing.",
+    "detail": "Put a closing-date field on the first inquiry so your office sees time-sensitive requests.",
+    "labels": [
+      "Boundary surveys",
+      "Closing dates",
+      "Upcoming",
+      "Past due"
+    ]
+  },
+  {
+    "title": "Explain boundary work.",
+    "detail": "Describe when an owner might ask about a boundary survey in words they would use.",
+    "labels": [
+      "Boundary surveys",
+      "Boundary work",
+      "Question",
+      "Quote"
+    ]
+  },
+  {
+    "title": "Give builders a direct route.",
+    "detail": "Separate construction layout inquiries from residential boundary questions.",
+    "labels": [
+      "Boundary surveys",
+      "Layout inquiries",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Make deeds easy to send.",
+    "detail": "Include an attachment option beside the property address.",
+    "labels": [
+      "Boundary surveys",
+      "Deeds received",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Show where crews travel.",
+    "detail": "List the counties you cover and link each one to your quote form.",
+    "labels": [
+      "Boundary surveys",
+      "County searches",
+      "Sent",
+      "Received"
+    ]
+  },
+  {
+    "title": "Plan the first call.",
+    "detail": "Give your surveyor the parcel, intended use and requested date before calling back.",
+    "labels": [
+      "Boundary surveys",
+      "Scope calls",
+      "Planned",
+      "Booked"
+    ]
+  },
+  {
+    "title": "Reconnect at the next phase.",
+    "detail": "Give builders a direct contact when they are ready for layout work.",
+    "labels": [
+      "Boundary surveys",
+      "Repeat inquiries",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Read the listing on a phone.",
+    "detail": "Open your map listing as a property owner would. Tap the number and check that it reaches your survey office.",
+    "labels": [
+      "Boundary surveys",
+      "Listing visits",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Start with the right question.",
+    "detail": "Label the first field “Property address” so visitors know what detail to have ready.",
+    "labels": [
+      "Boundary surveys",
+      "Form starts",
+      "Opened",
+      "Started"
+    ]
+  },
+  {
+    "title": "Give the request a home.",
+    "detail": "Send each quote request to the survey office with the original contact details attached.",
+    "labels": [
+      "Boundary surveys",
+      "Requests routed",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Answer after closing.",
+    "detail": "Let a property owner leave a message when the office is closed and pick it up next business day.",
+    "labels": [
+      "Boundary surveys",
+      "After-hours leads",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Confirm the next step.",
+    "detail": "Tell the sender when the survey office will reply and how to reach you if the details change.",
+    "labels": [
+      "Boundary surveys",
+      "Confirmations",
+      "Sent",
+      "Answered"
+    ]
+  },
+  {
+    "title": "See what is missing.",
+    "detail": "Flag an incomplete quote request so the office can ask one follow-up question.",
+    "labels": [
+      "Boundary surveys",
+      "Open requests",
+      "Missing",
+      "Received"
+    ]
+  },
+  {
+    "title": "Make the reminder useful.",
+    "detail": "Include the agreed date and office contact when you confirm a survey call.",
+    "labels": [
+      "Boundary surveys",
+      "Reminders",
+      "Week 1",
+      "Week 4"
+    ]
+  },
+  {
+    "title": "Look back at the month.",
+    "detail": "Compare website inquiries with completed callbacks to see where the survey office can follow up.",
+    "labels": [
+      "Boundary surveys",
+      "Monthly inquiries",
+      "Week 1",
+      "Week 4"
+    ]
+  }
+]} />
+
+<Features lead={"When an owner needs a boundary survey,"} focus="make it easy to reach you." panels={[
+  {
+    "tab": "Get found",
+    "label": "Local search",
+    "text": "Let an owner send a street address or parcel number, even if they do not yet have a deed.",
+    "poster": "/media/industries/bmon-survey/features/Discovery.webp",
+    "alt": "Surveyor near me. A local result appears.",
+    "video": "/media/industries/bmon-survey/features/Discovery.mp4",
+    "duration": 6.333333333333333
+  },
+  {
+    "tab": "Collect details",
+    "label": "Quote request",
+    "text": "Ask for the property address, survey needed and closing date so the survey office can make a useful first reply.",
+    "poster": "/media/industries/bmon-survey/features/Order.webp",
+    "alt": "Three fields collect property address, survey needed and closing date.",
+    "video": "/media/industries/bmon-survey/features/Order.mp4",
+    "duration": 9.633333333333333
+  },
+  {
+    "tab": "Follow up",
+    "label": "Survey follow-up",
+    "text": "Confirm the request arrived and give the property owner a way to arrange a survey call.",
+    "poster": "/media/industries/bmon-survey/features/Follow.webp",
+    "alt": "Address received, then survey call booked.",
+    "video": "/media/industries/bmon-survey/features/Follow.mp4",
+    "duration": 6.208333333333333
+  },
+  {
+    "tab": "Track requests",
+    "label": "Your survey desk",
+    "text": "See which inquiries are ready for the survey office and which are waiting for a reply.",
+    "poster": "/media/industries/bmon-survey/features/Rewards.webp",
+    "alt": "Oak Avenue parcel request status."
+  }
+]} />
+
+import restaurantClients from '../../data/landing/industries_restaurant.json';
+
+<Reviews rows={[clients.reviews,restaurantClients.reviews]} rowLabels={['BMON client reviews','More BMON client reviews']} />
+
+<Ordering heading={"From a local search to a survey call"} captions={["Let an owner send a street address or parcel number, even if they do not yet have a deed.", "Show up when a property owner searches for a boundary survey nearby.", "Give visitors a direct way to send a quote request."]} photo={{"src": "/media/industries/survey-archive.webp", "alt": "Boundary surveys project illustration"}} video="/media/industries/bmon-survey/features/Discovery.mp4" poster="/media/industries/bmon-survey/features/Discovery.webp" />
+
+<OwnerStories audience="BMON clients" reviews={clients.reviews} details={{
+  'Sarah Jenkins':{title:'Inquiries answered after hours',metric:'24/7',label:'Chat availability reported by Sarah',image:'/media/industries/bmon-earthwork/owner-stories/reservation.svg',alt:'Sarah reports that lead volume doubled in the first month.'},
+  'Marcus Thorne':{title:'A stronger Google rating',metric:'3.8 → 4.9',label:'Google rating reported by Marcus',image:'/media/industries/bmon-earthwork/owner-stories/reviews.svg',alt:'Two rating cards compare 3.8 stars with 4.9 stars.'},
+  'Elena Rodriguez':{title:'A website that brings in inquiries',metric:'Website',label:'A source of new leads for Elena’s team',image:'/media/industries/bmon-earthwork/owner-stories/direct-order.svg',alt:'A card identifies the website as a source of inquiries.'}
+}} />
+
+<Beliefs heading={"3 beliefs that guide our work with land surveyors"} beliefs={[
+  {
+    "title": "Start with the parcel.",
+    "text": "Let an owner send a street address or parcel number, even if they do not yet have a deed. Put that answer on the page where people first arrive."
+  },
+  {
+    "title": "Explain boundary work.",
+    "text": "Describe when an owner might ask about a boundary survey in words they would use. Let someone check this from a phone before making the call."
+  },
+  {
+    "title": "Reconnect at the next phase.",
+    "text": "Give builders a direct contact when they are ready for layout work. Give your team the final say on scheduling and next steps."
+  }
+]} />
+
+export const guides = [
+  {
+    "id": "local-search-check",
+    "title": "Can a property owner find your survey office?",
+    "steps": [
+      [
+        "Search from your phone.",
+        "Try “Surveyor near me” in a town you serve. Look for your listing."
+      ],
+      [
+        "Open the result.",
+        "Open the website from the listing. Read the page heading and check that it names the service you searched for and the area you serve."
+      ],
+      [
+        "Try the contact link.",
+        "Check that the listed number reaches your survey office."
+      ]
+    ],
+    "intro": "Pretend you own a parcel with a closing date approaching. Can you find a firm that handles boundary surveys in that county and reach the person who prepares a quote?",
+    "example": "Search for a boundary survey in a county you cover. From the result, try to identify the service, the county and the quote link. Write down the first detail you had to call to confirm."
+  },
+  {
+    "id": "test-your-form",
+    "title": "Try your own quote request form",
+    "image": "survey-archive.webp",
+    "steps": [
+      [
+        "Start from your homepage.",
+        "Find the link for a quote request on your phone."
+      ],
+      [
+        "Send a test.",
+        "Use fictional details for the property address, survey needed and closing date. Mark the request as a test."
+      ],
+      [
+        "Check the reply.",
+        "Confirm your survey office received the details and can reply using the contact information provided."
+      ]
+    ],
+    "intro": "Test whether the survey office gets enough information to identify the parcel and call the owner back. Use fictional contact details that route to your test inbox.",
+    "example": "Send a request for Oak Avenue with a parcel reference and a target closing date. Check that staff can distinguish the closing deadline from the date the owner would prefer a callback."
+  }
+];
+
+<Guides audience={"land surveyors"} cover="/media/industries/survey.webp" industry="survey" guides={guides} />
+
+<Closing title={"Make the next parcel easier to quote."} description={"Get a free website audit. See how someone looking for a boundary survey finds you and what happens when they try to reach your survey office."}>
+  <SalesPhone identity={"Your survey desk"} period="Inquiry activity · Last 30 days" label="Website inquiries" dailyInquiries={[0,1,0,1,2,1,0,1,1,0,2,1,1,2,1,0,2,1,2,1,2,2,1,2,1,2,1,3,2,2]} alt="Example inquiry dashboard" chartAlt="Illustrative inquiry activity over 30 days." stats={[["Callbacks", "24"], ["Survey calls", "9"]]} />
+</Closing>

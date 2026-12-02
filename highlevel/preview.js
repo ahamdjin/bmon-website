@@ -1,81 +1,6 @@
 const officialPage = "https://www.gohighlevel.com/paid-ad-fb-3224a6";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-const siteHeader = document.querySelector(".bmon-site-header");
-const navBrand = siteHeader.querySelector(".bmon-nav-brand");
-const navToggle = siteHeader.querySelector(".bmon-nav-toggle");
-const navPanel = siteHeader.querySelector(".bmon-primary-nav");
-const navLastLink = navPanel.querySelector(".bmon-nav-audit");
-const compactNav = window.matchMedia("(max-width: 710px)");
-const headerHero = document.querySelector("#section-slSlQ_qKfr");
-const headerAudit = document.querySelector("#row-NHQwqdv2ftvL");
-const navyHeaderSections = Array.from(document.querySelectorAll("#row-Ibcn78zmzr, #bmon-footer"));
-
-function updateHeader() {
-  const headerHeight = siteHeader.offsetHeight;
-  const headerMiddle = headerHeight / 2;
-  const heroTop = headerHero.getBoundingClientRect().top;
-  const introHeight = parseFloat(headerHero.style.getPropertyValue("--hero-intro-height")) || 490;
-  const audit = headerAudit.getBoundingClientRect();
-  const overHero = heroTop <= headerMiddle && headerMiddle < heroTop + headerHeight + introHeight * .82;
-  const overAudit = audit.top <= headerMiddle && headerMiddle < audit.top + audit.height * .65;
-  const overNavy = navyHeaderSections.some((section) => {
-    const { top, bottom } = section.getBoundingClientRect();
-    return top <= headerMiddle && headerMiddle < bottom;
-  });
-
-  siteHeader.classList.toggle("is-over-dark", overHero || overAudit || overNavy);
-}
-
-function setNavOpen(open) {
-  navToggle.setAttribute("aria-expanded", String(open));
-  navToggle.setAttribute("aria-label", open ? "Close menu" : "Menu");
-  navPanel.inert = compactNav.matches && !open;
-  if (open) navPanel.scrollTop = 0;
-}
-
-navToggle.addEventListener("click", () => setNavOpen(navToggle.getAttribute("aria-expanded") !== "true"));
-navBrand.addEventListener("click", () => setNavOpen(false));
-siteHeader.addEventListener("keydown", (event) => {
-  if (navToggle.getAttribute("aria-expanded") !== "true") return;
-  if (event.key === "Escape") {
-    setNavOpen(false);
-    navToggle.focus();
-  }
-  if (event.key === "Tab") {
-    if (event.shiftKey && document.activeElement === navBrand) {
-      event.preventDefault();
-      navLastLink.focus();
-    } else if (!event.shiftKey && document.activeElement === navLastLink) {
-      event.preventDefault();
-      navBrand.focus();
-    }
-  }
-});
-siteHeader.addEventListener("focusout", (event) => {
-  if (event.relatedTarget && !siteHeader.contains(event.relatedTarget)) setNavOpen(false);
-});
-document.addEventListener("pointerdown", (event) => {
-  if (!siteHeader.contains(event.target)) setNavOpen(false);
-});
-navPanel.addEventListener("click", (event) => {
-  const link = event.target.closest("a");
-  if (!link || !compactNav.matches || navToggle.getAttribute("aria-expanded") !== "true") return;
-  setNavOpen(false);
-  if (!link.getAttribute("href").startsWith("#")) navToggle.focus();
-});
-compactNav.addEventListener("change", () => setNavOpen(false));
-setNavOpen(false);
-window.addEventListener("scroll", updateHeader, { passive: true });
-window.addEventListener("resize", updateHeader);
-updateHeader();
-
-// The mobile header is 62px tall. Restore its trial link once the hero buttons pass behind it.
-new IntersectionObserver(([entry]) => {
-  if (!entry.rootBounds) return;
-  siteHeader.classList.toggle("is-past-hero-actions", entry.boundingClientRect.bottom <= entry.rootBounds.top);
-}, { rootMargin: "-62px 0px 0px" }).observe(document.querySelector(".hero-cta-pair"));
-
 for (const trial of document.querySelectorAll("[data-official-trial]")) {
   trial.addEventListener("click", () => window.location.assign(officialPage));
 }
@@ -228,14 +153,18 @@ for (const button of document.querySelectorAll(".read-more-button")) {
   });
 }
 
-const explainerTrigger = document.querySelector(".bmon-gradient-thumbnail");
+const explainerTriggers = document.querySelectorAll(".bmon-gradient-thumbnail, .bmon-watch-intro");
+let videoOpener;
 const explainerDialog = document.querySelector("#bmon-explainer-dialog");
 const explainerVideo = explainerDialog.querySelector("video");
 
-explainerTrigger.addEventListener("click", () => {
-  explainerDialog.showModal();
-  explainerVideo.play().catch(() => {});
-});
+for (const trigger of explainerTriggers) {
+  trigger.addEventListener("click", () => {
+    videoOpener = trigger;
+    explainerDialog.showModal();
+    explainerVideo.play().catch(() => {});
+  });
+}
 
 explainerDialog.querySelector(".bmon-video-close").addEventListener("click", () => explainerDialog.close());
 explainerDialog.addEventListener("click", (event) => {
@@ -244,7 +173,7 @@ explainerDialog.addEventListener("click", (event) => {
 explainerDialog.addEventListener("close", () => {
   explainerVideo.pause();
   if (explainerVideo.readyState) explainerVideo.currentTime = 0;
-  explainerTrigger.focus({ preventScroll: true });
+  videoOpener?.focus({ preventScroll: true });
 });
 
 const rankingVideo = document.querySelector("#bmon-ranking-video");
@@ -281,7 +210,6 @@ function fitResultsFrame() {
     resultsFrame.style.setProperty("--results-content-height", contentHeight + "px");
     const introHeight = heroIntro.getBoundingClientRect().height - parseFloat(getComputedStyle(heroIntro).paddingTop);
     resultsHero.style.setProperty("--hero-intro-height", introHeight + "px");
-    updateHeader();
   };
   const observer = new ResizeObserver(resize);
   observer.observe(band);
@@ -437,3 +365,12 @@ function animateTestimonialRow(row) {
 }
 
 document.querySelectorAll(".bmon-testimonial-row").forEach(animateTestimonialRow);
+
+const visibilityBars = document.querySelector(".bmon-visibility-series");
+if (visibilityBars && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio >= 0.55) visibilityBars.classList.add("is-growing");
+    if (!entry.isIntersecting) visibilityBars.classList.remove("is-growing");
+  }, { threshold: [0, 0.55] });
+  observer.observe(visibilityBars);
+}

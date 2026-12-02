@@ -1,0 +1,36 @@
+---
+import records from '../../data/landing/industries_restaurant.json';
+---
+<header class="discovery-opening">
+  <p class="discovery-label">BMON for restaurants</p>
+  <h1>Get found when someone asks <span>where to eat.</span></h1>
+  <form class="discovery-lookup" action="#website-audit">
+    <input aria-label="Restaurant website" name="website" placeholder="Your restaurant website" autocomplete="url" inputmode="url" required/>
+    <button type="submit">Get my free website audit <span aria-hidden="true">↑</span></button>
+  </form>
+  <div class="discovery-stage">
+    <div class="discovery-device" aria-label="Interactive example of restaurant discovery">
+      <div class="device-status" aria-hidden="true">9:41 <i></i><b>▴ ▰</b></div>
+      <div class="device-screen">
+        <div class="device-question">Where can six of us eat nearby tonight?</div>
+        <p class="device-answer">For wood-fired pizza, try Fig &amp; Ember.</p>
+        <img src="/media/industries/restaurant-menu-pizza.webp" width="620" height="280" alt="Margherita pizza with fresh basil at the example pizzeria" fetchpriority="high"/>
+        <div class="device-place"><small>Neighborhood pizzeria</small><strong>Fig &amp; Ember</strong><span>Dinner from 5 pm</span><a href="#dinner-journey">Reserve a table <span aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </div>
+</header>
+<section class="discovery-stories" aria-labelledby="diner-stories"><h2 id="diner-stories">From restaurant owners</h2>
+  <div>{records.reviews.map(r=><figure><blockquote>{r.quote}</blockquote><figcaption><img src={r.photo} loading="lazy" alt="" width="42" height="42"/><span><b>{r.name}</b>{r.role}</span></figcaption></figure>)}</div>
+</section>
+<script>
+const form=document.querySelector<HTMLFormElement>('.discovery-lookup');
+form?.addEventListener('submit',event=>{
+  const target=document.querySelector<HTMLInputElement>('#website-audit input[name="website"]');
+  if (!target) return;
+  event.preventDefault();
+  target.value=String(new FormData(form).get('website') || '').trim();
+  location.hash='website-audit';
+  document.querySelector<HTMLInputElement>('#website-audit input[name="fullName"]')?.focus({preventScroll:true});
+});
+</script>

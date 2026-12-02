@@ -1,0 +1,34 @@
+---
+import RestaurantDiscovery from './RestaurantDiscovery.astro';
+import IndustryAudit from '../landing/IndustryAudit.astro';
+import './restaurant-funnel.css';
+const questions = [
+ ['Can we keep our domain and reservation provider?', 'Bring both to the walkthrough. We can inspect the public booking link on your current domain. Changes to hosting, account access, or the reservation provider need to be agreed with you first.'],
+ ['Who changes the menu or holiday hours?', 'Start with the menu and hours your team maintains today. The audit flags conflicting versions. Before making changes, agree on who owns updates and where a change has to appear.'],
+ ['What if the dining room is already full?', 'Your host or reservation provider controls availability. The site should offer the next available time or your actual waitlist process. A guest should see confirmation only after the table is secured.'],
+ ['What do you need for the free audit?', 'Your public website and an email address. If the menu or booking lives elsewhere, we follow the links a diner sees. No account password is needed for the public-page review.']
+];
+---
+<article class="ristorante">
+<RestaurantDiscovery/>
+<section id="dinner-journey" class="journey-spread" tabindex="-1">
+ <header><p class="rest-kicker">Example guest journey</p><h2>It starts with dinner nearby.<br/><em>It ends with a table for two.</em></h2></header>
+ <ol class="journey-pages">
+ <li><h3>Find a place</h3><div class="guest-object listing"><span>Dinner near me</span><strong>Fig &amp; Ember</strong><small>Neighborhood pizzeria</small><b>Open Friday · 5–10 pm</b><i>View dinner menu →</i></div><p>The search listing gives the diner a name, current hours, and a direct route to the menu.</p></li>
+ <li><h3>Pick a table</h3><div class="guest-object table-choice"><span>Friday dinner</span><strong>Margherita <small>$18</small></strong><b>Table for two</b><div>7:00 <i>7:30 pm</i> 8:00</div></div><p>Once the food and price fit, the next action takes the guest to a time for two.</p></li>
+ <li><h3>Arrive for dinner</h3><div class="guest-object ticket"><span>Fig &amp; Ember · Reservation</span><strong>Two covers</strong><b>Friday <i>7:30 pm</i></b><small>✓ Confirmed</small></div><p>The confirmation gives the diner a time to arrive and the host a party to expect.</p></li>
+ </ol>
+</section>
+<section class="audit-inspection" aria-labelledby="audit-report-title">
+ <header><p class="rest-kicker">Example audit</p><h2 id="audit-report-title">What could stop <em>a booking?</em></h2>
+ <p>Your audit email shows where diners can get stuck on your website and what we suggest fixing first.</p></header>
+ <dl class="audit-report">
+   <div><dt><strong>Conflicting hours</strong>The listing says closed on Friday. The website says dinner starts at five.</dt><dd><b>Check</b>Compare both against your actual Friday service and flag the entry to update.</dd></div>
+   <div><dt><strong>Hard-to-read menu</strong>On a phone, guests have to pinch and zoom to read dish names and prices.</dt><dd><b>Check</b>Open the dinner menu at phone size and identify which items need a readable mobile layout.</dd></div>
+   <div><dt><strong>Broken booking path</strong>The Reserve button sends the diner back to the homepage.</dt><dd><b>Check</b>Follow the link and identify where it should open the correct location’s reservation screen.</dd></div>
+ </dl>
+</section>
+<section class="rest-questions"><h2>Before we touch <em>your website.</em></h2><div>{questions.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+<IndustryAudit industry="Restaurants" heading="Show us where dinner starts." intro="Send your restaurant website. We’ll review the public path from listing to menu to reservation and follow up by email about what to fix first."/>
+<small class="menu-credit">Menu example photograph by <a href="https://commons.wikimedia.org/wiki/File:Pizza_Margherita.jpg">Nicholas Gemini</a>. Resized and cropped under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</small>
+</article>

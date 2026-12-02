@@ -1,6 +1,6 @@
 # BMON Website
 
-The Astro build prepares the BMON homepage, Contact, and Privacy Policy as static HTML. It uses the edited pages in [highlevel/](highlevel/) and serves JavaScript for the interactive controls.
+The Astro build serves the English BMON website as static HTML. The homepage sections, navigation, footer, reviews, forms, and industry landing pages use Astro components under `src/components/`. English page content lives in `src/data/landing/`.
 
 ## Build and preview
 
@@ -16,9 +16,11 @@ The production files are in `dist/`. The canonical origin defaults to `https://w
 
 ## Domain cutover
 
-The public BMON site also serves translated pages, industry pages, the contact form, and terms. A same-domain cutover needs a routing plan that keeps those URLs working on the existing origin or brings them into this build. The [current public sitemap](https://www.bmon.ai/sitemap.xml) is the source for those URLs. The Astro sitemap lists the three pages built here.
+The build covers the 16 English URLs in the [live sitemap](https://www.bmon.ai/sitemap.xml), plus `/contact/`, `/booking/`, and `/trial/`. The contact and booking aliases point to the original URLs as their canonicals. Preserve the existing Korean and Chinese routes separately before a same-domain cutover.
 
-The homepage includes the 14-day trial and pricing from the preview. Set `BMON_TRIAL_URL` at build time to change the trial signup destination. By default, the build uses the original trial link from the reference preview.
+Booking and paid checkout embed BMON’s hosted widgets. The default trial form sends a trial request to the contact integration. Set `BMON_TRIAL_URL` to a verified HTTPS signup URL at build time to enable direct trial signup.
+
+The earthwork hero uses [Detroit Publishing Company’s Livingstone Channel photograph](https://www.loc.gov/resource/det.4a23436/) from the Library of Congress. The surveying page features the [Moyie River boundary survey](https://www.loc.gov/pictures/item/2003652696/). The chiropractic examples are portfolio images from BMON’s live page. The other industry hero illustrations were created for this design. Shared product visuals live in `highlevel/media/features/`.
 
 ## Reference preview
 
@@ -34,3 +36,15 @@ Open [the BMON homepage preview](http://127.0.0.1:8766/).
 
 - [bmon/](bmon/) contains the earlier standalone BMON homepage draft.
 - [loudface/](loudface/) contains the LoudFace reference capture.
+
+## Local conversion check
+
+With the built site served on port 8767, run `node scripts/check-conversion.cjs` in an environment with Playwright and Chrome. Set `PLAYWRIGHT_MODULE` to an existing Playwright module path if needed. To capture desktop and mobile screenshots, set `BMON_SCREENSHOTS` to an output directory. The check opens each English industry page, follows its audit link, exercises the restaurant form against an intercepted response, and checks the message and booking choices on Contact.
+
+## Add an industry landing page
+
+Copy `src/content/industries/florist-example.mdx` to `src/content/industries/<industry-name>.mdx`. The filename determines the URL, for example `plumbing.mdx` becomes `/industries/plumbing/`. Set the title, description, hero wording, and phone artwork in the frontmatter. Use a site-relative image path for `poster`. The MP4 `video` and list of rotating phrases are optional.
+
+Write the body in MDX. The template supplies the BMON navigation, phone hero, audit popup, and footer. Use `<Beliefs>` for titled points, `<Features>` for four illustrated or animated tabs, and `<Closing>` for the final call to action. See `restaurant.mdx` for a full composition, including optional restaurant-specific sections. Put industry media in `highlevel/media/industries/` and reference it from `/media/industries/`.
+
+Remove `draft: true` when the page should appear in local builds and the production sitemap. Run `npm run build` and preview the URL. A published MDX file takes precedence over an older landing record at the same industry URL.

@@ -1,0 +1,30 @@
+---
+import SuiteSection from './SuiteSection.astro';
+import ActionLink from '../landing/ActionLink.astro';
+import IndustryAudit from '../landing/IndustryAudit.astro';
+---
+<article class="demo-study">
+  <div class="demo-opening"><header>
+    <p class="trade-category">BMON for demolition contractors</p>
+    <h1>“Strip out the suite.”<br/>Which parts?</h1>
+    <p>BMON helps builders find your interior demolition services and send your office a clearer bid request: what goes, what stays, and when they need the space back.</p>
+    <ActionLink href="#website-audit">Get my free website audit</ActionLink>
+  </header><SuiteSection/></div>
+  <section class="demo-review"><div><p class="demo-label">Estimator handoff</p><h2>What your office can pass along.</h2><p>The property manager is refitting one suite in an occupied office building. The illustration records their request. Your contractor team verifies the scope.</p></div>
+    <dl><div><dt>Location</dt><dd>Suite 204, Pasadena. The neighboring office stays open.</dd></div><div><dt>Building hours</dt><dd>The manager requests work after 6 pm. Building approval is pending.</dd></div><div><dt>Freight access</dt><dd>The manager reports a shared freight elevator. A reservation has yet to be confirmed.</dd></div><div><dt>Requested turnover</dt><dd>June 14, before the incoming tenant’s fit-out.</dd></div></dl>
+  </section>
+  <section class="demo-follow"><h2>What’s still open before a bid?</h2><div>
+    <details open><summary>Which drawing reflects the tenant’s request?</summary><p>Ask for the latest marked drawing or photos and the building manager’s written requirements. The estimator compares those records with the inquiry.</p></details>
+    <details><summary>Who confirms access and responsibilities?</summary><p>The building manager confirms hours and freight availability. The contractor determines the actual scope, permits, safety requirements and licensed trades before accepting the job.</p></details>
+  </div></section>
+  <IndustryAudit industry="Demolition" heading="What would reach your estimator?" intro="We’ll email a review of how builders find your demolition services, which scope and handoff details your bid form misses, and the first page or form change we recommend."/>
+</article>
+<style is:inline>
+.demo-study{--ink:#292f33;--rule:#c9ceca;color:var(--ink)}
+.demo-opening,.demo-review,.demo-follow{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(28px,5vw,70px)}
+.demo-opening h1{font-size:clamp(2.9rem,5.1vw,5rem);line-height:1.02;margin:14px 0 18px;letter-spacing:-.06em}
+.demo-study .trade-category,.demo-study .demo-label,.suite-section small,.demo-review dt{font:600 .78rem/1.45 ui-monospace,monospace}.demo-opening header>p:last-of-type,.demo-review p,.demo-follow p{line-height:1.55;max-width:48ch}
+.suite-section{background:#f4f4eb;margin:0;border-top:4px solid #394951}.suite-section figcaption{padding:16px 20px 0}.suite-section figcaption>*{display:block}.suite-section figcaption strong{font-size:clamp(1.45rem,2.3vw,2.25rem);letter-spacing:-.045em}.suite-section svg{width:100%;height:auto;display:block}.suite-section dl{display:grid;grid-template-columns:1fr 1fr;margin:0 18px;padding:12px 0 17px;border-top:1px solid var(--rule);gap:12px}.suite-section dt{font-weight:650;font-size:.94rem}.suite-section dt b{display:inline-grid;place-items:center;background:#30484d;color:white;border-radius:50%;width:1.45em;height:1.45em;margin-right:4px}.suite-section dl>div:first-child b{background:#913d29}.suite-section dd{margin:5px 0 0;font-size:.9rem;line-height:1.4}
+.demo-review,.demo-follow{align-items:start;border-top:1px solid var(--rule)}.demo-review h2,.demo-follow h2{max-width:17ch;margin:10px 0}.demo-review dl{margin:0}.demo-review dl>div{display:grid;grid-template-columns:minmax(90px,28%) 1fr;gap:12px;border-top:1px solid var(--rule);padding:13px 0}.demo-review dd{margin:0}.demo-follow details{padding:14px 0;border-top:1px solid var(--rule)}.demo-follow summary{cursor:pointer;font-weight:650}.demo-follow details p{margin-top:10px}
+@media(max-width:760px){.demo-opening,.demo-review,.demo-follow{grid-template-columns:1fr;gap:20px}.demo-opening{padding-top:18px}.demo-opening h1{margin:9px 0 12px}.demo-opening .lp-action{margin-top:14px}.suite-section figcaption{padding:12px 14px 0}.suite-section dl{margin-inline:12px}.suite-section dt{font-size:.87rem}.demo-review h2,.demo-follow h2{max-width:21ch}}
+</style>

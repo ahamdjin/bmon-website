@@ -1,0 +1,37 @@
+---
+import ActionLink from '../landing/ActionLink.astro';
+import IndustryAudit from '../landing/IndustryAudit.astro';
+---
+<article class="clinic-study">
+  <div class="clinic-opening">
+    <header><p class="trade-category">BMON for chiropractic practices</p>
+      <h1>The front desk is closed. It’s their first visit.</h1>
+      <p>A new patient finds your practice at 8:42 pm. Help them check the location, choose the first-visit path and understand when someone will discuss a time with them.</p>
+      <ActionLink href="#website-audit">Get my free website audit</ActionLink>
+    </header>
+    <section class="clinic-preview" aria-label="Fictional clinic website demonstration">
+      <div class="clinic-status"><span>Example clinic website</span><time datetime="20:42">8:42 pm</time></div>
+      <div class="clinic-screen">
+        <p class="clinic-label">Pasadena office · Front desk closed</p><h2>Visiting for the first time?</h2>
+        <p>Our example office is on the ground floor, with an entrance facing the courtyard. Reception can go over arrival details when you agree on a time.</p>
+        <details class="clinic-request"><summary>Preview a first-visit request</summary><div><strong>Request received</strong><p>Appointment time pending. During office hours, reception reviews your request and calls to discuss an available time. You’ll have a booking once you agree on a slot and receive confirmation.</p></div></details>
+        <p class="clinic-return"><strong>Already a patient?</strong> Use the practice’s returning-patient scheduler.</p>
+      </div>
+    </section>
+  </div>
+  <section class="clinic-states"><h2>Make the last screen clear.</h2><div><h3>After a request</h3><p>Show who follows up, how they’ll contact the visitor and when the front desk handles requests.</p></div><div><h3>After confirmation</h3><p>Show the agreed date, time, office location and how to contact reception if plans change.</p></div></section>
+  <IndustryAudit industry="Chiropractic practices" heading="What does a new patient see after hours?" intro="We’ll email you a review of how easily visitors can find your location, understand their first visit and request an appointment, plus the first booking step we’d improve."/>
+</article>
+<style is:inline>
+.clinic-study{--night:#33233d;--line:#d6cbd9;color:#2e2332}
+.clinic-opening{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(26px,7vw,108px);padding-block:clamp(28px,5vw,70px)}
+.clinic-study .trade-category,.clinic-study .clinic-label,.clinic-status{font:600 .8rem/1.45 ui-monospace,monospace}
+.clinic-opening h1{font-size:clamp(2.6rem,5.4vw,5.3rem);letter-spacing:-.065em;line-height:1.01;max-width:14ch;margin:14px 0 20px}
+.clinic-opening header>p:last-of-type{line-height:1.55;max-width:44ch}
+.clinic-preview{width:min(100%,390px);justify-self:center;border:2px solid #4b3b53;border-radius:25px;overflow:hidden;background:#fcfafd;box-shadow:6px 8px 0 #efe9f1}
+.clinic-status{display:flex;justify-content:space-between;gap:12px;background:var(--night);color:#fff;padding:13px 20px}
+.clinic-screen{padding:clamp(16px,2vw,26px)}.clinic-screen .clinic-label{color:#644d70}.clinic-screen h2{font:500 clamp(2rem,3vw,2.7rem)/1.04 Georgia,serif;letter-spacing:-.045em;margin:12px 0}
+.clinic-request{margin-top:18px}.clinic-request summary{background:#503759;color:#fff;cursor:pointer;border-radius:7px;padding:12px 14px;font-weight:600}.clinic-request>div{padding:14px 0}.clinic-request p{margin-top:5px}.clinic-screen .clinic-return{border-top:1px solid var(--line);padding-top:12px;margin-top:14px;font-size:.92rem}.clinic-return strong{display:block;color:var(--night)}
+.clinic-states{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6%;border-top:1px solid var(--line);padding:clamp(26px,4.5vw,64px) 0}.clinic-states h2{max-width:13ch}.clinic-states h3{margin:0 0 8px}
+@media(max-width:760px){.clinic-opening,.clinic-states{grid-template-columns:1fr;gap:20px}.clinic-opening{padding-top:20px}.clinic-opening h1{margin:10px 0 12px}.clinic-opening .lp-action{margin-top:14px}.clinic-states h2{max-width:20ch}.clinic-preview{width:100%}}
+</style>

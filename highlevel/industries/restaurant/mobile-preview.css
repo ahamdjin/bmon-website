@@ -1,0 +1,23 @@
+.mobile-headline-ending { display: none; }
+
+@media (max-width: 991px) {
+  .section-hp-hero .hp-hero_head,
+  .section-hp-hero h1 {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* The saved text rotator can show several phrases at once. */
+  .section-hp-hero h1 {
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .section-hp-hero [data-rotating-words] {
+    display: none !important;
+  }
+
+  .section-hp-hero .mobile-headline-ending {
+    display: block;
+  }
+}

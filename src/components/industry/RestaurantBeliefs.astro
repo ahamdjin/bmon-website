@@ -1,0 +1,24 @@
+---
+const { heading, beliefs } = Astro.props as {heading:string; beliefs:{title:string;text:string}[]};
+---
+<section class="section-beliefs" data-section-overlap="" aria-labelledby="restaurant-beliefs">
+  <div class="container-large">
+    <div class="beliefs-wrap">
+      <div class="beliefs-head">
+        <h2 class="h2" id="restaurant-beliefs">{heading}</h2>
+        <img class="beliefs-wordmark" src="/brand/bmon-wordmark-tight.webp" alt="BMON" width="152" loading="lazy" />
+      </div>
+      <ul class="beliefs-list" role="list">
+        {beliefs.map(({title,text}) => <li class="beliefs-item">
+          <h3 class="h5">{title}</h3>
+          <p class="body-m text-color-muted">{text}</p>
+        </li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+<style>
+  .beliefs-head h2 {text-wrap:balance}
+  .beliefs-wordmark {width:clamp(90px,10vw,152px);height:auto}
+  .beliefs-item h3,.beliefs-item p {margin:0}
+</style>

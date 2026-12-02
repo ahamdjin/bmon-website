@@ -1,0 +1,35 @@
+---
+const examples = [
+  {
+    title: 'Turn a search into a reservation',
+    description: 'Make it easy for diners to find your menu and book a table when AI recommends you.',
+    file: 'ai-search-table-booked',
+    alt: 'Found in AI search. Dinner for two. Table booked.',
+  },
+  {
+    title: 'Turn inquiries into paid bookings',
+    description: 'Capture the date and party size, then follow up with a way to confirm the catering booking.',
+    file: 'catering-deposit-paid',
+    alt: 'Catering inquiry for 20 guests on Friday. Deposit paid.',
+  },
+  {
+    title: 'Bring guests back for a second order',
+    description: 'Send past guests a timely follow-up with a direct link to order again.',
+    file: 'follow-up-repeat-order',
+    alt: 'Guest follow-up. Repeat order for an illustrative amount of $34.',
+  },
+];
+---
+<section class="restaurant-growth restaurant-width" aria-labelledby="restaurant-examples-title">
+  <h2 id="restaurant-examples-title">From the first search to the next sale.</h2>
+  <p>Illustrative examples</p>
+  <div class="restaurant-growth-grid">
+    {examples.map(({title, description, file, alt}) => (
+      <article>
+        <img src={`/media/industries/bmon-restaurants/${file}.webp`} alt={alt} loading="lazy" width="960" height="640"/>
+        <h3>{title}</h3>
+        <p>{description}</p>
+      </article>
+    ))}
+  </div>
+</section>

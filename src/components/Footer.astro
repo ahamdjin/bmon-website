@@ -1,0 +1,49 @@
+---
+interface Props { showAudit?: boolean }
+const { showAudit = true } = Astro.props;
+---
+<footer class="bmon-footer" id="bmon-footer">
+{showAudit && <section aria-labelledby="bmon-footer-cta-title" class="bmon-footer-cta">
+<div aria-hidden="true" class="bmon-footer-glow"></div>
+<div class="bmon-footer-cta-copy">
+<h2 id="bmon-footer-cta-title">Does AI recommend <span>your business?</span></h2>
+<a class="bmon-footer-audit" href="/audit/">
+        Get my free website audit <span aria-hidden="true">→</span>
+</a>
+</div>
+</section>}
+<div class="bmon-footer-details">
+<div class="bmon-footer-inner">
+<div class="bmon-footer-columns">
+<nav aria-labelledby="bmon-footer-explore">
+<h2 id="bmon-footer-explore">Explore</h2>
+<ul>
+<li><a href="/#section-KV9l4A2SzkI">Features</a></li>
+<li><a href="/#loudface-results">Results</a></li>
+<li><a href="/#section--AVdxnJd_uD">Success stories</a></li>
+<li><a href="/#pricing">Pricing</a></li>
+<li><a href="/audit/">Free website audit</a></li>
+</ul>
+</nav>
+<nav aria-labelledby="bmon-footer-contact">
+<h2 id="bmon-footer-contact">Contact</h2>
+<ul>
+<li><a href="/contact/">Contact BMON</a></li>
+<li><a href="mailto:support@bmon.ai">support@bmon.ai</a></li>
+<li><a href="tel:+12138716004">+1 (213) 871-6004</a></li>
+<li><a href="/booking/">Book a walkthrough</a></li>
+</ul>
+</nav>
+</div>
+<div class="bmon-footer-bottom">
+<small>© 2026 BMON</small>
+<nav aria-label="Legal">
+<ul>
+<li><a href="/privacy-policy/">Privacy Policy</a></li>
+<li><a href="/terms/">Terms &amp; Conditions</a></li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+</footer>

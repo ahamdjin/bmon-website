@@ -1,0 +1,36 @@
+---
+import ActionLink from './ActionLink.astro';
+const { title } = Astro.props as { title: string };
+---
+<section class="about-opening" aria-labelledby="about-premise">
+  <header><p class="about-eyebrow">About BMON</p><h1 id="about-premise">{title}</h1>
+    <p>BMON connects the places customers find you with the people who answer them. Here’s what that means for one missed call.</p>
+  </header>
+  <figure class="about-journey">
+    <figcaption><span>Illustrative customer journey</span><h2>The same inquiry, before and after.</h2></figcaption>
+    <div class="about-comparison">
+      <section class="about-missed"><h3>Before <small>Call history</small></h3>
+        <div class="about-entry"><time>4:18 pm</time><strong>Missed call</strong><p>One voicemail</p></div>
+        <blockquote>“Could you quote the upstairs windows? I’m free tomorrow morning.”</blockquote>
+        <p class="about-caption">The request is in the voicemail. Someone has to listen, remember the timing and decide who will call.</p>
+      </section>
+      <section class="about-assigned"><h3>After <small>Office follow-up</small></h3>
+        <div class="about-entry"><span>Callback task</span><strong>Quote for upstairs windows</strong><p>New inquiry · Awaiting a callback</p></div>
+        <dl><div><dt>Assigned to</dt><dd>Office coordinator</dd></div><div><dt>Best time</dt><dd>Tomorrow morning</dd></div><div><dt>Next action</dt><dd>Call back to confirm the property details and arrange the quote.</dd></div></dl>
+      </section>
+    </div>
+  </figure>
+  <div class="about-close"><p>BMON sets up the handoff from a missed call to a shared task. The coordinator sees what the customer asked for and owns the next conversation.</p><ActionLink href="/booking/">Book a walkthrough</ActionLink></div>
+</section>
+<style is:inline>
+.about-opening{--about-ink:#322138;--about-rule:#dacfdc;color:var(--about-ink);padding-block:clamp(24px,4vw,58px)}
+.about-opening header{max-width:904px}.about-opening .about-eyebrow,.about-journey figcaption>span,.about-journey h3 small,.about-entry>span,.about-entry time,.about-journey dt{font:600 .79rem/1.45 ui-monospace,monospace}
+.about-opening h1{max-width:22ch;font-size:clamp(2.6rem,5.5vw,5.25rem);line-height:1.02;letter-spacing:-.065em;margin:12px 0}.about-opening header>p:last-of-type{max-width:62ch}
+.about-journey{margin:clamp(20px,3vw,42px) 0 0;background:#f5f1f6;padding:clamp(15px,3vw,40px)}.about-journey figcaption>span{color:#67516b}.about-journey h2{font:500 clamp(1.8rem,3.25vw,3.1rem)/1.08 Georgia,serif;letter-spacing:-.045em;max-width:none;margin:5px 0 20px}
+.about-comparison{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--about-rule)}.about-comparison>section{background:white;padding:clamp(16px,2.5vw,32px)}
+.about-journey h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--about-rule);font-size:1.2rem}.about-journey h3 small{color:#6a596e}.about-entry{padding:14px 0}.about-entry>strong{display:block;font-size:clamp(1.2rem,1.8vw,1.65rem);line-height:1.2;margin:3px 0}
+.about-journey blockquote{font:italic 1.2rem/1.4 Georgia,serif;margin:3px 0 12px;padding-left:12px;border-left:2px solid #bcaebf}
+.about-journey .about-caption,.about-entry p{font-size:.94rem}.about-comparison .about-assigned{background:#39263f;color:white}.about-assigned :is(p,small,dt){color:#eaddec}.about-assigned h3 small{color:#eaddec}.about-assigned dl{margin:0}.about-assigned dl>div{display:grid;grid-template-columns:90px 1fr;gap:8px;border-top:1px solid #705a76;padding:7px 0}.about-assigned dd{margin:0}
+.about-close{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px}.about-close p{max-width:67ch}.about-close .lp-action{margin:0;flex:none}
+@media(max-width:720px){.about-comparison{grid-template-columns:1fr}.about-close{display:grid;justify-items:start}.about-opening h1{font-size:clamp(2.35rem,9vw,3.8rem)}}
+</style>

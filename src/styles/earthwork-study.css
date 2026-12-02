@@ -1,0 +1,13 @@
+.earth-intake{color:#192f27}.earth-opening,.earth-handoff,.earth-questions{padding:clamp(32px,6vw,92px) max(5vw,calc((100vw - 1240px)/2));display:grid;gap:clamp(28px,5vw,84px)}
+.earth-opening{background:#f4f3eb;grid-template-columns:.88fr 1.12fr;align-items:center}
+.earth-intake :is(h1,h2,h3,p,figure,dl,dd,blockquote){margin:0}
+.earth-pitch .trade-category,.earth-kicker,.earth-sheet small,.earth-sheet dt{font:600 .79rem/1.5 ui-monospace,monospace;letter-spacing:.03em}
+.earth-pitch h1{font-size:clamp(3rem,5.8vw,5.8rem);line-height:.99;letter-spacing:-.065em;max-width:10ch;margin:20px 0}
+.earth-pitch>p:nth-of-type(2),.earth-questions p,.earth-handoff p{font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.55;max-width:48ch}
+.earth-pitch>p:nth-of-type(2){margin-bottom:28px}
+.earth-sheet{background:#fff;border:1px solid #bcc7bc;box-shadow:5px 6px 0 #e0e3d8}
+.earth-sheet-head,.earth-sheet dl{padding:18px clamp(16px,2vw,30px)}.earth-sheet-head h2{font-size:clamp(1.6rem,2.7vw,2.65rem);letter-spacing:-.045em;line-height:1.13;margin:5px 0}.earth-sheet-head p,.earth-sheet dd{font-size:.95rem}.earth-sheet figure{background:#203b37;color:white}.earth-sheet figure svg{display:block;width:100%;height:auto}.earth-sheet figcaption{padding:10px 18px 15px;font-size:.85rem;line-height:1.45}
+.earth-sheet dl>div{display:grid;grid-template-columns:minmax(94px,29%) 1fr;gap:10px;padding:7px 0}.earth-sheet dl>div+div{border-top:1px solid #dde2da}.earth-sheet dd{line-height:1.4}
+.earth-handoff,.earth-questions{grid-template-columns:1fr 1.1fr}.earth-handoff{background:#1b342c;color:white}.earth-handoff h2,.earth-questions h2{font-size:clamp(2rem,4vw,4rem);line-height:1.02;letter-spacing:-.055em;max-width:14ch;margin:14px 0}.earth-intake .earth-handoff p{color:#e6eee7}.earth-handoff h3{font-size:.92rem;color:#f7db8b;margin:0 0 8px}.earth-handoff h3:nth-of-type(2){margin-top:24px}.earth-handoff blockquote{font-size:clamp(1.45rem,2.4vw,2.25rem);line-height:1.15;margin-bottom:12px}
+.earth-questions{background:#fff}.earth-questions details{border-top:1px solid #bfc8bf;padding:16px 0}.earth-questions summary{cursor:pointer;font-weight:650;font-size:1.1rem}.earth-questions details p{margin:12px 0 0}.earth-intake .trade-audit{background:#f5f3ed}
+@media(max-width:780px){.earth-opening,.earth-handoff,.earth-questions{grid-template-columns:1fr;padding:34px 20px;gap:28px}.earth-pitch h1{max-width:12ch;margin:12px 0}.earth-pitch>p:nth-of-type(2){margin-bottom:18px}.earth-handoff h2,.earth-questions h2{max-width:18ch}}
