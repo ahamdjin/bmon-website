@@ -1,0 +1,16 @@
+---
+import Site from '../../layouts/Site.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import {publishedGuides} from '../../lib/guide-library';
+const guides=await publishedGuides();
+const categories=[...new Set(guides.map(g=>g.category))];
+---
+<Site path="/guides/" title="Guides for business owners | BMON" description="Explore BMON’s practical guides to getting found, improving your website and following up with customers.">
+<link slot="styles" rel="stylesheet" href="/preview.css"/><Header/>
+<main id="main" class="library"><header><h1>BMON guides</h1><p>Practical advice for getting found, improving your website, and turning inquiries into customers.</p></header>
+{categories.map(category=><section><h2>{category}</h2><ul>{guides.filter(g=>g.category===category).map(g=><li><a href={'/guides/'+g.slug+'/'}>{g.title}<span aria-hidden="true">↗</span></a></li>)}</ul></section>)}
+</main><Footer/></Site>
+<style>
+.library{width:min(1120px,calc(100% - 40px));margin:auto;padding:clamp(52px,7vw,100px) 0;color:#322039;font:17px/1.55 var(--contentfont,system-ui,sans-serif)}.library header{max-width:660px}.library h1{font-size:clamp(44px,6vw,76px);letter-spacing:-.055em;line-height:1.05}.library p{margin-top:16px;color:#67566d}.library section{margin-top:48px}.library h2{font-size:27px;letter-spacing:-.035em}.library ul{padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}.library li{border-bottom:1px solid #e1d8e4}.library a{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:18px 0;color:inherit;text-decoration:none}.library a:hover,.library a:focus-visible{color:#793b93;text-decoration:underline}.library a span{color:#805589}@media(max-width:620px){.library ul{grid-template-columns:1fr}}
+</style>

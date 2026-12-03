@@ -1,4 +1,5 @@
 ---
+import Button from '../ui/ActionLink.astro';
 const {href,quiet=false} = Astro.props as {href:string; quiet?:boolean};
 ---
-<a class:list={['lp-action',{quiet}]} href={href}><slot/><span aria-hidden="true">→</span></a>
+<Button {href} variant={quiet?'secondary':'primary'} arrow><slot/></Button>

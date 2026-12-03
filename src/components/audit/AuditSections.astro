@@ -9,7 +9,7 @@ const sections = import.meta.glob<string>('./pagelyt/[0-9]*.html', {eager:true, 
       <div class="head-center"><h2 class="title" id="guide-title">Website guides for business owners</h2>
       <p class="lead">Choose the question you want to work on today.</p></div>
       <div class="audit-process">{ownerGuides.map(guide => <article>
-        <a href={`/guides/${guide.slug}/`}><img class="tool-illustration" src={`/media/audit/tool-illustrations/${guide.image}.webp`} width="314" height="314" loading="lazy" alt=""/><h3>{guide.title}</h3></a>
+        <a href={`/guides/${guide.slug}/`}>{guide.image && <img class="tool-illustration" src={`/media/audit/tool-illustrations/${guide.image}.webp`} width="314" height="314" loading="lazy" alt=""/>}<h3>{guide.title}</h3></a>
         <p>{guide.description}</p></article>)}</div>
     </div></section>
   ) : <Fragment set:html={sections[path]}/>)}

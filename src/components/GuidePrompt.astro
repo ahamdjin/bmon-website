@@ -1,0 +1,19 @@
+---
+import Button from './ui/ActionLink.astro';
+const {title,articleUrl}=Astro.props as {title:string;articleUrl:string};
+const prompt=`Summarize BMON’s guide “${title}” and list the first three steps I should take. ${articleUrl}`;
+---
+<details class="guide-prompt"><summary>Summarize this guide with AI</summary><p>Paste this prompt into your AI assistant.</p><textarea readonly aria-label="Guide summary prompt" rows="4">{prompt}</textarea><Button variant="secondary">Copy prompt</Button><span role="status"></span></details>
+<script>
+  for(const box of document.querySelectorAll('.guide-prompt')){
+    const field=box.querySelector('textarea')!;
+    box.querySelector('button')!.addEventListener('click',async()=>{
+      const status=box.querySelector('[role=status]')!;
+      try {await navigator.clipboard.writeText(field.value);status.textContent='Copied';}
+      catch {field.focus();field.select();status.textContent='Select Copy to copy the prompt.';}
+    });
+  }
+</script>
+<style>
+.guide-prompt{border:1px solid #e4dfe7;border-radius:16px;padding:14px 18px;font:15px/1.5 system-ui;color:#38233f}.guide-prompt summary,.guide-prompt button{cursor:pointer;font-weight:600}.guide-prompt textarea{box-sizing:border-box;width:100%;font:inherit;padding:8px}.guide-prompt button{padding:7px 12px;margin:8px 8px 0 0;background:#532766;color:white;border:0;border-radius:9px}
+</style>

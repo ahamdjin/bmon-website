@@ -1,0 +1,67 @@
+---
+import Button from '../components/ui/ActionLink.astro';
+import GuidePrompt from '../components/GuidePrompt.astro';
+import {bookingWidget} from '../lib/landing';
+import Site from './Site.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+interface ArticleMeta {
+  title:string; description:string; category:string; summary:string; slug:string;
+  published?:string; author?:string;
+  faq?:{question:string;answer:string}[];
+}
+interface Props {
+  guide:ArticleMeta; related:{slug:string;title:string}[];
+  headings:{slug:string;text:string}[]; minutes:number;
+}
+const {guide:g, related, headings, minutes}=Astro.props;
+const articleUrl=new URL('/guides/'+g.slug+'/',Astro.site).href;
+const author=g.author || 'BMON team';
+---
+<Site path={'/guides/'+g.slug+'/'} title={g.title+' | BMON'} description={g.description}>
+  <link slot="styles" rel="stylesheet" href="/preview.css"/>
+  <Header/>
+  <main id="main" class="guide-page"><article>
+    <header class="guide-wrap guide-hero">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a></nav>
+      <span class="category">{g.category}</span><h1>{g.title}</h1><p class="dek">{g.description}</p>
+      <div class="byline"><img src="/brand/bmon-mark-inverse.png" width="40" height="40" alt=""/><div><strong><a href="#article-author">{author}</a></strong><small>{g.published && <><time datetime={g.published}>{g.published}</time> · </>}{minutes} min read</small></div></div>
+      <div class="plate" aria-hidden="true"><div class="sheet"><small>BMON / {g.category}</small><strong>{g.title}</strong><i></i><i></i></div></div>
+    </header>
+    <div class="guide-wrap reading"><div class="prose">
+      <aside class="answer"><strong>The short answer</strong><p>{g.summary}</p></aside>
+      <slot/>
+      {g.faq?.length && <section><h2 id="faq">Frequently asked questions</h2>{g.faq.map(f=><details><summary>{f.question}</summary><p>{f.answer}</p></details>)}</section>}
+    </div><aside class="rail"><nav aria-label="Article contents"><strong>On this page</strong>{headings.map(h=><a href={'#'+h.slug}>{h.text}</a>)}{g.faq?.length && <a href="#faq">Frequently asked questions</a>}</nav>
+      <GuidePrompt title={g.title} {articleUrl}/>
+      <div class="audit-card"><img src="/brand/bmon-mark-inverse.png" width="34" height="34" alt=""/><h2>Book a free SEO/AEO audit</h2><p>Talk through where customers find your business in local search and AI answers.</p><Button variant="secondary" href="/booking/" data-cal-trigger arrow>Schedule a call</Button></div>
+    </aside></div>
+    <footer id="article-author" class="guide-wrap author"><div><small>Written by</small><strong>{author}</strong><a href="/contact/">Contact BMON</a></div><div><small>On the record</small><dl>{g.published && <div><dt>Published</dt><dd>{g.published}</dd></div>}<div><dt>Category</dt><dd>{g.category}</dd></div><div><dt>Reading time</dt><dd>{minutes} min read</dd></div></dl></div></footer>
+    {related.length>0 && <section class="more"><div class="guide-wrap"><header><h2>Keep reading.</h2><a href="/guides/">All guides →</a></header><div>{related.map(r=><a href={'/guides/'+r.slug+'/'}><div class="mini-cover" aria-hidden="true"><span>{r.title}</span></div><strong>{r.title} ↗</strong></a>)}</div></div></section>}
+    <section class="closing"><div class="guide-wrap closing-grid"><div><small>Strategy call</small><h2>Ready to grow your business?</h2><ul><li>See where you show up in AI answers.</li><li>Find the pages that bring customers to you.</li><li>Decide what to fix first.</li></ul><p>Prefer email? <a href="mailto:support@bmon.ai">support@bmon.ai</a></p></div><div class="calendar"><iframe loading="lazy" src={bookingWidget} title="Schedule your BMON strategy call"></iframe><Button href="/booking/" arrow>Open the booking page</Button></div></div></section>
+  </article></main>
+  <Footer showAudit={false}/>
+</Site>
+<style>
+.guide-page{color:#291e30;font:17px/1.6 var(--contentfont,Arial,sans-serif);background:white}
+.guide-wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+.guide-hero{padding-top:clamp(38px,6vw,88px)}
+.guide-hero nav,.guide-page small,.author span{font-size:14px;color:#695d70}
+.guide-page a:where(:not(.bmon-action)){color:inherit;text-decoration:underline;text-underline-offset:3px}
+.category{display:inline-block;background:#f0e7f5;color:#613675;border-radius:20px;padding:3px 12px;font-size:14px;margin-top:28px}
+.guide-page h1,.guide-page h2,.sheet strong{line-height:1.06;letter-spacing:-.045em;text-wrap:balance}
+.guide-page h1{font-size:clamp(38px,5vw,60px);font-weight:600;max-width:860px;margin:18px 0}
+.dek{max-width:680px;font-size:19px;color:#594e60}
+.byline{display:flex;align-items:center;gap:12px;margin-top:24px}.byline small,.byline strong,.author strong{display:block}.byline img{border-radius:50%;background:#35203d;object-fit:contain;padding:8px}
+.plate{display:flex;justify-content:center;align-items:flex-end;aspect-ratio:2/1;margin-top:44px;border-radius:22px;background:linear-gradient(120deg,#e9dcef,#d4bbdf);overflow:hidden;box-shadow:0 18px 46px #3921441a}
+.sheet{display:flex;flex-direction:column;gap:5%;width:73%;height:86%;box-sizing:border-box;padding:5%;border-radius:14px 14px 0 0;background:#fffdf9;box-shadow:0 12px 35px #38223c26}.sheet strong{font-size:clamp(21px,4.2vw,58px)}.sheet i{background:#ede6ec;width:75%;height:4px}.sheet i:last-child{width:50%}
+.reading{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,280px);gap:clamp(32px,6vw,80px);padding-block:64px}.prose{min-width:0;overflow-wrap:anywhere}.prose :global(h2){margin:42px 0 12px;font-size:clamp(26px,3vw,36px);scroll-margin-top:100px}.prose :global(p){margin:0 0 1em}.prose :global(table){display:block;overflow:auto;border-collapse:collapse}.prose :global(:is(th,td)){padding:10px;border:1px solid #ded5e1;text-align:left}
+.answer{padding:24px;background:#f7f2f8;border-left:3px solid #9654ad;border-radius:0 12px 12px 0}.answer strong{color:#693281}.answer p{margin:8px 0 0}
+.rail{display:grid;gap:16px;align-self:start;position:sticky;top:84px;max-height:calc(100dvh - 100px);overflow:auto;padding:2px}
+.rail>nav{border:1px solid #e4dfe7;border-radius:16px;padding:16px 20px;background:white}.rail>nav strong{font-size:13px;color:#695d70}.rail>nav a{display:block;font-size:14px;border-top:1px solid #eee9f0;padding:7px 0;text-decoration:none}.rail>nav a:hover{text-decoration:underline}
+.audit-card{padding:24px;border-radius:18px;background:#41224e;color:white}.audit-card h2{font-size:25px;margin:12px 0}.audit-card p{font-size:15px;margin:8px 0 18px}.audit-card .call-button{display:inline-flex;background:white;color:#36213e;align-items:center;padding:10px 18px;border-radius:24px;text-decoration:none;font-weight:650}
+.author{display:grid;grid-template-columns:2fr 1fr;gap:24px;scroll-margin-top:85px}.author dl div{display:flex;justify-content:space-between;border-bottom:1px solid #e8e1ec;padding:6px 0}.author dd{margin:0}.more header{display:flex;align-items:center;justify-content:space-between}.more .mini-cover{padding:26px 24px 0;background:#e2d4e9;border-radius:14px;overflow:hidden}.mini-cover span{display:block;background:#fffdf8;padding:24px;border-radius:8px 8px 0 0;font-weight:600}.more .guide-wrap>div>a{display:grid;gap:12px;text-decoration:none}
+.closing{padding:64px 0;background:#492451;color:white}.closing-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.closing small{color:#ebd9f1}.closing h2{font-size:clamp(40px,5vw,66px);margin:20px 0}.closing ul{padding-left:20px}.calendar{background:white;color:#48234f;border-radius:20px;padding:12px;text-align:center}.calendar iframe{width:100%;height:650px;border:0}.calendar :global(.bmon-action){margin:12px auto 6px}
+.author{border-top:1px solid #ddd4df;padding-block:32px}.author strong{font-size:24px}.more{background:#f8f5f9;padding:48px 0}.more h2{font-size:36px}.more .guide-wrap>div{display:grid;grid-template-columns:1fr 1fr;gap:18px}.more a{display:flex;justify-content:space-between;padding-block:16px;border-bottom:1px solid #d9cedc}
+@media(max-width:760px){.reading{display:flex;flex-direction:column;padding-block:32px;gap:24px}.rail{position:static;max-height:none;overflow:visible;order:-1;width:100%}.closing-grid,.author{grid-template-columns:1fr}.rail nav{position:static}.guide-wrap{width:calc(100% - 36px)}.more .guide-wrap>div{grid-template-columns:1fr}.plate{margin-top:28px}.sheet small{font-size:11px}}
+</style>

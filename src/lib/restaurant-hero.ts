@@ -21,7 +21,7 @@ export function renderIndustryHero(html: string, hero: IndustryHero) {
         const rotation = hero.rotate?.length ? ` data-rotating-words="${escape(hero.rotate.join(', '))}"` : '';
         value = `<h1 ${rotation ? 'data-rotating-title' : ''} class="h1 cc-home"><span class="text-color-muted">${escape(hero.lead)} </span><span${rotation} class="display-inline-block">${escape(hero.focus)}</span></h1>`;
       } else if (classes.includes('hp-input_form-block')) {
-        value = '<div class="restaurant-audit-action"><a class="restaurant-audit-link" href="/audit/" data-audit-trigger>Get my free website audit <span class="audit-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></span></a></div>';
+        value = '<div class="restaurant-audit-action"><a class="restaurant-audit-link bmon-action ba-primary" href="/audit/" data-audit-trigger>Get my free website audit <span class="audit-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13m-5-5 5 5-5 5"/></svg></span></a></div>';
       } else if (classes.includes('hp-hero_phone-screen')) {
         const poster = escape(hero.poster);
         const alt = escape(hero.alt);

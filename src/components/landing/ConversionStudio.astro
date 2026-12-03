@@ -1,4 +1,6 @@
 ---
+import {trialOffers} from '../../data/trial-offers';
+import Button from '../ui/ActionLink.astro';
 import type {Landing} from '../../lib/landing';
 import ContactPage from './ContactPage.astro';
 import InquiryForm from './InquiryForm.astro';
@@ -11,12 +13,16 @@ const trial = page.base === 'trial';
 ---
 {contact ? <ContactPage/> : trial ? <section class="studio studio-trial">
   <div class="trial-layout"><div class="trial-cover"><h1>Try BMON for<br/><em>14 days.</em></h1>
-    <p>Start with your website. We’ll email you to help set up your trial.</p>
-    <div class="trial-sheets" aria-hidden="true"><div class="trial-sheet"><b>14</b><span>DAYS</span></div></div>
+    <p>Choose what you’d like to try. We’ll email you to arrange the next step.</p>
+    <dl class="trial-inclusions">{Object.values(trialOffers).map(offer=><div><dt>{offer.name}</dt><dd>{offer.detail}</dd></div>)}</dl>
   </div>
-  <div class="trial-details">{secureTrial ? <ActionLink href={secureTrial}>Start my trial</ActionLink> : <InquiryForm trial/>}<a class="studio-secondary" href="/booking/">Prefer a walkthrough? Book a call <span aria-hidden="true">↗</span></a></div></div>
+  <div class="trial-details">{secureTrial ? <ActionLink href={secureTrial}>Start my trial</ActionLink> : <InquiryForm trial/>}<Button href="/booking/" variant="secondary" arrow>Book a walkthrough</Button></div></div>
 </section> : <section class="studio studio-booking">
   <div class="booking-head"><div><p class="meeting-duration">30-minute strategy call</p><h1>Book a walkthrough<span>.</span></h1></div>
   <p>Bring your website. Together we’ll look at how customers find you, where inquiries drop off, and what to tackle first.</p></div>
   <ProviderPanel/>
 </section>}
+
+<style>
+.trial-inclusions{position:relative;margin:24px 0 0;display:grid;gap:14px}.trial-inclusions div{border-top:1px solid currentColor;padding-top:12px}.trial-inclusions dt{font-weight:700}.trial-inclusions dd{margin:4px 0 0;font-size:15px;line-height:1.45}
+</style>

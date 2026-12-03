@@ -44,6 +44,7 @@ const organization = {
     {path === '/' && <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />}
     <slot name="styles" />
     <link rel="stylesheet" href="/site-chrome.css" />
+    <link rel="stylesheet" href="/buttons.css"/>
   </head>
   <body id={bodyId} class={bodyClass}>
     <slot />

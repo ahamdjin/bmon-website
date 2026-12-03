@@ -1,0 +1,40 @@
+/* Shared action surface. Layout and responsive visibility belong to each placement. */
+.bmon-action {display:inline-flex;align-items:center;justify-content:center;gap:.55em;box-sizing:border-box;touch-action:manipulation}
+html body :is(a,button).bmon-action.bmon-action {
+  --button-bg:#532766;--button-ink:#fff;--button-line:#532766;--button-hover:#693481;
+  min-height:44px;padding:11px 19px;border:1px solid var(--button-line);border-radius:14px;
+  background:var(--button-bg);color:var(--button-ink);font-family:inherit;font-weight:650;font-size:15px;line-height:1.25;
+  text-decoration:none;text-align:center;cursor:pointer;
+}
+html body .bmon-action.bmon-action.ba-secondary {--button-bg:#fff;--button-ink:#43264e;--button-line:#c6b5cc;--button-hover:#f6eff8}
+html body .bmon-action.bmon-action.ba-accent {--button-bg:#ffd000;--button-ink:#29172f;--button-line:#ffd000;--button-hover:#ffda37}
+@media(hover:hover){html body :is(a,button).bmon-action.bmon-action:hover{background:var(--button-hover);color:var(--button-ink);text-decoration:none}}
+html body .bmon-action.bmon-action:focus-visible{outline:3px solid #9950be;outline-offset:3px;box-shadow:0 0 0 3px white}
+html body button.bmon-action:disabled{opacity:.6;cursor:wait}
+.bmon-action>svg{flex:none}
+@media(prefers-reduced-motion:no-preference){.bmon-action{transition:background-color .16s,border-color .16s}.bmon-action>svg{transition:transform .16s}.bmon-action:hover>svg{transform:translateX(2px)}}
+
+/* One sweep for shared CTAs and native controls across page templates. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :where(button, [role="button"], .bmon-action, .bs-btn) {
+    position: relative;
+    overflow: hidden;
+  }
+
+  :where(button, [role="button"], .bmon-action, .bs-btn):not(:disabled, [aria-disabled="true"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 25%, var(--button-shine, #ffffff48) 48%, transparent 72%);
+    transform: translateX(-105%);
+    transition: transform .55s ease;
+  }
+
+  :where(button, [role="button"], .bmon-action, .bs-btn):not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible)::after {
+    transform: translateX(105%);
+  }
+
+  .ba-secondary { --button-shine: rgb(180 92 229 / 16%); }
+}

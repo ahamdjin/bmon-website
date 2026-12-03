@@ -135,7 +135,7 @@ mobileCarousel.addEventListener("change", () => selectTestimonial(0));
 const reviewDialog = document.createElement("dialog");
 reviewDialog.className = "preview-review";
 reviewDialog.setAttribute("aria-labelledby", "preview-review-name");
-reviewDialog.innerHTML = '<button type="button" aria-label="Close testimonial">×</button><h2 id="preview-review-name"></h2><p></p><a class="preview-review-source" target="_blank" rel="noopener noreferrer">Watch on HighLevel’s channel</a>';
+reviewDialog.innerHTML = '<button type="button" aria-label="Close testimonial">×</button><h2 id="preview-review-name"></h2><p></p><a class="preview-review-source" target="_blank" rel="noopener noreferrer">Read the testimonial on BMON</a>';
 document.body.append(reviewDialog);
 const reviewSource = reviewDialog.querySelector(".preview-review-source");
 reviewDialog.querySelector("button").addEventListener("click", () => reviewDialog.close());

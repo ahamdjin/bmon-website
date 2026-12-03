@@ -22,3 +22,19 @@
 .site-peek b{font-size:11px;color:#69417f}
 .ct .v11-closing{background:radial-gradient(ellipse at 80% 100%,#774d95,transparent 62%),linear-gradient(135deg,#20132b,#432550)}
 @media(max-width:740px){.contact-inquiry{grid-template-columns:1fr}.contact-inquiry .lp-input-pair{grid-template-columns:1fr}.contact-art>div{padding:12px 8px}}
+
+/* Contact uses the same orchid accent and dark plum text as the audit page. */
+.v11.ct {
+  --ink:#2e1738; --body:#59465f; --muted:#715f76; --quiet:#755e7a;
+  --line:#e9dfec; --mark:#61337452; --warm:#faf6fb;
+  --ind:#793b93; --chart:#b45ce5; --stage:#522768;
+}
+.v11.ct .ghost {color:#80508e}
+.v11.ct .ct-steps li.is-now,.v11.ct .ct-call-head .is-chip {background:#f2e5fa;color:#623374}
+.v11.ct .v11-btn.is-ink,.contact-inquiry button {background:#532766;color:white}
+.v11.ct .v11-btn.is-ink:hover,.contact-inquiry button:hover {background:#693481}
+.v11.ct :focus-visible,.contact-inquiry :focus-visible {outline:2px solid #88469e;outline-offset:3px}
+.v11.ct .ct-call {box-shadow:0 0 0 1px var(--line),0 20px 54px #53276618}
+.v11.ct .art-search {background-color:#e9deef}
+.v11.ct .art-inquiry {background:linear-gradient(146deg,#f5eaf9,#dbc4e5)}
+.v11.ct .art-follow {background:repeating-linear-gradient(0deg,#e8dcec 0 23px,#faf4fc 24px 25px)}

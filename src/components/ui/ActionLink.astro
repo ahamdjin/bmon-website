@@ -1,22 +1,11 @@
 ---
-interface Props {
-  href: string;
-  variant?: 'primary' | 'secondary';
-}
-const { href, variant = 'primary' } = Astro.props;
+import type { HTMLAttributes } from 'astro/types';
+type Props = (HTMLAttributes<'a'> | HTMLAttributes<'button'>) & {
+  href?:string;
+  variant?:'primary'|'secondary'|'accent';
+  arrow?:boolean;
+};
+const {href,variant='primary',arrow=false,class:extra,...attrs}=Astro.props;
+const Tag=href===undefined?'button':'a';
 ---
-<a href={href} class:list={['action-link', variant]}><slot/></a>
-<style is:global>
-a.action-link {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border:1px solid transparent;border-radius:999px;font:600 15px/1.25 Arial,sans-serif;text-decoration:none;touch-action:manipulation}
-a.action-link.primary {background:#43294c;color:white}
-a.action-link.secondary {background:#fffefa;border-color:#cbbfce;color:#39253e}
-a.action-link.primary:hover {background:#5c3768}
-a.action-link.secondary:hover {background:#f1eaf4;border-color:#826a89}
-a.action-link:focus-visible {outline:3px solid #86529a;outline-offset:4px}
-a.action-link::after {content:"";width:12px;height:14px;flex:none;background:center / 12px 12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m4.5 2.5 3.5 3.5-3.5 3.5' fill='none' stroke='%23583a61' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-a.action-link.primary::after {filter:brightness(0) invert(1)}
-@media (prefers-reduced-motion:no-preference) {
-  a.action-link:is(:hover,:focus-visible)::after {animation:audit-chevron-pass .38s ease-out}
-  @keyframes audit-chevron-pass {0%,100%{background-position:center}47%{background-position:15px center}48%{background-position:-15px center}}
-}
-</style>
+<Tag {...(href===undefined?{type:'button'}:{href})} {...attrs} class:list={['bmon-action','ba-'+variant,extra]}><slot/>{arrow && <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h9m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>}</Tag>

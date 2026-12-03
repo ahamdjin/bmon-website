@@ -1,9 +1,10 @@
 ---
+import Button from '../ui/ActionLink.astro';
 import {bookingWidget,checkoutWidget,type Locale} from '../../lib/landing';
 const {lang='en',checkout=false}=Astro.props as {lang?:Locale;checkout?:boolean};
 const url=checkout?checkoutWidget:bookingWidget;
 const title=(checkout?{en:'Secure checkout',ko:'안전 결제',zh:'安全结账'}:{en:'Choose a time',ko:'시간 선택',zh:'选择时间'})[lang];
 const fallback={en:'Open in a separate tab',ko:'새 탭에서 열기',zh:'在新标签页中打开'}[lang];
 ---
-<div class="lp-provider"><div><h2>{title}</h2><a href={url} target="_blank" rel="noopener">{fallback} ↗</a></div>
+<div class="lp-provider"><div><h2>{title}</h2><Button href={url} variant="secondary" target="_blank" rel="noopener" arrow>{fallback}</Button></div>
 <iframe src={url} title={title} loading="eager" height={checkout?940:720} referrerpolicy="strict-origin-when-cross-origin"></iframe></div>

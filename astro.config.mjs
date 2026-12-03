@@ -31,6 +31,7 @@ const assets = [
   'preview.js',
   'navigation.js',
   'site-chrome.css',
+  'buttons.css',
   'pages.css',
   'results',
 ];

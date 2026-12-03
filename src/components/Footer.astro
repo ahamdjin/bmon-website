@@ -1,4 +1,5 @@
 ---
+import Button from './ui/ActionLink.astro';
 interface Props { showAudit?: boolean }
 const { showAudit = true } = Astro.props;
 ---
@@ -7,9 +8,9 @@ const { showAudit = true } = Astro.props;
 <div aria-hidden="true" class="bmon-footer-glow"></div>
 <div class="bmon-footer-cta-copy">
 <h2 id="bmon-footer-cta-title">Does AI recommend <span>your business?</span></h2>
-<a class="bmon-footer-audit" href="/audit/">
-        Get my free website audit <span aria-hidden="true">→</span>
-</a>
+<Button class="bmon-footer-audit" variant="accent" href="/audit/" arrow>
+        Get my free website audit
+</Button>
 </div>
 </section>}
 <div class="bmon-footer-details">
@@ -21,7 +22,8 @@ const { showAudit = true } = Astro.props;
 <li><a href="/#section-KV9l4A2SzkI">Features</a></li>
 <li><a href="/#loudface-results">Results</a></li>
 <li><a href="/#section--AVdxnJd_uD">Success stories</a></li>
-<li><a href="/#pricing">Pricing</a></li>
+<li><a href="/guides/">Guides</a></li>
+<li><a href="/pricing/">Pricing</a></li>
 <li><a href="/audit/">Free website audit</a></li>
 </ul>
 </nav>

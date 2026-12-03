@@ -1,0 +1,22 @@
+---
+const { title, articleUrl } = Astro.props as {title:string; articleUrl:string};
+const providers = [
+  ['ChatGPT','https://chatgpt.com/','prompt'],
+  ['Claude','https://claude.ai/new','q'],
+  ['Perplexity','https://www.perplexity.ai/search/new','q'],
+  ['Google AI','https://www.google.com/search?udm=50','q'],
+  ['Grok','https://grok.com/','q'],
+];
+const icons=import.meta.glob<string>('../assets/guide-assistants/*.svg',{eager:true,query:'?url',import:'default'});
+const links=providers.map(([name,base,param])=>{
+  const url=new URL(base);
+  url.searchParams.set(param,`Summarize the key insights from BMON’s guide “${title}”: ${articleUrl}`);
+  return {name,url,icon:icons['../assets/guide-assistants/'+name.toLowerCase().replace(' ','-')+'.svg']};
+});
+---
+<nav class="assistants" aria-label="Explore this guide with AI">
+  {links.map(({name,url,icon})=><a href={url.href} target="_blank" rel="noopener noreferrer" aria-label={'Explore this article in '+name}><img src={icon} width="16" height="16" alt=""/>{name}</a>)}
+</nav>
+<style>
+.assistants{display:flex;gap:6px;flex-wrap:wrap}.assistants a{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #e4dfe7;border-radius:999px;background:white;font:500 13px/1.4 system-ui;color:#372b3c;text-decoration:none}.assistants a:hover,.assistants a:focus-visible{border-color:#9b76aa;background:#f5eff8}
+</style>

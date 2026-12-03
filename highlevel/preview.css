@@ -689,21 +689,6 @@ html:has(.bmon-video-dialog[open]) { overflow: hidden; }
 .hero-cta-pair .cbutton-1It0jz_GFS .button-icon-end { flex: none; margin: 0; }
 .hero-cta-pair .cbutton-1It0jz_GFS .main-heading-button { min-width: 0; line-height: 1.25; }
 
-.hero-cta-pair .cbutton-1It0jz_GFS::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(105deg, transparent 25%, #ffffff48 48%, transparent 72%);
-  transform: translateX(-105%);
-  transition: transform .55s ease;
-}
-
-.hero-cta-pair .cbutton-1It0jz_GFS:hover::after,
-.hero-cta-pair .cbutton-1It0jz_GFS:focus-visible::after {
-  transform: translateX(105%);
-}
-
 .hero-cta-pair .cbutton-1It0jz_GFS:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
@@ -736,7 +721,6 @@ html:has(.bmon-video-dialog[open]) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-cta-pair .cbutton-1It0jz_GFS,
-  .hero-cta-pair .cbutton-1It0jz_GFS::after { transition: none; }
 }
 
 .hl_page-preview--content #section-slSlQ_qKfr {
@@ -1850,7 +1834,7 @@ img[src$="features/follow-up.webp"] {
 @media (prefers-reduced-motion: no-preference) {
   .bmon-visibility-series.is-growing .bmon-search-days li {
     transform-origin: bottom;
-    animation: bmon-grow-bar 2150ms cubic-bezier(.32,0,.22,1) var(--bar-delay) backwards;
+    animation: bmon-grow-bar 450ms cubic-bezier(.32,0,.22,1) calc(var(--bar-index, 0) * 35ms) backwards;
   }
 }
 @keyframes bmon-grow-bar {
