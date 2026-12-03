@@ -1,0 +1,14 @@
+# Restaurant and Earthwork review
+
+| Earlier render | Revision | Reference and decision |
+|---|---|---|
+| Restaurant put a small tabbed example inside a solid-colored panel. | The opening pairs the guest’s question with a photograph of terrace service and a typeset example reservation. The second spread puts the guest journey beside the interactive example. | SevenRooms made hospitality visible. Owner connected product detail to an operator’s story. BMON has no verified customer interview for this page, so the photograph is editorial and the reservation is explicitly an example. |
+| Earthwork led with a historic excavator and generic service cards. | An original illustrative site sketch and the submitted bid details sit on one sheet. A callback about the shared east gate connects the site drawing to the estimator’s actual decision. | UNI-CM’s plans and project details informed the use of a legible drawing. TTM’s large type and dominant visual object informed scale. The drawing represents an example inquiry and cannot serve as a construction drawing. |
+| The same services and sales claims appeared for unrelated buyers. | Restaurant now closes with what to bring from the host stand. Earthwork asks for a redacted recent bid request. Both lead into the existing audit integration. | Adam Perlis’s iteration write-up informed the same-width before/after review. Madison’s compact invitation informed the on-demand demo. We left out autoplay, decorative motion, and portfolio-style ornament. |
+
+## Provenance
+
+- The terrace photograph is by zoetnet and licensed CC BY 2.0. The Restaurant page identifies the crop and links directly to the image record and license. It shows terrace service in Paris, with no claim that the venue uses BMON. [Image record](https://commons.wikimedia.org/wiki/File:Waiter_in_a_terrace_cafe_in_Paris_France.jpg)
+- The grading plan, quantities, address, gate, deadline, and estimator question form a single original worked example. It is labeled as such. BMON has supplied no customer bid sheet or project outcome for this study.
+- The English BMON source pages list separate monthly services at $497, $497, $997, and $347. The local homepage also has packaged plans. The two studies omit price claims until plan applicability is confirmed. Source testimonials repeat across industries and their published avatars are placeholders. The two studies omit endorsements, rankings, quantified lift, and guaranteed booking or bidding outcomes.
+- Jobber’s local screenshot is a verification interstitial. It did not inform these visual decisions. TTM was reviewed from the saved local capture. [SevenRooms](https://sevenrooms.com/) · [Owner](https://www.owner.com/restaurant-website-ai) · [UNI-CM](https://uni-cm.com/) · [Adam Perlis](https://adamperlis.com/how-i-built-this/) · [TTM](https://ttm.supply/) · [Madison](https://meetmadison.ai/)

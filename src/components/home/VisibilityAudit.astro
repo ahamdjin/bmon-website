@@ -57,6 +57,23 @@ import Button from '../ui/ActionLink.astro';
 </div>
 </figure>
 </section>
-<div class="bmon-audit-action"><Button class="bmon-audit-cta" href="/audit/" data-audit-trigger variant="primary" arrow>Free Audit</Button></div>
+<div class="bmon-audit-action"><Button class="bmon-audit-cta" href="/audit/" data-audit-trigger variant="primary">Free Audit</Button></div>
 </div>
 </div><span></span></div></div><span></span></div></div><span></span></div></div><span></span></div></div><span></span></div>
+
+<style>
+  @media (max-width: 540px) {
+    .bmon-audit-artwork {
+      display: grid;
+      justify-items: center;
+      gap: 20px;
+      padding-bottom: 12px;
+    }
+    #row-NHQwqdv2ftvL .bmon-audit-artwork > * { margin: 0; }
+    .bmon-audit-discovery { width: min(82%, 275px); }
+    .bmon-audit-report, .bmon-audit-action { width: 100%; }
+    .bmon-audit-report { padding: 18px 16px; }
+    .bmon-visibility-series { margin-top: 14px; padding-top: 14px; }
+    .bmon-visibility-series .bmon-search-days { height: 140px; }
+  }
+</style>

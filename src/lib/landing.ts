@@ -21,14 +21,14 @@ export const labels = {
   zh: {features:'功能',results:'成效',stories:'客户案例',pricing:'价格方案',contact:'联系我们',book:'预约演示',trial:'开始14天免费试用',audit:'免费网站诊断',industries:'行业',about:'关于 BMON',data:'数据',privacy:'隐私政策',terms:'服务条款',menu:'菜单',close:'关闭菜单',more:'探索',email:'电子邮件',phone:'电话',order:'立即订购',skip:'跳至正文',home:'首页'}
 };
 export const industries = [
-  ['industries/asbestos','Asbestos testing','석면 검사','石棉检测'],
+  ['industries/asbestos','Asbestos Testing','석면 검사','石棉检测'],
   ['industries/demolition','Demolition','철거','拆除工程'],
-  ['industries/survey','Land surveying','토지 측량','土地测量'],
+  ['industries/survey','Land Surveying','토지 측량','土地测量'],
   ['industries/earthwork','Earthwork','토공사','土方工程'],
-  ['industries/property-management','Property management','부동산 관리','物业管理'],
+  ['industries/property-management','Property Management','부동산 관리','物业管理'],
   ['industries/restaurant','Restaurants','레스토랑','餐厅'],
-  ['chiropractor-marketing','Chiropractic practices','카이로프랙틱','脊椎诊所'],
-  ['industries/general-contractors','General contractors','종합 건설','总承包商']
+  ['chiropractor-marketing','Chiropractic Practices','카이로프랙틱','脊椎诊所'],
+  ['industries/general-contractors','Contractors','종합 건설','总承包商']
 ];
 export function industryName(row: string[], lang: Locale) { return row[{en:1,ko:2,zh:3}[lang]]; }
 export const bookingWidget = 'https://link.bmon.ai/widget/booking/abCEzCXws4uOfmrSurol';

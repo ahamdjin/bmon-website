@@ -1,5 +1,6 @@
 ---
 import Site from '../layouts/Site.astro';
+import '../styles/home-palette.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import reviewRows from '../data/home-reviews.json';
@@ -21,7 +22,7 @@ import SuccessStories from '../components/home/SuccessStories.astro';
 import AuditRequest from '../components/home/AuditRequest.astro';
 const {styles} = homepageStyles(source);
 ---
-<Site path="/" bodyId="bmon-top">
+<Site path="/" title="Websites and Local Marketing | BMON" bodyId="bmon-top">
   <Fragment slot="styles" set:html={styles} />
   <noscript slot="styles"><style is:inline>.tab-content {display:block!important}</style></noscript>
   <Header/>

@@ -8,6 +8,9 @@ html body :is(a,button).bmon-action.bmon-action {
 }
 html body .bmon-action.bmon-action.ba-secondary {--button-bg:#fff;--button-ink:#43264e;--button-line:#c6b5cc;--button-hover:#f6eff8}
 html body .bmon-action.bmon-action.ba-accent {--button-bg:#ffd000;--button-ink:#29172f;--button-line:#ffd000;--button-hover:#ffda37}
+html body .mast-row .bmon-action.ba-accent {--button-bg:#ffd000;--button-ink:#201900;--button-line:#ffd000;--button-hover:#ffdd45}
+html body .mast-row .bmon-action[href="/audit/"] {--button-bg:#202020;--button-ink:#fff;--button-line:#202020;--button-hover:#303030;background:var(--button-bg);color:var(--button-ink)}
+html body .mast-row .bmon-action[href="/audit/"]:hover {background:var(--button-hover)}
 @media(hover:hover){html body :is(a,button).bmon-action.bmon-action:hover{background:var(--button-hover);color:var(--button-ink);text-decoration:none}}
 html body .bmon-action.bmon-action:focus-visible{outline:3px solid #9950be;outline-offset:3px;box-shadow:0 0 0 3px white}
 html body button.bmon-action:disabled{opacity:.6;cursor:wait}

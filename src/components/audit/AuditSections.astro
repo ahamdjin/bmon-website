@@ -1,16 +1,28 @@
 ---
 import './pagelyt/sections.css';
 import { ownerGuides } from '../../data/owner-guides';
+const cardCopy: Record<string, [string, string]> = {
+  'first-audit-fix': ['Choose your first fix', 'Use your audit to find one change that will help customers.'],
+  'test-your-contact-form': ['Test your contact form', 'Send a message from your phone. Check that it reaches your inbox.'],
+  'website-updates': ['Ask about website updates', 'Find out who updates your site and how they check it afterward.'],
+};
 const sections = import.meta.glob<string>('./pagelyt/[0-9]*.html', {eager:true, query:'?raw', import:'default'});
 ---
 <div class="audit-sections">
   {Object.keys(sections).sort().map(path => path.endsWith('/13-guides.html') ? (
     <section class="sec ice" id="guides" aria-labelledby="guide-title"><div class="container">
-      <div class="head-center"><h2 class="title" id="guide-title">Website guides for business owners</h2>
-      <p class="lead">Choose the question you want to work on today.</p></div>
-      <div class="audit-process">{ownerGuides.map(guide => <article>
-        <a href={`/guides/${guide.slug}/`}>{guide.image && <img class="tool-illustration" src={`/media/audit/tool-illustrations/${guide.image}.webp`} width="314" height="314" loading="lazy" alt=""/>}<h3>{guide.title}</h3></a>
-        <p>{guide.description}</p></article>)}</div>
+      <div class="head-center"><h2 class="title" id="guide-title">Put your website audit to work</h2>
+      <p class="lead">Pick a guide for the task you want to tackle first.</p></div>
+      <div class="audit-process">{ownerGuides.map(guide => {
+        const [title, description] = cardCopy[guide.slug] ?? [guide.title, guide.description];
+        return <article>
+          <a class="guide-link" href={`/guides/${guide.slug}/`}>
+            {guide.image && <img class="tool-illustration" src={`/media/audit/tool-illustrations/${guide.image}.webp`} width="314" height="314" loading="lazy" alt="" />}
+            <div class="guide-heading"><h3>{title}</h3><span class="guide-circle" aria-hidden="true"><span>→</span></span></div>
+          </a>
+          <p>{description}</p>
+        </article>;
+      })}</div>
     </div></section>
   ) : <Fragment set:html={sections[path]}/>)}
 </div>
@@ -84,4 +96,18 @@ const sections = import.meta.glob<string>('./pagelyt/[0-9]*.html', {eager:true, 
 <style is:global>
 .audit-sections{--font-body:system-ui;--font-display:system-ui;text-align:left;overflow:clip}
 .audit-sections [hidden]{display:none!important}
+</style>
+
+<style>
+  #guides .guide-link { display: block; color: inherit; text-decoration: none; border-radius: 16px; }
+  .guide-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0 8px; }
+  #guides .guide-heading h3 { margin: 0; }
+  .guide-circle { display: grid; place-items: center; flex: 0 0 44px; height: 44px; border-radius: 50%; background: #f0eaf8; color: #583582; font: 22px/1 Arial,sans-serif; }
+  .guide-link:is(:hover, :focus-visible) .guide-circle { background: #593786; color: white; }
+  .guide-link:focus-visible { outline: 2px solid #593786; outline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .guide-circle { transition: background-color .18s, color .18s; }
+    .guide-circle span { transition: transform .18s ease-out; }
+    .guide-link:is(:hover, :focus-visible) .guide-circle span { transform: translateX(2px); }
+  }
 </style>

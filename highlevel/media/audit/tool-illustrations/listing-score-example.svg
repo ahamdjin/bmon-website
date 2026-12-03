@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 400" font-family="Arial, sans-serif" fill="#302636">
+  <rect width="520" height="400" rx="18" fill="#fffbf8"/>
+  <g font-weight="700">
+    <text x="32" y="43" font-size="16" fill="#625969">EXAMPLE AUDIT / yourdomain.com</text>
+    <text x="32" y="85" font-size="30">Two scores, side by side</text>
+    <g font-size="22">
+      <text x="32" y="161">Website health</text><text x="488" y="161" text-anchor="end" fill="#73507b">91%</text>
+      <text x="32" y="259">Business listings</text><text x="488" y="259" text-anchor="end" fill="#a45a33">11%</text>
+    </g>
+  </g>
+  <path d="M32 109H488 M32 311H488" stroke="#ded8db"/>
+  <g fill="#ebe6ea"><rect x="32" y="178" width="456" height="19" rx="5"/><rect x="32" y="276" width="456" height="19" rx="5"/></g>
+  <rect x="32" y="178" width="415" height="19" rx="5" fill="#73507b"/>
+  <rect x="32" y="276" width="50" height="19" rx="5" fill="#a45a33"/>
+  <g fill="#625969" font-size="18"><text x="32" y="340">0%</text><text x="260" y="340" text-anchor="middle">50%</text><text x="488" y="340" text-anchor="end">100%</text><text x="32" y="376">A higher score means a stronger result.</text></g>
+</svg>

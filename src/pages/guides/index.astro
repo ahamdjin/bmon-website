@@ -6,9 +6,9 @@ import {publishedGuides} from '../../lib/guide-library';
 const guides=await publishedGuides();
 const categories=[...new Set(guides.map(g=>g.category))];
 ---
-<Site path="/guides/" title="Guides for business owners | BMON" description="Explore BMON’s practical guides to getting found, improving your website and following up with customers.">
+<Site path="/guides/" title="Guides for Business Owners | BMON" description="Explore BMON’s practical guides to getting found, improving your website and following up with customers.">
 <link slot="styles" rel="stylesheet" href="/preview.css"/><Header/>
-<main id="main" class="library"><header><h1>BMON guides</h1><p>Practical advice for getting found, improving your website, and turning inquiries into customers.</p></header>
+<main id="main" class="library"><header><h1>Guides for business owners</h1><p>Practical advice for getting found, improving your website, and turning inquiries into customers.</p></header>
 {categories.map(category=><section><h2>{category}</h2><ul>{guides.filter(g=>g.category===category).map(g=><li><a href={'/guides/'+g.slug+'/'}>{g.title}<span aria-hidden="true">↗</span></a></li>)}</ul></section>)}
 </main><Footer/></Site>
 <style>

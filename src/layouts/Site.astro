@@ -1,7 +1,7 @@
 ---
 import { searchIndexing } from '../lib/site';
 import { localized, alternateBase, type Locale } from '../lib/landing';
-interface Props { industry?:boolean; path: string; bodyClass?: string; bodyId?: string; title?: string; description?: string; lang?: Locale; base?: string; }
+interface Props { noindex?: boolean; industry?:boolean; path: string; bodyClass?: string; bodyId?: string; title?: string; description?: string; lang?: Locale; base?: string; }
 const { path, bodyClass, bodyId, lang = 'en', base = '', title = 'Get Found by AI and Google | BMON', description = 'BMON helps local businesses get found, capture inquiries and follow up with new customers.' } = Astro.props;
 const canonical = new URL(({"/contact/":"/contactform/","/booking/":"/calendar/"} as Record<string,string>)[path] ?? path, Astro.site);
 const sharingImage = new URL('/media/bmon-search-visibility-poster.webp', Astro.site);
@@ -25,7 +25,7 @@ const organization = {
     <title>{title}</title>
     <meta name="description" content={description}>
     <link rel="canonical" href={canonical.href}>
-    <meta name="robots" content={searchIndexing ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'}>
+    <meta name="robots" content={searchIndexing && !Astro.props.noindex ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'}>
     <meta property="og:site_name" content="BMON">
     <meta property="og:type" content="website">
     <meta property="og:title" content={title}>

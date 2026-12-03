@@ -35,7 +35,7 @@ const servicesSection=page.sections.find(s=>s.title.startsWith('Engineered for')
 const description=industryStories[base]?.intro || page.intro || page.title;
 const faqPattern=/faq|자주|常见/i, portfolioPattern=/websites we've built|제작한|打造的|建设的|建成的/i;
 ---
-<Site {path} {lang} {base} title={page.title+' | BMON'} {description} bodyClass="lp-page">
+<Site {path} {lang} {base} title={base === 'about' ? 'About BMON' : page.title+' | BMON'} {description} bodyClass="lp-page">
 <link slot="styles" rel="stylesheet" href="/preview.css" />
 <Header/>
 <main id="main" class:list={['lp-main', {'trade-page':industry}]}>

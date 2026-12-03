@@ -1,7 +1,7 @@
 ---
 import WebsiteAuditWidget from './WebsiteAuditWidget.astro';
 ---
-<dialog class="audit-dialog" aria-labelledby="audit-dialog-title">
+<dialog id="audit-popup" class="audit-dialog" aria-labelledby="audit-dialog-title">
   <div class="audit-bar">
     <h2 id="audit-dialog-title">Free website audit</h2>
     <form method="dialog"><button aria-label="Close audit form" autofocus>×</button></form>
@@ -14,13 +14,26 @@ import WebsiteAuditWidget from './WebsiteAuditWidget.astro';
 <script>
   const dialog = document.querySelector<HTMLDialogElement>('.audit-dialog');
   if (dialog) {
+    const popupHash = '#' + dialog.id;
+    const openAudit = () => {
+      if (!dialog.open) dialog.showModal();
+      const template = dialog.querySelector('template');
+      if (template) template.replaceWith(template.content.cloneNode(true));
+    };
+    const syncHash = () => {
+      if (location.hash === popupHash) openAudit();
+      else if (dialog.open) dialog.close();
+    };
+    window.addEventListener('hashchange', syncHash);
+    syncHash();
+    dialog.addEventListener('close', () => {
+      if (location.hash === popupHash) history.replaceState(history.state, '', location.pathname + location.search);
+    });
     document.addEventListener('click', event => {
       const link = event.target instanceof Element && event.target.closest('a[data-audit-trigger]');
       if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      dialog.showModal();
-      const template = dialog.querySelector('template');
-      if (template) template.replaceWith(template.content.cloneNode(true));
+      openAudit();
     });
     dialog.addEventListener('click', e => { if(e.target===dialog) {
       const r=dialog.getBoundingClientRect();

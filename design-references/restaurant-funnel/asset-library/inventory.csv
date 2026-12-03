@@ -1,0 +1,74 @@
+id,reference,reference class,reference description,BMON equivalent,status
+editorial-image-1,69ca8c42c03290b86ed72c17_nav_talkin-taco.avif,img-cover,Two men smiling and standing indoors in front of a mural of a colorful female face with Day of the Dead makeup and red roses.,Local orders,created: visuals/editorial-image-1.svg
+editorial-image-2,6a19b4c0b13b5bf33b75443e_ashley-lee-full.avif,img-cover,,Dinner bookings,created: visuals/editorial-image-2.svg
+editorial-image-3,69ca8c4249612bc3e209ac26_nav_gradient-blue.avif,img-cover,Blue gradient background with subtle curved lines forming a wave pattern.,BMON contour field 3,created: visuals/editorial-image-3.svg
+editorial-image-4,6a912dcc8693431702d234e2_navbar-photo-m.jpg,img-cover,,Growing demand,created: visuals/editorial-image-4.svg
+editorial-image-5,69d2e0dd1ef87a76018e6c8c_72874c8877deb022dd35906d595c09ff_karv.jpg,img-cover,"Man with short dark hair and beard smiling, wearing a black shirt with 'KARV Greek Kouzina' text, seated indoors.",Repeat customers,created: visuals/editorial-image-5.svg
+editorial-image-6,69ca8c4293f9360a03c676a6_nav_gradient-green.avif,img-cover,Green gradient background with subtle curved line patterns.,BMON contour field 6,created: visuals/editorial-image-6.svg
+hero-device-1,69b9330c8b70142e4e5f80eb_phone-ui.avif,hp-hero_phone-mock,Black smartphone with screen turned off showing front camera and sensors.,Flat phone surround,created: visuals/hero-device-1.svg
+audit-screen-1,69e0ab67eb24ced53e361424_45a254c070a56b26063b0911e102722b_phone-grader-ui.avif,hp-hero_phone-feed,"Restaurant website health score 36/100 poor with low search results and local listings, losing $450 monthly in sales.",Visibility audit,created: visuals/audit-screen-1.svg
+phone-status-1,69b9330c8b70142e4e5f8089_phone-status.svg,hp-phone_phone-status,,Phone status,created: visuals/phone-status-1.svg
+editorial-image-7,69c17d56a116eb5b3e4d5a73_b595b61dc8ceac906ac9a999ecba46bc_hero-frame.avif,img-cover,Gradient background with shades of green transitioning from dark on the left to light on the right.,BMON contour field 7,created: visuals/editorial-image-7.svg
+restaurant-story-1,69f4f3ddc133b021f490b970_69f4f303c34b09ee4b3f2706_69c9bcd6cde239dfec9d53a6_mattengas.jpg.avif,stories-item_bg-img,,Pickup orders,created: visuals/restaurant-story-1.svg
+restaurant-story-2,6a0d2463548ad661551784e6_Ashley.jpg,stories-item_bg-img,,Morning regulars,created: visuals/restaurant-story-2.svg
+restaurant-story-3,69f4f3ec72c98da1d65ceb7b_69f4f3a32cecb8251e926f47_69c9bcdd1fdf6e21eddae5ef_metropizza.jpg.avif,stories-item_bg-img,,Family orders,created: visuals/restaurant-story-3.svg
+restaurant-story-4,69f4f3ee72c98da1d65cebc4_69f4f3c31848dc3653e2dd28_69c9bc1ccdb11f1037929a85_cyclo.jpg.avif,stories-item_bg-img,,Lunch rush,created: visuals/restaurant-story-4.svg
+restaurant-story-5,69f4f3e8c133b021f490c122_69f4f37910945e66967e1908_69c9bd1166bef5d335655619_talkintacos.jpg.avif,stories-item_bg-img,,Direct orders,created: visuals/restaurant-story-5.svg
+restaurant-story-6,69f4f3ef49b16655ed8765c5_69f4f3d024c21d28cecf21cf_69c9bce5cc9b169c552c19d0_saffron.jpg.avif,stories-item_bg-img,,Catering leads,created: visuals/restaurant-story-6.svg
+restaurant-story-7,69f4f3db4f409beeb292f305_69f4f2e4699927dde5154917_69d02c9202b23180772f8021_(FullRes)%20Owners_Salud_NewHampshire_%40natebcreates-07.jpg.avif,stories-item_bg-img,,Repeat visits,created: visuals/restaurant-story-7.svg
+restaurant-story-8,69f4f3da699927dde515abbf_69f4f2dc98c4d57372e61d78_69d3b849149ee07f87f43008_rigatonys-lisa2x.jpg.avif,stories-item_bg-img,,Catering orders,created: visuals/restaurant-story-8.svg
+restaurant-story-9,69f4f3dc99fb2bd60b1651b8_69f4f2f6c34b09ee4b3f1dbb_69c9bccc3fcd87f9495fade9_karv.jpg.avif,stories-item_bg-img,,Local searches,created: visuals/restaurant-story-9.svg
+restaurant-story-10,69f4f3e399fb2bd60b1655f7_69f4f344ae64e1a0ceef57fc_69c9bcb7696af0caebe9be41_gyroconcept.jpg.avif,stories-item_bg-img,,Group orders,created: visuals/restaurant-story-10.svg
+restaurant-story-11,69f4f3e010945e66967e574e_69f4f320f4d48923e82ed972_69b9330c8b70142e4e5f8875_Screenshot%202025-02-28%20at%206.54.58%E2%80%AFPM.png.avif,stories-item_bg-img,,Menu visits,created: visuals/restaurant-story-11.svg
+restaurant-story-12,69f4f3e210945e66967e58cd_69f4f33b10945e66967df2c6_69c9bd017e8452d58f97054a_sushiaddicts.jpg.avif,stories-item_bg-img,,Weekend pickup,created: visuals/restaurant-story-12.svg
+restaurant-story-13,69f4f3e749fa60af8771529d_69f4f36a77f9fbc5109f2276_69c9bd0852be91326faf89c5_sushime.jpg.avif,stories-item_bg-img,,Table bookings,created: visuals/restaurant-story-13.svg
+restaurant-story-14,69f4f3de370c3a16646cd67e_69f4f312a67ac5b788037116_69c9bcae80e0f7321bd36f7a_goicuon.jpg.avif,stories-item_bg-img,,Delivery orders,created: visuals/restaurant-story-14.svg
+restaurant-story-15,69f4f3e119aaf3505e1bf5be_69f4f32d2e31e677c9b56d40_69c9bcc46c4784a08a1a1dbd_hillcrust.jpg.avif,stories-item_bg-img,,Dinner orders,created: visuals/restaurant-story-15.svg
+restaurant-story-16,69f4f3e44f409beeb292f5e0_69f4f34e24c21d28cecef040_69c9bd1a930ff7a06d02ee10_township.jpg.avif,stories-item_bg-img,,Returning guests,created: visuals/restaurant-story-16.svg
+product-motion-1,6aeca5b31ea8c88d81831d60_Owner - animation 1.lottie,owner-stack-tabs_visual-img-1,,Local discovery,created: visuals/product-motion-1.svg
+product-motion-2,6aeca5b31ea8c88d81831d61_Owner - animation 2.lottie,owner-stack-tabs_visual-img-2,,Direct order,created: visuals/product-motion-2.svg
+product-motion-3,681214b6923ef956e00bbe28_follow-up.json,owner-stack-tabs_visual-img-3,,Guest follow-up,created: visuals/product-motion-3.svg
+editorial-image-8,69c18504abe9758a73b5c209_captera.svg,img-cover,,Review activity,created: visuals/editorial-image-8.svg
+editorial-image-9,69c185666fee260d7e60b516_g2.svg,img-cover,,Guest feedback,created: visuals/editorial-image-9.svg
+review-avatar-1,69c18c6169d5195e1cf96757_avatar.jpg,reviews-wrap_avatar,Smiling young man with short dark hair and beard wearing a brown jacket.,Guest activity emblem 1,created: visuals/review-avatar-1.svg
+review-avatar-2,69cdd8b1d166fa9de79fe12f_andranik-a.webp,reviews-wrap_avatar,,Guest activity emblem 2,created: visuals/review-avatar-2.svg
+review-avatar-3,69cdd8f52a9b433554bb14ed_marinos-s.webp,reviews-wrap_avatar,,Guest activity emblem 3,created: visuals/review-avatar-3.svg
+review-avatar-4,69cdd92e838ce4518d0dc627_amin-j.jpg,reviews-wrap_avatar,,Guest activity emblem 4,created: visuals/review-avatar-4.svg
+review-avatar-5,69cdd967ea0eff4a100ed7b3_james-b.jpg,reviews-wrap_avatar,,Guest activity emblem 5,created: visuals/review-avatar-5.svg
+review-avatar-6,69cdd997f2c19bbd134d1173_lisa-b.jpg,reviews-wrap_avatar,,Guest activity emblem 6,created: visuals/review-avatar-6.svg
+review-avatar-7,69cdd9d929e5cf614a467a66_kennedy-m.jpg,reviews-wrap_avatar,,Guest activity emblem 7,created: visuals/review-avatar-7.svg
+review-avatar-8,69cdda0c5aec7f5575b9b071_waleed-f.webp,reviews-wrap_avatar,,Guest activity emblem 8,created: visuals/review-avatar-8.svg
+review-avatar-9,69cdda5d2d8010e073a7ff5f_omar-t.jpg,reviews-wrap_avatar,,Guest activity emblem 9,created: visuals/review-avatar-9.svg
+review-avatar-10,69b9330c8b70142e4e5f82cc_65914c94945adeb6ffe9f207_michael.jpeg,reviews-wrap_avatar,,Guest activity emblem 10,created: visuals/review-avatar-10.svg
+review-avatar-11,69b9330c8b70142e4e5f8309_65914a79e2b749628ca8d3e4_steven.jpeg,reviews-wrap_avatar,,Guest activity emblem 11,created: visuals/review-avatar-11.svg
+review-avatar-12,69b9330c8b70142e4e5f82b0_65914d1d656dfadeefc1c750_ziad.jpeg,reviews-wrap_avatar,,Guest activity emblem 12,created: visuals/review-avatar-12.svg
+review-avatar-13,69b9330c8b70142e4e5f83b0_65914ae23dab599d374335ea_tara.jpeg,reviews-wrap_avatar,,Guest activity emblem 13,created: visuals/review-avatar-13.svg
+review-avatar-14,69b9330c8b70142e4e5f82af_65914d48dbb6f549d6163c79_calvin.jpeg,reviews-wrap_avatar,,Guest activity emblem 14,created: visuals/review-avatar-14.svg
+review-avatar-15,69b9330c8b70142e4e5f839e_65914b7de197139c94a70ffb_gia.jpeg,reviews-wrap_avatar,,Guest activity emblem 15,created: visuals/review-avatar-15.svg
+review-avatar-16,69b9330c8b70142e4e5f833c_65914d7cdbb6f549d6165e40_charles.jpeg,reviews-wrap_avatar,,Guest activity emblem 16,created: visuals/review-avatar-16.svg
+review-avatar-17,69b9330c8b70142e4e5f83f6_65914bb473ab4e0a960152b9_mohammad.jpeg,reviews-wrap_avatar,,Guest activity emblem 17,created: visuals/review-avatar-17.svg
+review-avatar-18,69b9330c8b70142e4e5f82f1_65914da40cb3fa751423301d_don.jpeg,reviews-wrap_avatar,,Guest activity emblem 18,created: visuals/review-avatar-18.svg
+review-avatar-19,69b9330c8b70142e4e5f843c_65914bd9ceefdb2a6eac99b8_daryl.jpeg,reviews-wrap_avatar,,Guest activity emblem 19,created: visuals/review-avatar-19.svg
+review-avatar-20,69b9330c8b70142e4e5f8387_65914de51e1bd976da814357_robert.jpeg,reviews-wrap_avatar,,Guest activity emblem 20,created: visuals/review-avatar-20.svg
+review-avatar-21,69b9330c8b70142e4e5f8354_65914c04ceefdb2a6eacb458_john.jpeg,reviews-wrap_avatar,,Guest activity emblem 21,created: visuals/review-avatar-21.svg
+review-avatar-22,69b9330c8b70142e4e5f8282_65914e1275e1726ece70519d_sydara.jpeg,reviews-wrap_avatar,,Guest activity emblem 22,created: visuals/review-avatar-22.svg
+review-avatar-23,69b9330c8b70142e4e5f8324_65914c4c5e79882f915f3c45_jake.jpeg,reviews-wrap_avatar,,Guest activity emblem 23,created: visuals/review-avatar-23.svg
+review-avatar-24,69b9330c8b70142e4e5f83d4_65914e3f1e1bd976da817b72_kevin.jpeg,reviews-wrap_avatar,,Guest activity emblem 24,created: visuals/review-avatar-24.svg
+editorial-image-10,69b9330c8b70142e4e5f8379_52e6543d234bebbe4dfc02f25f30888e_see-why.avif,img-cover,Gradient texture transitioning from light green to darker green.,BMON contour field 10,created: visuals/editorial-image-10.svg
+editorial-image-11,69cc2fa7d3f8112cc621dd6a_a7f1509d23d971cfe1187f6cab3b54ca_restaurant_1.avif,img-cover,"Person holding a smartphone displaying a food delivery app with tacos and options for pickup or delivery in Plano, Texas.",Order activity,created: visuals/editorial-image-11.svg
+product-motion-4,6aeca5b31ea8c88d81831d5f_Owner - animation 3.json,restaurant-wrap_box-lottie,,Search visibility,created: visuals/product-motion-4.svg
+product-motion-5,6aeca5b31ea8c88d81831d5d_Owner - animation 4.json,restaurant-wrap_box-lottie,,Guest rewards,created: visuals/product-motion-5.svg
+film-poster-1,69f4f3ec72c98da1d65ceb82_69f4f3a049b16655ed874c2f_69b9330c8b70142e4e5f89d8_metro-pizza.avif.avif,bunny-player__placeholder,,Family orders,created: visuals/film-poster-1.svg
+film-poster-2,69f4f3ee72c98da1d65cebbf_69f4f3bfc133b021f490ac74_69b9330c8b70142e4e5f89d0_4993.avif.avif,bunny-player__placeholder,,Lunch rush,created: visuals/film-poster-2.svg
+film-poster-3,69f4f3dc99fb2bd60b1651b3_69f4f2f3ae64e1a0ceef33b5_69b9330c8b70142e4e5f89ca_karv-card.jpg.avif,bunny-player__placeholder,,Local searches,created: visuals/film-poster-3.svg
+film-poster-4,69f4f3ef49b16655ed8765be_69f4f3d024c21d28cecf21cf_69c9bce5cc9b169c552c19d0_saffron.jpg.avif,bunny-player__placeholder,,Catering leads,created: visuals/film-poster-4.svg
+film-poster-5,69f4f3ddc133b021f490b97c_69f4f3003f4821360422b8a6_69b9330c8b70142e4e5f89c1_matt-enga.jpg.avif,bunny-player__placeholder,,Pickup orders,created: visuals/film-poster-5.svg
+film-poster-6,69f4f3e44f409beeb292f5dd_69f4f34b3151fd2b1daecfbb_69b9330c8b70142e4e5f89c0_sarkis-hero2.jpg.avif,bunny-player__placeholder,,Returning guests,created: visuals/film-poster-6.svg
+film-poster-7,69f4f3e8c133b021f490c116_69f4f376370c3a16646c90cf_69b9330c8b70142e4e5f89e0_talkin-taco-2.avif.avif,bunny-player__placeholder,,Direct orders,created: visuals/film-poster-7.svg
+film-poster-8,69f4f3e010945e66967e5754_69f4f31d77f9fbc5109f04ba_69c9bcf213ffd797920cb6d8_sdkabobshack.jpg.avif,bunny-player__placeholder,,Menu visits,created: visuals/film-poster-8.svg
+film-poster-9,69f4f3da699927dde515abba_69f4f2d98f9c1c3d1f01c605_69d03147c95981b0f862efe2_vertical-card.jpg.avif,bunny-player__placeholder,,Catering orders,created: visuals/film-poster-9.svg
+editorial-image-12,69cddb36d35e25032dafa32b_adam-pfp.avif,img-cover,Smiling young man with short wavy brown hair wearing a black shirt against a plain background.,Guest insights emblem,created: visuals/editorial-image-12.svg
+editorial-image-13,69cdd227da5c1fd850f00c54_homepage-enga-photo-m.jpg,img-cover,,Reach nearby diners,created: visuals/editorial-image-13.svg
+editorial-image-14,66903d1dfa445e87864fbcea_guide-2.jpg,img-cover,,Capture inquiries,created: visuals/editorial-image-14.svg
+editorial-image-15,69b9330c8b70142e4e5f865f_guide-3 (1).jpg,img-cover,,Bring guests back,created: visuals/editorial-image-15.svg
+ordering-phone-1,69c1b0cbb221171e3688b0b5_9d2ed8dc67cecaec65de3aa58d465c3a_phone frame.webp,cta-img,"Mobile app screen showing Hawking Bird restaurant with fried chicken sandwich image, options for pickup or delivery, scheduled pickup, and a rewards progress bar indicating 400 points needed for first reward.",Pickup checkout,created: visuals/ordering-phone-1.svg

@@ -1,7 +1,7 @@
 const mast = document.querySelector('.bmon-site-header');
 const toggle = mast.querySelector('.mast-toggle, .bmon-nav-toggle');
 const menu = mast.querySelector('nav');
-const mobile = matchMedia(mast.querySelector('.mast-row') ? '(max-width: 960px)' : '(max-width: 710px)');
+const mobile = matchMedia(mast.querySelector('.mast-row') ? '(max-width: 1200px)' : '(max-width: 710px)');
 const calendar = document.querySelector('.contact-calendar-dialog');
 const industriesMenu = mast.querySelector('.mast-industries');
 function setMenu(open) {

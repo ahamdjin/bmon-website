@@ -1,0 +1,116 @@
+---
+import Site from '../../layouts/Site.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { bookingWidget } from '../../lib/landing';
+
+const agenda = [
+  ['🌐','Your business','Tell us what you do, where you work, and who you want to reach.'],
+  ['📘','Your service','We’ll walk through the BMON service you chose and what setup involves.'],
+  ['💬','Your questions','Ask us about timing, tools, or how the service works for your team.'],
+  ['🎯','Your first step','Together we’ll choose what to work on first.'],
+];
+const prep = [
+  ['Find your website link','If you have a business listing, bring that link too.'],
+  ['Gather your brand materials','A logo and a few recent photos are a good start.'],
+  ['Have your contact details handy','Bring the phone number, address, and hours customers should see.'],
+  ['Pick one priority','Think about what would make the biggest difference for your business.'],
+  ['Write down your questions','Bring anything you’d like us to walk through together.'],
+];
+---
+<Site path="/welcome/" title="Welcome to BMON" description="Choose a time for your BMON setup call." noindex>
+  <link slot="styles" rel="stylesheet" href="/preview.css"/>
+  <Header promoteAudit/>
+  <main id="main">
+    <section class="hero">
+      <div class="confetti" aria-hidden="true">
+        {Array.from({length:32}, (_,i) => <i style={`--x:${(i*37)%100}%;--delay:${(i%7)*65}ms;--drift:${((i*29)%100)-50}px;--angle:${i*27}deg;--shade:${['#9953ff','#574ae4','#ffd044','#bf9ffa'][i%4]}`}/>)}
+      </div>
+      <div class="success" aria-hidden="true">✓</div>
+      <strong class="pill">Congratulations!</strong>
+      <h1>You’re in.<br/>Let’s get your business<br/><em>set up with BMON.</em></h1>
+      <p>Thanks for signing up. Book your onboarding call below so we can get started.</p>
+      <div class="status"><span>✓ Service selected</span><span>✓ Signup complete</span></div>
+    </section>
+    <section class="intro">
+      <small>↓ Your next step ↓</small><h2>Book your free onboarding call</h2>
+      <p>Meet the team, ask your questions, and make a plan for your business.</p>
+    </section>
+    <section class="booking tint" id="setup">
+      <div class="calendar">
+        <header><small>📅 Step 1 · Schedule your onboarding</small><h2>Your BMON setup call</h2>
+          <p>Pick a time that works for you. We’ll go over your service and what you need to get started.</p>
+          <div class="topics">{agenda.map(([icon,title])=><span>{icon} {title}</span>)}</div>
+        </header>
+        <div class="frame" data-calendar={bookingWidget}>
+          <div class="calendar-placeholder"><p role="status">Loading available times…</p><a href={bookingWidget}>Open the booking calendar</a></div>
+        </div>
+        <div class="fallback">Trouble seeing the calendar? <a href={bookingWidget} target="_blank" rel="noopener">Open in a new tab →</a></div>
+      </div>
+    </section>
+    <section><small>What we’ll cover</small><h2>On your first call,<br/><em>we’ll plan your setup.</em></h2><div class="cards">
+      {agenda.map(([icon,title,body],i)=><article><b aria-hidden="true">{icon}</b><h3>{i+1}. {title}</h3><p>{body}</p></article>)}
+    </div></section>
+    <section class="tint"><small>While you wait</small><h2>Get ready for your call.</h2>
+      <ol>{prep.map(([title,body],i)=><li><b aria-hidden="true">{i+1}</b><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol>
+    </section>
+    <section><div class="note"><div><img src="/brand/bmon-mark.png" width="76" height="76" alt=""/><strong>The BMON team</strong></div><div><small>A note from our team</small><p>Thanks for trusting us with your business. We’d love to hear what’s working, what’s getting in your way, and what you hope to change. That’s where we’ll start on your call.</p></div></div></section>
+    <section class="help"><h2>Need help before our call?</h2><p>Call or email us if you have a question about getting started.</p>
+      <div class="contacts"><a href="tel:+12138716004">📞 <small>Call our team</small><strong>(213) 871-6004</strong></a><a href="mailto:support@bmon.ai">✉ <small>Email support</small><strong>support@bmon.ai</strong></a></div>
+      <a class="book" href="#setup">Book your onboarding call →</a>
+    </section>
+  </main>
+  <Footer showAudit={false}/>
+  <script>
+    const host = document.querySelector<HTMLElement>('[data-calendar]');
+    if (host && host.dataset.calendar) {
+      const url = host.dataset.calendar;
+      function loadCalendar() {
+        if (!host || host.querySelector('iframe')) return;
+        const frame = document.createElement('iframe');
+        frame.title = 'Choose a time for your BMON call';
+        frame.addEventListener('load', () => host.classList.add('loaded'), {once:true});
+        frame.src = url;
+        host.append(frame);
+      }
+      if (location.hash === '#setup' || !('IntersectionObserver' in window)) loadCalendar();
+      else {
+        const observer = new IntersectionObserver(entries => {
+          if (entries.some(entry => entry.isIntersecting)) {
+            loadCalendar();
+            observer.disconnect();
+          }
+        }, {rootMargin:'240px'});
+        observer.observe(host);
+      }
+    }
+  </script>
+</Site>
+<style>
+  @font-face{font-family:Figtree;src:url('/brand/figtree-latin.woff2');font-weight:100 900;font-display:swap}
+  :global(body){margin:0}main{color:#231c2d;font:16px/1.55 Figtree,Arial,sans-serif}main *{box-sizing:border-box}section{text-align:center;padding:clamp(44px,6vw,80px) 20px}
+  h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.035em;text-wrap:balance}h1{font-size:clamp(42px,5.7vw,80px);margin:14px auto}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:18px}
+  p{color:#574e61;margin:12px auto 0;max-width:60ch}small{display:block;color:#57358a;font-size:13px;font-weight:800;letter-spacing:.095em;text-transform:uppercase;margin-bottom:10px}
+  em{font-style:normal;color:#6942a6;background:linear-gradient(90deg,#372256,#584edc,#883fd8);background-clip:text;-webkit-text-fill-color:transparent}
+  .hero{background-color:#fbfaff;background-image:linear-gradient(#37225609 1px,transparent 1px),linear-gradient(90deg,#37225609 1px,transparent 1px),radial-gradient(at 80% 25%,#efe2ff,transparent 50%),radial-gradient(at 12% 90%,#e7e5fc,transparent 52%);background-size:40px 40px,40px 40px,auto,auto}
+  .success{margin:0 auto 24px;border-radius:50%;width:104px;height:104px;display:grid;place-items:center;color:white;font-size:60px;background:linear-gradient(135deg,#9953ff,#6041b2);box-shadow:0 10px 38px #9953ff55}
+  .pill,.status span{display:inline-block;padding:5px 14px;border-radius:30px;background:white;color:#603492;font-weight:700;font-size:14px}.status,.topics{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:24px}.intro,.booking{padding-block:36px}.intro h2,.calendar h2{font-size:clamp(25px,3vw,34px)}
+  .tint{background:#faf8fc}#setup{scroll-margin-top:80px}.calendar{margin:auto;max-width:1100px;text-align:left;background:white;border:1px solid #dce4ec;border-radius:24px;overflow:hidden;box-shadow:0 14px 40px #37225615}
+  .calendar header{padding:clamp(20px,4vw,36px);background:linear-gradient(135deg,#372256,#503bb0 55%,#834ac3);color:white}.calendar header small,.calendar header p{color:#f3eaff;margin-left:0}.topics{justify-content:flex-start}.topics span{flex:1 1 110px;border:1px solid #ffffff33;background:#ffffff16;border-radius:8px;padding:8px 12px;font-size:14px}
+  .frame{padding:clamp(8px,2vw,24px);background:#faf8fc}.frame{position:relative;height:760px}.frame :global(iframe){display:block;width:100%;height:100%;border:1px solid #dce3eb;border-radius:16px;background:white}.fallback{padding:16px 24px;font-size:14px}.fallback a{color:#372256;font-weight:bold}
+  .cards,.contacts{display:grid;gap:16px;margin:34px auto 0}.cards{max-width:1200px;grid-template-columns:repeat(4,1fr)}article,li,.contacts a{text-align:left;border:1px solid #dfe6ec;border-radius:16px;padding:24px;background:white}article b,li b{display:inline-grid;place-items:center;background:#372256;color:white;width:46px;height:46px;border-radius:12px;margin-bottom:16px;font-size:22px}article:nth-child(2) b{background:#6041b2}article:nth-child(3) b{background:#7152aa}article:nth-child(4) b{background:#7343b9}article p,li p{font-size:15px;margin-top:8px}
+  ol{max-width:940px;padding:0;margin:32px auto 0;list-style:none}li{display:flex;gap:16px;margin-top:12px;padding:18px}li b{flex:none;width:36px;height:36px;margin:0;border-radius:50%;background:#efe5fe;color:#603492;font-size:16px}li:nth-child(even) b{background:#edeaff;color:#51408c}
+  .note{max-width:850px;margin:auto;border:2px solid #e3d8ef;border-radius:24px;background:#f8f4fc;padding:32px;display:flex;align-items:center;gap:32px}.note img,.note strong{display:block;margin:auto}.note div:first-child{flex:none}.note div:last-child{text-align:left}.help{background:linear-gradient(135deg,#231c2d,#372256);color:white}.help p,.help small{color:#efe3ff}.contacts{max-width:660px;grid-template-columns:1fr 1fr}.contacts a{color:white;text-decoration:none;background:#ffffff12;border-color:#ffffff38}.contacts small{margin:6px 0}.book{display:inline-block;margin-top:24px;border-radius:12px;background:#ffcf35;padding:14px 25px;color:#1d2230;font-weight:800;text-decoration:none}
+  @media(max-width:850px){.cards{grid-template-columns:1fr 1fr}}@media(max-width:600px){.cards,.contacts{grid-template-columns:1fr}.note{flex-direction:column}.frame{height:840px}}
+  .calendar-placeholder{position:absolute;inset:0;display:grid;place-content:start center;gap:8px;padding-top:64px;text-align:center;background:#faf8fc}
+  .frame.loaded .calendar-placeholder{display:none}
+  .hero{position:relative;isolation:isolate;overflow:hidden}
+  .confetti{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .confetti i{position:absolute;left:var(--x);top:-18px;width:9px;height:14px;border-radius:2px;background:var(--shade)}
+  @media(prefers-reduced-motion:no-preference){
+    .confetti i{animation:fall 2.8s ease-in var(--delay) both}
+    .success{animation:celebrate .55s cubic-bezier(.2,1.45,.4,1) both}
+  }
+  @keyframes fall{0%{transform:translateY(0) rotate(var(--angle));opacity:0}8%{opacity:.95}100%{transform:translate(var(--drift),650px) rotate(calc(var(--angle) + 280deg));opacity:0}}
+  @keyframes celebrate{from{transform:scale(.55);opacity:.25}to{transform:scale(1);opacity:1}}
+</style>

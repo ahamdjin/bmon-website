@@ -8,7 +8,7 @@ const { showAudit = true } = Astro.props;
 <div aria-hidden="true" class="bmon-footer-glow"></div>
 <div class="bmon-footer-cta-copy">
 <h2 id="bmon-footer-cta-title">Does AI recommend <span>your business?</span></h2>
-<Button class="bmon-footer-audit" variant="accent" href="/audit/" arrow>
+<Button class="bmon-footer-audit" variant="accent" href="/audit/" arrow={Astro.url.pathname !== "/"}>
         Get my free website audit
 </Button>
 </div>
@@ -22,7 +22,7 @@ const { showAudit = true } = Astro.props;
 <li><a href="/#section-KV9l4A2SzkI">Features</a></li>
 <li><a href="/#loudface-results">Results</a></li>
 <li><a href="/#section--AVdxnJd_uD">Success stories</a></li>
-<li><a href="/guides/">Guides</a></li>
+<li><a href="/guides/">Business guides</a></li>
 <li><a href="/pricing/">Pricing</a></li>
 <li><a href="/audit/">Free website audit</a></li>
 </ul>
@@ -30,7 +30,7 @@ const { showAudit = true } = Astro.props;
 <nav aria-labelledby="bmon-footer-contact">
 <h2 id="bmon-footer-contact">Contact</h2>
 <ul>
-<li><a href="/contact/">Contact BMON</a></li>
+<li><a href="/contact/">Contact us</a></li>
 <li><a href="mailto:support@bmon.ai">support@bmon.ai</a></li>
 <li><a href="tel:+12138716004">+1 (213) 871-6004</a></li>
 <li><a href="/booking/">Book a walkthrough</a></li>

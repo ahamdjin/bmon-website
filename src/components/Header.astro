@@ -2,13 +2,17 @@
 import Button from './ui/ActionLink.astro';
 import AuditDialog from './AuditDialog.astro';
 import { bookingWidget, industries } from '../lib/landing';
+interface Props { promoteAudit?: boolean }
+const { promoteAudit = false } = Astro.props;
+const primaryHref = promoteAudit ? '/audit/' : '/pricing/#plans';
+const primaryLabel = promoteAudit ? 'Free Audit' : 'Start free trial';
 const home = Astro.url.pathname === '/';
 ---
 <a class="bmon-skip-link" href={home ? '#preview-container' : Astro.url.pathname.startsWith('/contact') ? '#main-content' : '#main'}>Skip to main content</a>
 <header class:list={['bmon-site-header', {'is-over-dark':home}]}>
 <div class="mast-row">
   <a aria-label="BMON home" class="mast-brand" href="/"><img alt="" width="560" height="201" src="/brand/bmon-wordmark-tight.webp"/></a>
-  <Button class="mast-trial mast-compact-trial" variant="accent" href="/trial/">Start free trial</Button>
+  <Button class="mast-trial mast-compact-trial" variant="accent" href={primaryHref}>{primaryLabel}</Button>
   <button aria-controls="bmon-primary-nav" aria-expanded="false" aria-label="Open menu" class="mast-toggle" type="button"><span aria-hidden="true"></span></button>
   <nav aria-label="Primary" class="mast-menu" id="bmon-primary-nav">
     <div class="mast-pages">
@@ -23,13 +27,14 @@ const home = Astro.url.pathname === '/';
       </details>
       <a href="/#loudface-results">Results</a>
       <a href="/pricing/">Pricing</a>
+      <a href="/guides/" aria-current={Astro.url.pathname === '/guides/' ? 'page' : undefined}>Blog</a>
       <a class="mast-mobile-only" href="/#section--AVdxnJd_uD">Success stories</a>
-      <a href="/contact/">Contact</a>
+      <a href="/contact/">Contact us</a>
     </div>
     <div class="mast-actions">
-      <Button class="mast-audit" variant="primary" href="/audit/">Free website audit</Button>
+      {!promoteAudit && <Button class="mast-audit" variant="primary" href="/audit/">Free website audit</Button>}
       <Button class="mast-booking" variant="secondary" href="/booking/">Book a walkthrough</Button>
-      <Button class="mast-trial" variant="accent" href="/trial/">Start free trial</Button>
+      <Button class="mast-trial" variant="accent" href={primaryHref}>{primaryLabel}</Button>
     </div>
   </nav>
 </div>

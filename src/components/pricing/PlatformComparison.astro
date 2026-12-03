@@ -1,0 +1,58 @@
+---
+import comparison from '../../assets/pricing/highlevel-platform-comparison.png';
+import Button from '../ui/ActionLink.astro';
+
+// Logo crops use the original chart's coordinates at an 800px reference width.
+const rows = [
+  { feature: 'Lead management', logos: 'HubSpot and ActiveCampaign', y: 70, width: 82, price: 99 },
+  { feature: 'Website builder', logos: 'WordPress, Wix and Squarespace', y: 183, width: 125, price: 29 },
+  { feature: 'Forms and surveys', logos: 'Survey tools', y: 240, width: 168, price: 49 },
+  { feature: 'Two-way texting', logos: 'SMS marketing tools', y: 355, width: 125, price: 99 },
+  { feature: 'Booking and appointments', logos: 'Appointment scheduling tools', y: 412, width: 125, price: 29 },
+  { feature: 'Automated follow-up', logos: 'ActiveCampaign, HubSpot and Keap', y: 470, width: 125, price: 169 },
+  { feature: 'Review management', logos: 'Reputation management tools', y: 640, width: 125, price: 159 },
+];
+---
+<section class="platform" id="platform-comparison" aria-labelledby="platform-heading">
+  <h2 id="platform-heading">Which tools can BMON replace?</h2>
+  <table>
+    <thead><tr><th scope="col">Feature</th><th scope="col" class="logos">Replaces</th><th scope="col">Other tools</th><th scope="col">BMON</th></tr></thead>
+    <tbody>
+      {rows.map(row => <tr>
+        <th scope="row">{row.feature}</th>
+        <td class="logos"><svg width={row.width} height="32" viewBox={`290 ${row.y - 16} ${row.width} 32`} role="img" aria-label={row.logos}><image href={comparison.src} width="800" height="947" /></svg></td>
+        <td>${row.price}<small>/mo</small></td>
+        <td><span class="check" aria-label="Included" role="img">✓</span></td>
+      </tr>)}
+    </tbody>
+  </table>
+  <Button href="/pricing/#plans" variant="accent">Start 14-day trial</Button>
+</section>
+<style>
+  .platform {
+    box-sizing: border-box;
+    width: min(calc(100% - 40px), 1160px);
+    margin: 0 auto clamp(40px, 6vw, 80px);
+    padding: clamp(24px, 4vw, 54px);
+    border-radius: clamp(26px, 4vw, 48px);
+    background: #f8f5f8;
+    color: #191724;
+    text-align: center;
+    font: 16px/1.45 PricingFigtree, Arial, sans-serif;
+  }
+  h2 { margin: 20px auto 36px; font-size: clamp(32px, 4vw, 50px); font-weight: 600; line-height: 1.1; letter-spacing: -.045em; text-wrap: balance; }
+  table { margin-bottom: 20px; width: 100%; border-spacing: 0; background: white; border-radius: 16px; overflow: hidden; }
+  th, td { padding: 13px 12px; text-align: center; border-bottom: 1px solid #e9e4eb; }
+  th:first-child { text-align: left; }
+  tbody th { font-weight: 500; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  svg { display: block; margin: auto; overflow: hidden; }
+  small { color: #5f5566; }
+  .check { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: #693781; color: white; font: 700 13px/1 Arial; }
+  @media (max-width: 760px) {
+    .platform { width: calc(100% - 24px); }
+    .logos { display: none; }
+    th, td { padding: 12px 6px; font-size: 14px; }
+    th:first-child { padding-left: 12px; }
+  }
+</style>

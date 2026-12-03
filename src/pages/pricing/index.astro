@@ -2,9 +2,10 @@
 import Site from '../../layouts/Site.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import PlatformComparison from '../../components/pricing/PlatformComparison.astro';
 import PricingComparison from '../../components/pricing/PricingComparison.astro';
 ---
-<Site path="/pricing/" title="Pricing and plans | BMON" description="Compare BMON’s monthly plans for websites, local SEO and customer follow-up. See what’s included and what you can try for free.">
+<Site path="/pricing/" title="Plans and Pricing | BMON" description="Compare standalone monthly prices for Smart Website, Local SEO, and AI Receptionist with review management. See what’s included and what you can try for free.">
   <link slot="styles" rel="stylesheet" href="/preview.css"/>
-  <Header/><main id="main"><PricingComparison/></main><Footer/>
+  <Header/><main id="main"><PricingComparison/><PlatformComparison/></main><Footer/>
 </Site>
