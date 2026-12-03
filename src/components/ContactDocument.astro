@@ -1,21 +1,49 @@
 ---
-import InquiryForm from './landing/InquiryForm.astro';
+import ActionLink from './ui/ActionLink.astro';
 import '../styles/contact.css';
 import Site from '../layouts/Site.astro';
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import content from '../data/loudface-contact.html?raw';
 const [opening, closing] = content.split('<!--contact-inquiry-->');
+const [beforeBookingButton, afterBookingButton] = opening.split('<!--contact-booking-button-->');
+const bookingUrl = 'https://link.bmon.ai/widget/booking/abCEzCXws4uOfmrSurol';
 const styles = ['/media/loudface-contact/1oyxfqmamlhb3.css', '/media/loudface-contact/1gshqf0vbd-k1.css', '/media/loudface-contact/3xr6yjiervafj.css', '/media/loudface-contact/1s2tukb6nastg.css', '/media/loudface-contact/1bld5rr0b0a3a.css', '/media/loudface-contact/2av4yoja-rjjl.css', '/media/loudface-contact/0zxxpefj3wt1f.css', '/preview.css'];
 ---
 <Site path={Astro.url.pathname} title="Contact Us | BMON" description="Talk with BMON about where customers find your business, how they reach you and what happens after their first inquiry.">
   <Fragment slot="styles">{styles.map(href => <link rel="stylesheet" href={href}/>)}</Fragment>
   <div class="satoshi_4acf1ab3-module__dZ9BGG__variable neuemontreal_b815e009-module__7n21Fa__variable geistmono_3dc4ce34-module__op2THq__variable">
-    <div class="font-sans antialiased overflow-x-clip"><Header/><Fragment set:html={opening}/>
+    <div class="font-sans antialiased overflow-x-clip"><Header/><Fragment set:html={beforeBookingButton}/><ActionLink href="/booking/" id="contact-booking-trigger" aria-haspopup="dialog" aria-controls="contact-booking">Book a time</ActionLink><Fragment set:html={afterBookingButton}/>
       <section class="contact-inquiry" id="send-message" aria-labelledby="message-title">
         <div><h2 id="message-title">Prefer to write?</h2><p>Send us your question and a link to your website. The BMON team will reply by email.</p></div>
-        <InquiryForm contact/>
+        <iframe src="https://link.bmon.ai/widget/form/sQQXzUjm1lcbwJXWw8Yc"
+          id="inline-sQQXzUjm1lcbwJXWw8Yc" title="BMON - Website | Contact us Form"
+          style="width:100%;height:531px;border:none;border-radius:20px"
+          data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value=""
+          data-activation-type="alwaysActivated" data-activation-value=""
+          data-deactivation-type="neverDeactivate" data-deactivation-value=""
+          data-form-name="BMON - Website | Contact us Form" data-height="531"
+          data-layout-iframe-id="inline-sQQXzUjm1lcbwJXWw8Yc" data-form-id="sQQXzUjm1lcbwJXWw8Yc"
+          data-cookie-consent="true" data-cookie-consent-provider="auto"></iframe>
+        <script is:inline defer src="https://link.bmon.ai/js/form_embed.js"></script>
       </section>
       <Fragment set:html={closing}/><Footer/></div>
   </div>
+  <dialog id="contact-booking" aria-labelledby="contact-booking-title">
+    <div class="booking-heading"><h2 id="contact-booking-title">Book a time</h2>
+      <form method="dialog"><ActionLink type="submit" variant="secondary">Close</ActionLink></form>
+    </div>
+    <iframe data-src={bookingUrl} title="Choose a time for your BMON call"></iframe>
+  </dialog>
 </Site>
+<script>
+  const trigger = document.querySelector<HTMLAnchorElement>('#contact-booking-trigger');
+  const dialog = document.querySelector<HTMLDialogElement>('#contact-booking');
+  trigger?.addEventListener('click', event => {
+    if (!dialog || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    dialog.showModal();
+    const calendar = dialog.querySelector('iframe');
+    if (calendar?.dataset.src && !calendar.hasAttribute('src')) calendar.src = calendar.dataset.src;
+  });
+</script>

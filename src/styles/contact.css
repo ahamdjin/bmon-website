@@ -38,3 +38,10 @@
 .v11.ct .art-search {background-color:#e9deef}
 .v11.ct .art-inquiry {background:linear-gradient(146deg,#f5eaf9,#dbc4e5)}
 .v11.ct .art-follow {background:repeating-linear-gradient(0deg,#e8dcec 0 23px,#faf4fc 24px 25px)}
+
+#contact-booking-trigger {align-self:flex-start;margin-block:12px}
+#contact-booking {margin:auto;width:min(760px,calc(100% - 24px));max-height:92dvh;border:0;border-radius:20px;padding:0;background:white;color:#2e1738}
+#contact-booking::backdrop {background:rgb(30 18 38 / 60%)}
+#contact-booking .booking-heading {display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:16px}
+#contact-booking h2 {font:inherit;font-size:1.35rem;font-weight:600}
+#contact-booking iframe {display:block;width:100%;height:min(680px,calc(92dvh - 80px));border:0}
