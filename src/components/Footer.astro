@@ -1,4 +1,5 @@
 ---
+import { languages, languagePath, languageTag, type Language } from '../lib/i18n/catalog';
 import Button from './ui/ActionLink.astro';
 interface Props { showAudit?: boolean }
 const { showAudit = true } = Astro.props;
@@ -39,6 +40,9 @@ const { showAudit = true } = Astro.props;
 </div>
 <div class="bmon-footer-bottom">
 <small>© 2026 BMON</small>
+<nav aria-label="Language"><ul>{(Object.keys(languages) as Language[]).map(lang =>
+  <li><a data-language-link={lang} lang={languageTag(lang)} hreflang={languageTag(lang)} aria-current={lang === 'en' ? 'page' : undefined} href={languagePath(lang,Astro.url.pathname)}>{languages[lang]}</a></li>
+)}</ul></nav>
 <nav aria-label="Legal">
 <ul>
 <li><a href="/privacy-policy/">Privacy Policy</a></li>

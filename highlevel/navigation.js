@@ -1,13 +1,35 @@
+const uiCopy = JSON.parse(document.querySelector('#bmon-ui-copy')?.textContent || '{}');
 const mast = document.querySelector('.bmon-site-header');
 const toggle = mast.querySelector('.mast-toggle, .bmon-nav-toggle');
 const menu = mast.querySelector('nav');
 const mobile = matchMedia(mast.querySelector('.mast-row') ? '(max-width: 1200px)' : '(max-width: 710px)');
 const calendar = document.querySelector('.contact-calendar-dialog');
 const industriesMenu = mast.querySelector('.mast-industries');
+const pickers = mast.querySelectorAll('.language-picker');
+for (const picker of pickers) {
+  document.addEventListener('pointerdown', event => {
+    if (!picker.contains(event.target)) picker.open = false;
+  });
+  picker.addEventListener('focusout', event => {
+    if (!picker.contains(event.relatedTarget)) picker.open = false;
+  });
+  picker.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && picker.open) {
+      event.stopPropagation();
+      picker.open = false;
+      picker.querySelector('summary').focus();
+    }
+  });
+  for (const link of picker.querySelectorAll('a')) {
+    link.search = location.search;
+    link.hash = location.hash;
+  }
+}
 function setMenu(open) {
   if (!open && industriesMenu) industriesMenu.open = false;
   toggle.setAttribute('aria-expanded', String(open));
-  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  const label = open ? 'Close menu' : 'Open menu';
+  toggle.setAttribute('aria-label', uiCopy[label] ?? label);
   menu.inert = mobile.matches && !open;
 }
 toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));

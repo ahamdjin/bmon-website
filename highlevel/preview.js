@@ -113,12 +113,12 @@ const counterObserver = new IntersectionObserver((entries) => {
 
 counters.forEach((counter) => counterObserver.observe(counter));
 
+const storyCopy = JSON.parse(document.querySelector("#bmon-ui-copy")?.textContent || "{}");
 const testimonials = document.querySelector(".carousel__slides");
 const testimonialPages = Array.from(document.querySelectorAll(".carousel__pagination"));
 const mobileCarousel = window.matchMedia("(max-width: 767px)");
 
-function selectTestimonial(index) {
-  testimonials.style.setProperty("--testimonial-current-index", String(index));
+function markTestimonial(index) {
   testimonialPages.forEach((button, number) => {
     button.classList.toggle("carousel__pagination-active", index === number);
     button.classList.toggle("carousel__pagination-inactive", index !== number);
@@ -128,9 +128,75 @@ function selectTestimonial(index) {
 }
 
 testimonialPages.forEach((button, index) => {
-  button.addEventListener("click", () => selectTestimonial(index));
+  button.addEventListener("click", () => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    testimonials.scrollTo({ left: index * testimonials.clientWidth, behavior: reducedMotion ? "instant" : "smooth" });
+  });
 });
-mobileCarousel.addEventListener("change", () => selectTestimonial(0));
+
+testimonials?.addEventListener("scroll", () => {
+  if (mobileCarousel.matches && testimonials.clientWidth) {
+    markTestimonial(Math.round(testimonials.scrollLeft / testimonials.clientWidth));
+  }
+}, { passive: true });
+
+mobileCarousel.addEventListener("change", () => {
+  testimonials?.scrollTo({ left: 0, behavior: "instant" });
+  markTestimonial(0);
+});
+
+if (testimonials && testimonialPages.length > 1) {
+  const carousel = testimonials.closest(".testimonial-carousel");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let visible = false;
+  let interacting = false;
+  let rotation;
+
+  function updateRotation() {
+    clearInterval(rotation);
+    if (!visible || interacting || document.hidden || !mobileCarousel.matches || reducedMotion.matches) return;
+    rotation = setInterval(() => {
+      const width = testimonials.clientWidth;
+      const current = Math.round(testimonials.scrollLeft / width);
+      const next = (current + 1) % testimonialPages.length;
+      testimonials.scrollTo({ left: next * width, behavior: next === 0 ? "instant" : "smooth" });
+    }, 2000);
+  }
+
+  function pauseRotation() {
+    interacting = true;
+    updateRotation();
+  }
+
+  const storyTrack = testimonials.closest(".carousel-with-arrows");
+  for (const direction of [-1, 1]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "story-step";
+    const path = direction < 0 ? "M9 2 4 7l5 5" : "M5 2l5 5-5 5";
+    button.innerHTML = `<svg aria-hidden="true" width="20" height="20" viewBox="0 0 14 14"><path d="${path}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    button.classList.add(direction < 0 ? "story-prev" : "story-next");
+    const label = direction < 0 ? "Previous success story" : "Next success story";
+    button.setAttribute("aria-label", storyCopy[label] ?? label);
+    button.addEventListener("click", () => {
+      pauseRotation();
+      const current = Math.round(testimonials.scrollLeft / testimonials.clientWidth);
+      testimonialPages[(current + direction + testimonialPages.length) % testimonialPages.length].click();
+    });
+    storyTrack.append(button);
+  }
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= 0.5;
+    if (!entry.isIntersecting) interacting = carousel.contains(document.activeElement);
+    updateRotation();
+  }, { threshold: [0, 0.5] }).observe(testimonials);
+  carousel.addEventListener("pointerdown", pauseRotation);
+  carousel.addEventListener("focusin", pauseRotation);
+  document.addEventListener("visibilitychange", updateRotation);
+  mobileCarousel.addEventListener("change", updateRotation);
+  reducedMotion.addEventListener("change", updateRotation);
+}
 
 const reviewDialog = document.createElement("dialog");
 reviewDialog.className = "preview-review";
@@ -138,6 +204,8 @@ reviewDialog.setAttribute("aria-labelledby", "preview-review-name");
 reviewDialog.innerHTML = '<button type="button" aria-label="Close testimonial">×</button><h2 id="preview-review-name"></h2><p></p><a class="preview-review-source" target="_blank" rel="noopener noreferrer">Read the testimonial on BMON</a>';
 document.body.append(reviewDialog);
 const reviewSource = reviewDialog.querySelector(".preview-review-source");
+reviewSource.textContent = storyCopy["Read the testimonial on BMON"] ?? reviewSource.textContent;
+reviewDialog.querySelector("button").setAttribute("aria-label",storyCopy["Close testimonial"] ?? "Close testimonial");
 reviewDialog.querySelector("button").addEventListener("click", () => reviewDialog.close());
 reviewDialog.addEventListener("click", (event) => {
   if (event.target === reviewDialog) reviewDialog.close();

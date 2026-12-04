@@ -68,7 +68,8 @@ const prep = [
       function loadCalendar() {
         if (!host || host.querySelector('iframe')) return;
         const frame = document.createElement('iframe');
-        frame.title = 'Choose a time for your BMON call';
+        const copy = JSON.parse(document.querySelector('#bmon-ui-copy')?.textContent || '{}');
+        frame.title = copy['Choose a time for your BMON call'] ?? 'Choose a time for your BMON call';
         frame.addEventListener('load', () => host.classList.add('loaded'), {once:true});
         frame.src = url;
         host.append(frame);

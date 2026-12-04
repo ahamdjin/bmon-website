@@ -1,15 +1,42 @@
+const resultCopy = JSON.parse(document.querySelector("#bmon-ui-copy")?.textContent || "{}");
 const track = document.querySelector("#loudface-carousel");
 const previous = document.querySelector(".v11-arrow.is-quiet");
 const next = document.querySelector(".v11-arrow:not(.is-quiet)");
 const firstSlide = track.querySelector(".v11-slide");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-function updateControls() {
-  previous.disabled = track.scrollLeft <= 1;
-  next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
+const cards = firstSlide.parentElement;
+
+// Keep real cards on both sides of the viewport without duplicating chart IDs.
+function recenterTrack() {
+  const anchor = Array.from(cards.children).find(card =>
+    card.getBoundingClientRect().right > track.getBoundingClientRect().left + 1
+  );
+  if (!anchor) return;
+  const before = anchor.getBoundingClientRect().left;
+  const batch = Math.floor(cards.children.length / 2);
+  const remaining = track.scrollWidth - track.clientWidth - track.scrollLeft;
+  if (track.scrollLeft < firstSlide.offsetWidth) {
+    cards.prepend(...Array.from(cards.children).slice(-batch));
+  } else if (remaining < firstSlide.offsetWidth) {
+    cards.append(...Array.from(cards.children).slice(0, batch));
+  } else return;
+
+  track.scrollBy({ left: anchor.getBoundingClientRect().left - before, behavior: "instant" });
 }
 
+previous.disabled = false;
+next.disabled = false;
+recenterTrack();
+let settleTimer;
+track.addEventListener("scroll", () => {
+  clearTimeout(settleTimer);
+  settleTimer = setTimeout(recenterTrack, 140);
+}, { passive: true });
+window.addEventListener("resize", recenterTrack);
+
 function move(direction) {
+  recenterTrack();
   track.scrollBy({
     left: direction * firstSlide.offsetWidth,
     behavior: reducedMotion.matches ? "instant" : "smooth"
@@ -18,9 +45,7 @@ function move(direction) {
 
 previous.addEventListener("click", () => move(-1));
 next.addEventListener("click", () => move(1));
-track.addEventListener("scroll", updateControls, { passive: true });
-window.addEventListener("resize", updateControls);
-updateControls();
+
 
 const band = track.closest(".v11-band");
 const tooltip = document.createElement("div");
@@ -56,7 +81,7 @@ function showReading(chart, series, index, bounds, announce = false) {
   marker.style.setProperty("--result-y", y + "px");
 
   valueText.textContent = value;
-  labelText.textContent = series.label;
+  labelText.textContent = resultCopy[series.label] ?? series.label;
   dateText.textContent = date;
   tooltip.hidden = false;
 
@@ -71,7 +96,7 @@ function showReading(chart, series, index, bounds, announce = false) {
 
   activeChart = chart;
   activeIndex = index;
-  if (announce) reading.textContent = value + " " + series.label + ", " + date;
+  if (announce) reading.textContent = value + " " + labelText.textContent + ", " + date;
 }
 
 function hideReading() {

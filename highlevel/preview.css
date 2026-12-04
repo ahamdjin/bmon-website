@@ -1852,3 +1852,42 @@ img[src$="features/follow-up.webp"] {
 .bmon-visibility-series .bmon-search-plot { grid-template-columns: 32px minmax(0, 1fr); }
 .bmon-visibility-series .bmon-search-days { height: clamp(160px, 19vw, 206px); }
 .bmon-visibility-series .bmon-search-days li { background: linear-gradient(0deg, #b871d9, #8135ae); }
+
+@media (max-width: 767px) {
+  .testimonial-carousel .carousel__content > .carousel__slides:not(.fade-mode) {
+    transform: none !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .testimonial-carousel .carousel__slides::-webkit-scrollbar { display: none; }
+  .testimonial-carousel .testimonial-item { scroll-snap-align: start; }
+}
+
+.story-step { display: none; }
+@media (max-width: 767px) {
+  .testimonial-carousel .carousel-with-arrows {
+    position: relative;
+    padding-inline: 30px;
+  }
+  .testimonial-carousel .story-step {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    box-shadow: none;
+    color: #2c133a;
+    cursor: pointer;
+  }
+  .story-prev { left: -10px; }
+  .story-next { right: -10px; }
+  .testimonial-carousel .story-step:hover { color: #8326a7; }
+  .testimonial-carousel .story-step:focus-visible { outline: 2px solid #72428c; outline-offset: -4px; }
+}

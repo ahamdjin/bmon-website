@@ -1,0 +1,22 @@
+---
+import {readFile} from 'node:fs/promises';
+import {pagePaths,type Language} from '../../lib/i18n/catalog';
+import {renderLanguage} from '../../lib/i18n/render';
+
+export function getStaticPaths() {
+  return ['ko','zh'].flatMap(locale => Array.from(pagePaths, path => ({
+    params:{locale, route:path.slice(1,-1) || undefined},props:{path},
+  })));
+}
+const lang = Astro.params.locale as Language;
+const {path} = Astro.props;
+if (path === '/checkout/') return Astro.redirect('/'+lang+'/pricing/',301);
+// The chart is a standalone iframe served from the generated public directory.
+Astro.locals.renderingTranslation = true;
+const source = path === '/results/'
+  ? await readFile('.bmon-public/results/index.html','utf8')
+  : await (await Astro.rewrite(path)).text();
+return new Response(await renderLanguage(source,lang,path,Astro.site!), {
+  headers:{'Content-Type':'text/html; charset=utf-8'},
+});
+---

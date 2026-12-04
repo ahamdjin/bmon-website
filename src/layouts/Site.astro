@@ -1,4 +1,5 @@
 ---
+import { languages, languageTag, languagePath, type Language } from '../lib/i18n/catalog';
 import { searchIndexing } from '../lib/site';
 import { localized, alternateBase, type Locale } from '../lib/landing';
 interface Props { noindex?: boolean; industry?:boolean; path: string; bodyClass?: string; bodyId?: string; title?: string; description?: string; lang?: Locale; base?: string; }
@@ -25,6 +26,8 @@ const organization = {
     <title>{title}</title>
     <meta name="description" content={description}>
     <link rel="canonical" href={canonical.href}>
+    {path !== '/checkout/' && (Object.keys(languages) as Language[]).map(locale => <link rel="alternate" hreflang={languageTag(locale)} href={new URL(languagePath(locale,canonical.pathname),Astro.site).href}/>)}
+    {path !== '/checkout/' && <link rel="alternate" hreflang="x-default" href={canonical.href}/>}
     <meta name="robots" content={searchIndexing && !Astro.props.noindex ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'}>
     <meta property="og:site_name" content="BMON">
     <meta property="og:type" content="website">

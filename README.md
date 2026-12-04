@@ -1,6 +1,6 @@
 # BMON Website
 
-The Astro build serves the English BMON website as static HTML. The homepage sections, navigation, footer, reviews, forms, and industry landing pages use Astro components under `src/components/`. English page content lives in `src/data/landing/`.
+The Astro build serves the English, Korean, and Simplified Chinese BMON website as static HTML. The homepage sections, navigation, footer, reviews, forms, and industry landing pages use Astro components under `src/components/`. English page content lives in `src/data/landing/`.
 
 ## Build and preview
 
@@ -14,9 +14,15 @@ npm run preview -- --host 127.0.0.1 --port 8767
 
 The production files are in `dist/`. The canonical origin defaults to `https://www.bmon.ai` and can be set at build time with `BMON_SITE_URL`. Vercel preview builds and Astro development pages opt out of indexing.
 
+## Localized pages
+
+The English Astro pages and components provide the layout for all three languages. Edit a translation in `src/content/pages/{en,ko,zh}/`. For example, `ko/pricing.mdx` contains the Korean pricing copy and `ko/_shared.mdx` contains wording used on multiple pages. Each message key matches the original English wording. Keep the key when editing a translation. When changing source wording in a template, update its keys in all three languages.
+
+Each English page MDX file registers a route. Add matching files in all three languages when adding a page. Shared plan prices, payment URLs, form IDs, images and video live in the original components. Hosted checkout and form fields are managed in HighLevel. The contact and booking aliases share their copy with `contactform.mdx` and `calendar.mdx`. The language links in the footer open the equivalent page. After building, run `node scripts/check-locales.mjs` to verify route coverage, language links and hosted destinations. Localized legacy checkout routes redirect to the corresponding pricing page.
+
 ## Domain cutover
 
-The build covers the 16 English URLs in the [live sitemap](https://www.bmon.ai/sitemap.xml), plus `/contact/`, `/booking/`, and `/trial/`. The contact and booking aliases point to the original URLs as their canonicals. Preserve the existing Korean and Chinese routes separately before a same-domain cutover.
+The build covers the 16 English URLs in the [live sitemap](https://www.bmon.ai/sitemap.xml), plus `/contact/`, `/booking/`, and `/trial/`. The contact and booking aliases point to the original URLs as their canonicals. Korean and Simplified Chinese use the same paths under `/ko/` and `/zh/`.
 
 Booking and paid checkout embed BMON’s hosted widgets. The default trial form sends a trial request to the contact integration. Set `BMON_TRIAL_URL` to a verified HTTPS signup URL at build time to enable direct trial signup.
 

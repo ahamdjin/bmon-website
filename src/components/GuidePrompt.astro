@@ -5,12 +5,13 @@ const prompt=`Summarize BMON’s guide “${title}” and list the first three s
 ---
 <details class="guide-prompt"><summary>Summarize this guide with AI</summary><p>Paste this prompt into your AI assistant.</p><textarea readonly aria-label="Guide summary prompt" rows="4">{prompt}</textarea><Button variant="secondary">Copy prompt</Button><span role="status"></span></details>
 <script>
+  const copy = JSON.parse(document.querySelector('#bmon-ui-copy')?.textContent || '{}');
   for(const box of document.querySelectorAll('.guide-prompt')){
     const field=box.querySelector('textarea')!;
     box.querySelector('button')!.addEventListener('click',async()=>{
       const status=box.querySelector('[role=status]')!;
-      try {await navigator.clipboard.writeText(field.value);status.textContent='Copied';}
-      catch {field.focus();field.select();status.textContent='Select Copy to copy the prompt.';}
+      try {await navigator.clipboard.writeText(field.value);status.textContent=copy['Copied'] ?? 'Copied';}
+      catch {field.focus();field.select();status.textContent=copy['Select Copy to copy the prompt.'] ?? 'Select Copy to copy the prompt.';}
     });
   }
 </script>

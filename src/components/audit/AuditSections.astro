@@ -28,6 +28,9 @@ const sections = import.meta.glob<string>('./pagelyt/[0-9]*.html', {eager:true, 
 </div>
 <script>
   import checks from './pagelyt/checks.json';
+  const copy = JSON.parse(document.querySelector('#bmon-ui-copy')?.textContent || '{}');
+  const t = (text:string) => copy[text] ?? text;
+  const remaining = (count:number) => t('{count} to fix').replace('{count}', String(count));
   const root = document.querySelector('.audit-sections')!;
   const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('.hc-tab'));
   const panel = root.querySelector<HTMLElement>('#hc-panel')!;
@@ -44,19 +47,19 @@ const sections = import.meta.glob<string>('./pagelyt/[0-9]*.html', {eager:true, 
       panel.setAttribute('aria-labelledby',tab.id);
       for (const key of ['--c1','--c2']) panel.style.setProperty(key,tab.style.getPropertyValue(key));
       panel.querySelector('.hc-h')!.replaceChildren(tab.firstElementChild!.cloneNode(true),name);
-      panel.querySelector('.hc-lead')!.textContent = data.lead;
+      panel.querySelector('.hc-lead')!.textContent = t(data.lead);
       panel.querySelector('.hc-list')!.replaceChildren(...data.checks.map(text => {
         const li=document.createElement('li');const tick=document.createElement('span');
-        tick.textContent='✓';tick.setAttribute('aria-hidden','true');li.append(tick,text);return li;
+        tick.textContent='✓';tick.setAttribute('aria-hidden','true');li.append(tick,t(text));return li;
       }));
       const link=panel.querySelector<HTMLAnchorElement>('.hc-more')!;
       link.href='https://pagelyt.dev/features/'+slug;
-      link.firstElementChild!.textContent='More on '+name;
-      panel.querySelector('.hc-viz')!.setAttribute('aria-label','Sample '+name+' result');
+      link.firstElementChild!.textContent=t('More on {name}').replace('{name}',name);
+      panel.querySelector('.hc-viz')!.setAttribute('aria-label',t('Sample {name} result').replace('{name}',name));
       panel.querySelector<HTMLElement>('.hc-ring')!.style.setProperty('--v',String(data.score));
       panel.querySelector('.hc-ring b')!.textContent=String(data.score);
-      panel.querySelector('.hc-stat')!.textContent=data.stat;
-      panel.querySelector('.hc-find')!.textContent=data.finding;
+      panel.querySelector('.hc-stat')!.textContent=t(data.stat);
+      panel.querySelector('.hc-find')!.textContent=t(data.finding);
     });
     tab.addEventListener('keydown',event=>{
       const next = {ArrowRight:index+1,ArrowLeft:index-1,ArrowUp:index-1,ArrowDown:index+1,Home:0,End:tabs.length-1}[event.key];
@@ -84,10 +87,10 @@ const sections = import.meta.glob<string>('./pagelyt/[0-9]*.html', {eager:true, 
       (card as HTMLElement).style.setProperty('--d',String(i-fixed));
       card.setAttribute('aria-hidden',String(i!==fixed));
     });
-    mark.previousElementSibling!.textContent=(cards.length-fixed)+' to fix';
-    mark.textContent=fixed===cards.length?'Reset':'Mark fixed';
+    mark.previousElementSibling!.textContent=remaining(cards.length-fixed);
+    mark.textContent=fixed===cards.length?t('Reset'):t('Mark fixed');
   });
-  mark.previousElementSibling!.textContent=cards.length+' to fix';
+  mark.previousElementSibling!.textContent=remaining(cards.length);
   root.querySelectorAll('button.btn').forEach(button=>button.addEventListener('click',()=>{
     document.getElementById('audit-form')?.scrollIntoView();
     document.querySelector<HTMLElement>('#audit-form bmon-audit-widget')?.focus({preventScroll:true});
