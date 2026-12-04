@@ -1,6 +1,13 @@
-.contact-inquiry{display:grid;grid-template-columns:1fr minmax(0,1.15fr);gap:clamp(32px,7vw,104px);align-items:start;width:min(1120px,calc(100% - 48px));margin:auto;padding-block:clamp(52px,8vw,112px);color:#20162d}
-.contact-inquiry h2{font-size:clamp(34px,4vw,64px);line-height:1.05;letter-spacing:-.05em;font-weight:600}
-.contact-inquiry p{max-width:38ch;margin-top:16px;color:#62596c}
+.contact-inquiry {
+  width:min(640px,calc(100% - 32px));
+  margin:0 auto;
+  padding-block:clamp(28px,4vw,48px);
+  color:#20162d;
+}
+.contact-inquiry > div {text-align:center}
+.contact-inquiry h2 {font-size:clamp(30px,3vw,42px);line-height:1.1;letter-spacing:-.045em;font-weight:600}
+.contact-inquiry p {max-width:48ch;margin:8px auto 0;color:#62596c}
+.contact-inquiry iframe {display:block;margin-top:8px}
 .contact-inquiry form{display:grid;gap:18px;padding:clamp(22px,4vw,40px);border:1px solid #ded9e3;border-radius:18px}
 .contact-inquiry form h2{font-size:24px;letter-spacing:-.03em}
 .contact-inquiry label{display:grid;gap:6px;font-size:14px;font-weight:500}
@@ -21,7 +28,7 @@
 .site-peek{display:grid;gap:5px;margin:8px;padding:14px;text-align:left;background:#f5f1f9;border-radius:8px}
 .site-peek b{font-size:11px;color:#69417f}
 .ct .v11-closing{background:radial-gradient(ellipse at 80% 100%,#774d95,transparent 62%),linear-gradient(135deg,#20132b,#432550)}
-@media(max-width:740px){.contact-inquiry{grid-template-columns:1fr}.contact-inquiry .lp-input-pair{grid-template-columns:1fr}.contact-art>div{padding:12px 8px}}
+@media(max-width:740px){.contact-inquiry .lp-input-pair{grid-template-columns:1fr}.contact-art>div{padding:12px 8px}}
 
 /* Contact uses the same orchid accent and dark plum text as the audit page. */
 .v11.ct {
