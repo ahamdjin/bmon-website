@@ -7,7 +7,8 @@ import routing from '../vercel.json' with { type: 'json' };
 const entries = (await readdir('src/content/pages/en', { recursive: true }))
   .filter(name => name.endsWith('.mdx') && name !== '_shared.mdx')
   .map(name => name === 'home.mdx' ? '/' : '/' + name.slice(0, -4) + '/');
-const redirectPaths = new Set(routing.redirects.map(({source}) => source + '/'));
+const staticRedirects = routing.redirects.filter(({ source }) => source.endsWith('/'));
+const redirectPaths = new Set(staticRedirects.map(({ source }) => source));
 const builtPages = (await readdir('dist', { recursive: true }))
   .filter(name => /(?:^|\/)index\.html$/.test(name) && !/^(ko|zh)\//.test(name))
   .map(name => '/' + name.slice(0, -'index.html'.length))
@@ -51,7 +52,7 @@ for (const path of entries) {
     }
   }
 }
-for (const { source, destination } of routing.redirects) {
+for (const { source, destination } of staticRedirects) {
   const html = await readFile(join('dist', source, 'index.html'), 'utf8');
   const nodes = elements(parse(html));
   assert.ok(nodes.some(node => attr(node, 'http-equiv') === 'refresh' && attr(node, 'content')?.endsWith(destination)), source + ' redirect');

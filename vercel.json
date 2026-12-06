@@ -6,7 +6,17 @@
       "permanent": true
     },
     {
+      "source": "/solutions/search-visibility/",
+      "destination": "/services/search-visibility/",
+      "permanent": true
+    },
+    {
       "source": "/solutions/smart-website",
+      "destination": "/services/smart-website/",
+      "permanent": true
+    },
+    {
+      "source": "/solutions/smart-website/",
       "destination": "/services/smart-website/",
       "permanent": true
     },
@@ -16,7 +26,17 @@
       "permanent": true
     },
     {
+      "source": "/solutions/ai-receptionist/",
+      "destination": "/services/ai-receptionist/",
+      "permanent": true
+    },
+    {
       "source": "/solutions/review-management",
+      "destination": "/services/review-management/",
+      "permanent": true
+    },
+    {
+      "source": "/solutions/review-management/",
       "destination": "/services/review-management/",
       "permanent": true
     },
@@ -26,7 +46,17 @@
       "permanent": true
     },
     {
+      "source": "/ko/solutions/search-visibility/",
+      "destination": "/ko/services/search-visibility/",
+      "permanent": true
+    },
+    {
       "source": "/ko/solutions/smart-website",
+      "destination": "/ko/services/smart-website/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/solutions/smart-website/",
       "destination": "/ko/services/smart-website/",
       "permanent": true
     },
@@ -36,7 +66,17 @@
       "permanent": true
     },
     {
+      "source": "/ko/solutions/ai-receptionist/",
+      "destination": "/ko/services/ai-receptionist/",
+      "permanent": true
+    },
+    {
       "source": "/ko/solutions/review-management",
+      "destination": "/ko/services/review-management/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/solutions/review-management/",
       "destination": "/ko/services/review-management/",
       "permanent": true
     },
@@ -46,7 +86,17 @@
       "permanent": true
     },
     {
+      "source": "/zh/solutions/search-visibility/",
+      "destination": "/zh/services/search-visibility/",
+      "permanent": true
+    },
+    {
       "source": "/zh/solutions/smart-website",
+      "destination": "/zh/services/smart-website/",
+      "permanent": true
+    },
+    {
+      "source": "/zh/solutions/smart-website/",
       "destination": "/zh/services/smart-website/",
       "permanent": true
     },
@@ -56,7 +106,17 @@
       "permanent": true
     },
     {
+      "source": "/zh/solutions/ai-receptionist/",
+      "destination": "/zh/services/ai-receptionist/",
+      "permanent": true
+    },
+    {
       "source": "/zh/solutions/review-management",
+      "destination": "/zh/services/review-management/",
+      "permanent": true
+    },
+    {
+      "source": "/zh/solutions/review-management/",
       "destination": "/zh/services/review-management/",
       "permanent": true
     }

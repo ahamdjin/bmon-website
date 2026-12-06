@@ -41,7 +41,7 @@ export default defineConfig({
   site: process.env.BMON_SITE_URL || 'https://www.bmon.ai',
   output: 'static',
   trailingSlash: 'always',
-  redirects: Object.fromEntries(routing.redirects.map(({ source, destination }) => [source + '/', { status: 308, destination }])),
+  redirects: Object.fromEntries(routing.redirects.filter(({ source }) => source.endsWith('/')).map(({ source, destination }) => [source, { status: 308, destination }])),
   publicDir,
   integrations: [mdx(), {
     name: 'bmon-published-assets',
