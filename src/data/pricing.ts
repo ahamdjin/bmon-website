@@ -1,7 +1,7 @@
 export const automationTool = 'BMON Automation Tool';
 export const plans = [
   {key:'website',price:'297',trialSummary:'Preview a homepage designed for your business.'},
-  {key:'visibility',price:'997',trialSummary:'See how you compare with local competitors and what to fix first.'},
+  {key:'visibility',price:'997',trialSummary:'Get a plan to grow in local search and earn more AI recommendations.'},
   {key:'agent',price:'497',trialSummary:'Call your custom agent and hear how it answers your customers’ questions.'},
 ] as const;
 export const localVisibilityFeatures = [

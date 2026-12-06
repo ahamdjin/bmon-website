@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import mdx from '@astrojs/mdx';
 import { defineConfig } from 'astro/config';
+import routing from './vercel.json' with { type: 'json' };
 
 const capturedSite = fileURLToPath(new URL('./highlevel/', import.meta.url));
 const publicDir = fileURLToPath(new URL('./.bmon-public/', import.meta.url));
@@ -40,6 +41,7 @@ export default defineConfig({
   site: process.env.BMON_SITE_URL || 'https://www.bmon.ai',
   output: 'static',
   trailingSlash: 'always',
+  redirects: Object.fromEntries(routing.redirects.map(({ source, destination }) => [source + '/', { status: 308, destination }])),
   publicDir,
   integrations: [mdx(), {
     name: 'bmon-published-assets',

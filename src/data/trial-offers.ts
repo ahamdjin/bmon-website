@@ -9,7 +9,7 @@ export const trialOffers = {
     name: 'Local SEO',
     paymentUrl: 'https://link.bmon.ai/payment-link/6b11e57b21a48a3872d2bdec',
     action: 'Start my 14-day trial',
-    detail: 'See how you compare with local competitors, get a plan for what to fix first, and try BMON’s automation tools free for 14 days.',
+    detail: 'Get a plan to grow in local search and earn more AI recommendations. Try BMON’s automation tools free for 14 days.',
   },
   agent: {
     name: 'AI Receptionist',

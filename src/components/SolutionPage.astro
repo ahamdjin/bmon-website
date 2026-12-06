@@ -8,11 +8,11 @@ import { solutions } from '../data/solutions';
 interface Props { label: string; href: string; description: string }
 const { label, href, description } = Astro.props;
 ---
-<Site path={href} title={label + ' | BMON'} {description} noindex>
+<Site path={href} title={label + ' | BMON'} {description}>
   <link slot="styles" rel="stylesheet" href="/preview.css" />
   <Header />
   <main id="main"><slot /></main>
-  <nav class="solution-nav" aria-label="Explore more solutions">
+  <nav class="solution-nav" aria-label="Explore more services">
     {solutions.filter(solution => solution.href !== href).map(({ label: name, href: url }) =>
       <Button href={url} variant="secondary" arrow>{name}</Button>
     )}

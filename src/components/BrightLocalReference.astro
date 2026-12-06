@@ -10,7 +10,7 @@ import { parse, serialize } from 'parse5';
 import { applySearchVisibilitySections, setSolutionCtaLinks, type SolutionPageCopy } from './solution-reference';
 
 const { label, copy } = Astro.props as { label: string; copy: SolutionPageCopy };
-const searchVisibility = Astro.url.pathname === '/solutions/search-visibility/';
+const searchVisibility = Astro.url.pathname === '/services/search-visibility/';
 
 const resizeScript = `<script>
   for (const toggle of document.querySelectorAll('[data-accordion-toggle]')) {
@@ -36,12 +36,16 @@ const resizeScript = `<script>
     parent.postMessage({ type: 'bmon-reference-audit' }, '*');
   });
   const content = document.querySelector('#app');
-  const reportHeight = () => parent.postMessage({
-    type: 'bmon-reference-height',
-    height: Math.ceil(content.getBoundingClientRect().height),
-  }, '*');
+  const reportHeight = () => {
+    const bounds = content.getBoundingClientRect();
+    parent.postMessage({
+      type: 'bmon-reference-height',
+      height: Math.ceil(bounds.top + Math.max(bounds.height, content.scrollHeight)),
+    }, '*');
+  };
   new ResizeObserver(reportHeight).observe(content);
   addEventListener('load', reportHeight);
+  reportHeight();
 <\/script>`;
 function previewDocument(html: string, customStyles = '') {
   const document = parse(html);
@@ -50,7 +54,7 @@ function previewDocument(html: string, customStyles = '') {
     setSolutionCtaLinks(document, copy.destination);
   }
   return serialize(document)
-    .replace('</head>', () => '<style>' + palette + customStyles + '</style></head>')
+    .replace('</head>', () => '<style>html, body { overflow-y: clip; }' + palette + customStyles + '</style></head>')
     .replace('</body>', () => resizeScript + '</body>');
 }
 
@@ -60,7 +64,7 @@ function previewDocument(html: string, customStyles = '') {
   <iframe
     title={label}
     data-solution-destination={copy.destination}
-    data-solution-copy={searchVisibility ? undefined : ''}
+    data-solution-copy
     sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
     srcdoc={previewDocument(aiVisibility)}
   ></iframe>
@@ -68,7 +72,7 @@ function previewDocument(html: string, customStyles = '') {
     title={label + ' · Features'}
     data-solution-details={searchVisibility ? '' : undefined}
     data-solution-destination={copy.destination}
-    data-solution-copy={searchVisibility ? undefined : ''}
+    data-solution-copy
     sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
     srcdoc={previewDocument(ownerSeo, ownerLayout)}
   ></iframe>

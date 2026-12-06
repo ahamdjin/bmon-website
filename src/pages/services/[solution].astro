@@ -5,7 +5,7 @@ import BrightLocalReference from '../../components/BrightLocalReference.astro';
 import type { SolutionPageCopy } from '../../components/solution-reference';
 import { solutions } from '../../data/solutions';
 
-const content = import.meta.glob<MDXInstance<SolutionPageCopy>>('../../content/pages/en/solutions/*.mdx', { eager: true });
+const content = import.meta.glob<MDXInstance<SolutionPageCopy>>('../../content/pages/en/services/*.mdx', { eager: true });
 
 export function getStaticPaths() {
   return solutions.map(({ label, href }) => ({
@@ -16,7 +16,7 @@ export function getStaticPaths() {
 
 const { label, href } = Astro.props;
 const slug = Astro.params.solution;
-const { frontmatter: copy } = content['../../content/pages/en/solutions/' + slug + '.mdx'];
+const { frontmatter: copy } = content['../../content/pages/en/services/' + slug + '.mdx'];
 ---
 
 <SolutionPage {label} {href} description={copy.description}>
