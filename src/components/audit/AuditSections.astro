@@ -9,7 +9,7 @@ const cardCopy: Record<string, [string, string]> = {
 const sections = import.meta.glob<string>('./pagelyt/[0-9]*.html', {eager:true, query:'?raw', import:'default'});
 ---
 <div class="audit-sections">
-  {Object.keys(sections).sort().map(path => path.endsWith('/13-guides.html') ? (
+  {Object.keys(sections).filter(path => !path.endsWith('/10-tools.html')).sort().map(path => path.endsWith('/13-guides.html') ? (
     <section class="sec ice" id="guides" aria-labelledby="guide-title"><div class="container">
       <div class="head-center"><h2 class="title" id="guide-title">Put your website audit to work</h2>
       <p class="lead">Pick a guide for the task you want to tackle first.</p></div>
@@ -52,9 +52,6 @@ const sections = import.meta.glob<string>('./pagelyt/[0-9]*.html', {eager:true, 
         const li=document.createElement('li');const tick=document.createElement('span');
         tick.textContent='✓';tick.setAttribute('aria-hidden','true');li.append(tick,t(text));return li;
       }));
-      const link=panel.querySelector<HTMLAnchorElement>('.hc-more')!;
-      link.href='https://pagelyt.dev/features/'+slug;
-      link.firstElementChild!.textContent=t('More on {name}').replace('{name}',name);
       panel.querySelector('.hc-viz')!.setAttribute('aria-label',t('Sample {name} result').replace('{name}',name));
       panel.querySelector<HTMLElement>('.hc-ring')!.style.setProperty('--v',String(data.score));
       panel.querySelector('.hc-ring b')!.textContent=String(data.score);
@@ -67,11 +64,6 @@ const sections = import.meta.glob<string>('./pagelyt/[0-9]*.html', {eager:true, 
       event.preventDefault();const target=tabs[(next+tabs.length)%tabs.length];target.click();target.focus();
     });
   }
-  root.querySelectorAll('.tf-chips button').forEach(button => button.addEventListener('click',()=>{
-    const filter=Array.from(button.classList).find(c=>c.startsWith('tc-'));
-    root.querySelectorAll('.tf-chips button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-    root.querySelectorAll<HTMLElement>('.tf-feat > li').forEach(li=>li.hidden=!!filter&&!li.querySelector('.'+filter));
-  }));
   root.querySelectorAll('.gcar-nav button').forEach((btn,i)=>btn.addEventListener('click',()=>{
     const track=root.querySelector('.gcar-track')!;
     track.scrollBy({left:(i?1:-1)*track.clientWidth,behavior:'smooth'});

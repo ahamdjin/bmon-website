@@ -1,0 +1,75 @@
+/* Keep the source sections and illustration order inside the isolated preview. */
+#app .section-base {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+#app .section-base .container-large {
+  box-sizing: border-box;
+  width: min(100%, 1220px);
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+  margin-inline: auto;
+}
+#app .section-base-wrap {
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+}
+#app .product-features_wrap,
+#app .product-traffict_item.is-large.is-restaurant-seo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+#app .product-bg_visual,
+#app .product-traffict_visual {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  max-width: 465px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+#app :is(.product-bg_visual, .product-traffict_visual) > img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+#app .product-traffict_item.is-large.is-restaurant-seo {
+  min-height: 0;
+  padding: clamp(1.25rem, 4.5vw, 3.75rem);
+  background: linear-gradient(135deg, #271840, #442975 62%, #50348d);
+  color: white;
+  border-radius: 26px;
+}
+#app .is-large.is-restaurant-seo .product-traffict_top-content {
+  padding: 0;
+  order: 0;
+  width: 100%;
+}
+#app .is-large.is-restaurant-seo .h3 {
+  font-size: clamp(1.75rem, 3.8vw, 3.1rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+#app .product-traffict_item.is-restaurant-seo:not(.is-large) {
+  min-height: 0;
+  background: #f1eafa;
+  color: #281d38;
+  border: 1px solid #e3d6f1;
+}
+#app .product-traffict_item.is-restaurant-seo:not(.is-large) .h4 {
+  font-size: clamp(1.3rem, 2.6vw, 2rem);
+}
+#app .product-traffict_item.is-restaurant-seo:not(.is-large) img {
+  display: block;
+  width: min(100%, 22rem);
+  margin-inline: auto;
+}
+@media (max-width: 767px) {
+  #app .product-features_wrap,
+  #app .product-traffict_item.is-large.is-restaurant-seo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #app .is-large.is-restaurant-seo .cc-right { grid-row: 1; }
+}

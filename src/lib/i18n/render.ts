@@ -40,6 +40,23 @@ export async function renderLanguage(html: string, lang: Language, path: string,
       words.value = words.value.split(',').map((word:string)=>translate(word.trim())).join(', ');
     }
     if (node.tagName === 'iframe' && attr('srcdoc')) {
+      const translateSolution = attr('data-solution-copy');
+      const destination = attr('data-solution-destination')?.value;
+      if (translateSolution || (lang !== 'en' && destination)) {
+        const inner = parse(attr('srcdoc').value);
+        if (translateSolution) visitCopy(inner, translate);
+        if (lang !== 'en' && destination) {
+          const updateDestination = (element: any) => {
+            if (element.tagName === 'a' && element.attrs.some((item: any) => item.name === 'data-bmon-audit')) {
+              const href = element.attrs.find((item: any) => item.name === 'href');
+              if (href) href.value = languagePath(lang, destination);
+            }
+            for (const child of element.childNodes ?? []) updateDestination(child);
+          };
+          updateDestination(inner);
+        }
+        attr('srcdoc').value = serialize(inner);
+      }
       attr('srcdoc').value = attr('srcdoc').value.replace('<html lang="en">','<html lang="'+languageTag(lang)+'">');
     }
     // Relative assets must resolve from the English template’s URL in every locale.

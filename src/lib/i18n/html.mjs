@@ -1,5 +1,5 @@
 // Work on server-rendered text only. Widget IDs, scripts and payment URLs are opaque.
-const textAttributes = new Set(['alt','title','aria-label','placeholder','data-story-details','data-sending','data-success','data-error']);
+const textAttributes = new Set(['alt','title','aria-label','placeholder','data-story-details','data-story-source','data-sending','data-success','data-error']);
 export function visitCopy(node, transform) {
   if (['script','style','code','pre','noscript'].includes(node.tagName)) return;
   if (node.nodeName === '#text') node.value = replace(node.value);

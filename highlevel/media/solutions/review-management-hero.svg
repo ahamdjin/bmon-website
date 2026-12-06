@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" aria-label="A review request and a new customer review" role="img">
+  <defs><linearGradient id="bmon" x1="1" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#6250f5"/><stop offset="1" stop-color="#9550ff"/></linearGradient></defs>
+  <rect width="640" height="640" fill="url(#bmon)"/>
+  <g fill="none" stroke="#30136c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="210" y="57" width="497" height="547" rx="24"/><path d="M210 130h497"/>
+  <circle cx="260" cy="94" r="12"/><circle cx="297" cy="94" r="12"/><circle cx="334" cy="94" r="12"/>
+  <path d="M362 183h189a19 19 0 0 1 19 19v37a19 19 0 0 1-19 19H385l-23 23v-98Zm29 34h126m-126 19h90"/>
+  <path d="M490 307h155v85l-20-17H490a16 16 0 0 1-16-16v-36a16 16 0 0 1 16-16Zm15 25h96m-96 18h78"/>
+  <rect x="295" y="430" width="325" height="129" rx="21"/><path d="m330 457 5 12 13 1-10 8 3 12-11-7-11 7 3-12-10-8 13-1Zm32 20h130m-176 46h251"/></g>
+  <g transform="translate(37 210)">
+  <rect x="0" y="4" width="284" height="67" rx="33.5" fill="#37206f" opacity=".19"/>
+  <rect width="284" height="67" rx="33.5" fill="#fff" stroke="#ded5f9" stroke-width="2.5"/>
+  <g transform="translate(25 19)" fill="none" stroke="#211632" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h25v18H11l-8 6V5Zm6 6h13M9 17h9"/></g>
+  <text x="69" y="43" fill="#170f24" font-family="system-ui,sans-serif" font-size="27" font-weight="650">Review request</text>
+</g>
+  <g transform="translate(69 307)">
+  <rect x="0" y="4" width="244" height="67" rx="33.5" fill="#37206f" opacity=".19"/>
+  <rect width="244" height="67" rx="33.5" fill="#fff" stroke="#ded5f9" stroke-width="2.5"/>
+  <g transform="translate(25 19)" fill="none" stroke="#211632" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 2 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1 4-9Z"/></g>
+  <text x="69" y="43" fill="#170f24" font-family="system-ui,sans-serif" font-size="27" font-weight="650">New review</text>
+</g>
+</svg>

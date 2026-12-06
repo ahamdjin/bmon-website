@@ -92,16 +92,18 @@
   ],
   "reviews": [
     {
-      "name": "Sarah Jenkins",
-      "role": "运营总监",
-      "quote": "第一个月潜在客户数量就翻了一倍。AI聊天机器人全天候处理咨询，我们只需醒来查看已预约的日程。",
-      "photo": "/media/testimonials/sarah-jenkins.jpg"
+      "name": "Sung Kim",
+      "role": "Asbestos contractor",
+      "quote": "i was able to get project leads that were fresh. i have been getting more business through their marketing.",
+      "photo": "/media/testimonials/sung-kim.svg",
+      "rating": null
     },
     {
-      "name": "Marcus Thorne",
-      "role": "CEO",
-      "quote": "评价管理系统彻底改变了我们的线上声誉。几周内我们的Google评分从3.8星提升到了4.9星。",
-      "photo": "/media/testimonials/marcus-thorne.jpg"
+      "name": "Emma MacLeod",
+      "role": "Business owner",
+      "quote": "It's been 4 months and it's the best investment i've ever made.",
+      "photo": "/media/testimonials/emma-macleod.svg",
+      "rating": null
     },
     {
       "name": "Elena Rodriguez",

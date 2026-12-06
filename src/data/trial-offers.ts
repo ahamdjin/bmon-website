@@ -2,7 +2,7 @@ export const trialOffers = {
   website: {
     name: 'Smart Website',
     paymentUrl: 'https://link.bmon.ai/payment-link/6b11e793906a8b62055dc54e',
-    action: 'Preview my website',
+    action: 'Get Free Design',
     detail: 'See a free preview of your homepage with your business name and services.',
   },
   visibility: {
@@ -14,7 +14,7 @@ export const trialOffers = {
   agent: {
     name: 'AI Receptionist',
     paymentUrl: 'https://link.bmon.ai/payment-link/6b11e7a921a48a3872d2bdfd',
-    action: 'Try my custom agent',
+    action: 'Get Free Agent',
     detail: 'Test a custom AI agent and BMON’s automation tools free for 14 days. The trial also includes a competitor review, visibility audit, and action plan.',
   },
 };

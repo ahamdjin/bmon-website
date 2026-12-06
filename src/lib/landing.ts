@@ -1,5 +1,5 @@
 export type Locale = 'en' | 'ko' | 'zh';
-export interface Review { name: string; role: string; quote: string; photo: string; }
+export interface Review { name: string; role: string; quote: string; photo: string; rating?: number | null; }
 export interface StorySection {
   title: string; lead: string[]; points: string[];
   cards: { title: string; text: string; points: string[] }[];

@@ -93,13 +93,13 @@
   "reviews": [
     {
       "name": "Marco Bianchi",
-      "role": "Owner, Trattoria Luna",
+      "role": "Restaurant owner",
       "quote": "We filled tables we didn't even know we were losing. The AI books reservations at 2 AM and we just check the book in the morning.",
       "photo": "/media/testimonials/marco-bianchi.jpg"
     },
     {
       "name": "Daniela Cruz",
-      "role": "GM, The Harbor Room",
+      "role": "Restaurant general manager",
       "quote": "Our Google rating climbed from 4.1 to 4.8 in two months. The automated review requests do all the work for us.",
       "photo": "/media/testimonials/daniela-cruz.jpg"
     },

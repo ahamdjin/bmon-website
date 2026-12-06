@@ -23,36 +23,30 @@
   --button-hover: #ffdd45;
   --button-line: #ffd000;
 }
-@media (min-width: 711px) {
-  #bmon-top .bmon-hero-copy .hero-cta-pair {
-    width: fit-content;
-    max-width: 100%;
-    gap: 12px;
-  }
-  #bmon-top .hero-cta-pair .cbutton-1It0jz_GFS {
-    min-height: 48px;
-    height: auto;
-    padding: 10px 22px;
-    border-radius: 12px;
-  }
+#bmon-top .bmon-hero-copy .hero-cta-pair {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
 }
 #bmon-top .hero-cta-pair .hero-audit-link {
-  --button-bg: #30230c;
+  --button-bg: #202020;
   --button-ink: white;
-  --button-hover: #493411;
-  --button-line: #30230c;
-  gap: .55em;
-  box-shadow: 0 3px 8px rgb(83 54 7 / 16%);
+  --button-hover: #303030;
+  --button-line: #202020;
+  min-height: 48px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  box-shadow: none;
 }
-#bmon-top :is(.hero-trial-button, .hero-audit-link) {
-  background: var(--button-bg);
+#bmon-top .hero-cta-pair .hero-audit-link,
+#bmon-top .hero-cta-pair .hero-audit-link:hover {
   color: var(--button-ink);
   border-color: var(--button-line);
+  background: var(--button-bg);
 }
-#bmon-top :is(.hero-trial-button, .hero-audit-link):hover {
+#bmon-top .hero-cta-pair .hero-audit-link:hover {
   background: var(--button-hover);
 }
-#bmon-top .hero-cta-pair :is(.main-heading-button, .button-icon-end) { color: inherit; }
 #bmon-top .bmon-hero-copy h1 {
   width: fit-content;
   max-width: 100%;

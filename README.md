@@ -54,3 +54,16 @@ Copy `src/content/industries/florist-example.mdx` to `src/content/industries/<in
 Write the body in MDX. The template supplies the BMON navigation, phone hero, audit popup, and footer. Use `<Beliefs>` for titled points, `<Features>` for four illustrated or animated tabs, and `<Closing>` for the final call to action. See `restaurant.mdx` for a full composition, including optional restaurant-specific sections. Put industry media in `highlevel/media/industries/` and reference it from `/media/industries/`.
 
 Remove `draft: true` when the page should appear in local builds and the production sitemap. Run `npm run build` and preview the URL. A published MDX file takes precedence over an older landing record at the same industry URL.
+
+## Industries menu photography
+
+The desktop menu uses illustrative stock photography under the [Pexels License](https://www.pexels.com/license/). The preview files are cropped and compressed to WebP.
+
+- [Asbestos Testing](https://www.pexels.com/photo/a-person-wearing-personal-protective-equipment-looking-through-a-microscope-8533035/) uses a laboratory testing photo.
+- [Demolition](https://www.pexels.com/photo/a-building-being-demolished-11521973/)
+- [Land Surveying](https://www.pexels.com/photo/engineering-equipment-in-close-up-shot-13279686/)
+- [Earthwork](https://www.pexels.com/photo/view-of-heavy-machinery-preparing-the-ground-for-building-17168924/)
+- [Property Management](https://www.pexels.com/photo/modern-apartment-building-exterior-31656146/)
+- [Restaurants](https://www.pexels.com/photo/cook-working-in-kitchen-at-restaurant-24357592/)
+- [Chiropractic Practices](https://www.pexels.com/photo/crop-anonymous-chiropractor-examining-spine-of-fit-lady-in-hospital-4506110/)
+- [Contractors](https://www.pexels.com/photo/a-man-and-a-woman-wearing-hard-hats-talking-at-the-construction-site-8961030/)

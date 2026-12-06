@@ -1,0 +1,24 @@
+---
+import type { MDXInstance } from 'astro';
+import SolutionPage from '../../components/SolutionPage.astro';
+import BrightLocalReference from '../../components/BrightLocalReference.astro';
+import type { SolutionPageCopy } from '../../components/solution-reference';
+import { solutions } from '../../data/solutions';
+
+const content = import.meta.glob<MDXInstance<SolutionPageCopy>>('../../content/pages/en/solutions/*.mdx', { eager: true });
+
+export function getStaticPaths() {
+  return solutions.map(({ label, href }) => ({
+    params: { solution: href.split('/')[2] },
+    props: { label, href },
+  }));
+}
+
+const { label, href } = Astro.props;
+const slug = Astro.params.solution;
+const { frontmatter: copy } = content['../../content/pages/en/solutions/' + slug + '.mdx'];
+---
+
+<SolutionPage {label} {href} description={copy.description}>
+  <BrightLocalReference {label} {copy} />
+</SolutionPage>

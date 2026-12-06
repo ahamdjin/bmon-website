@@ -50,14 +50,14 @@ export const media = '/media/industries/bmon-earthwork/';
 ]} />
 
 import restaurantClients from '../../data/landing/industries_restaurant.json';
+import { googleReviewStories } from '../../data/google-review-stories';
 
 <Reviews rows={[earthwork.reviews,restaurantClients.reviews]} rowLabels={['BMON client reviews','More BMON client reviews']} />
 
 <Ordering heading="From a local search to a set of plans" captions={['Show builders the kind of ground your crew works on.','Make your service area easy to find when a builder searches nearby.','Give builders one place to send plans and request a bid.']} photo={{src:'/media/industries/earthwork-archive.webp',alt:'Earthmoving equipment working on the Livingstone Channel excavation.'}} video={media+'features/Discovery.mp4'} poster={media+'features/Discovery.webp'} />
 
 <OwnerStories audience="BMON clients" reviews={earthwork.reviews} details={{
-  'Sarah Jenkins':{title:'Inquiries answered after hours',metric:'24/7',label:'Chat availability reported by Sarah',image:media+'owner-stories/reservation.svg',alt:'Sarah reports that lead volume doubled in the first month.'},
-  'Marcus Thorne':{title:'A stronger Google rating',metric:'3.8 → 4.9',label:'Google rating reported by Marcus',image:media+'owner-stories/reviews.svg',alt:'Two rating cards compare 3.8 stars with 4.9 stars.'},
+  ...googleReviewStories,
   'Elena Rodriguez':{title:'A website that brings in inquiries',metric:'Website',label:'A source of new leads for Elena’s team',image:media+'owner-stories/direct-order.svg',alt:'A card identifies the website as a source of inquiries.'}
 }} />
 

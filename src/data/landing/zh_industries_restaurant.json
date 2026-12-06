@@ -93,13 +93,13 @@
   "reviews": [
     {
       "name": "Marco Bianchi",
-      "role": "Trattoria Luna 老板",
+      "role": "餐厅老板",
       "quote": "我们坐满了以前都不知道在流失的桌位。AI凌晨2点还在接预订，我们早上起来看预订本就行。",
       "photo": "/media/testimonials/marco-bianchi.jpg"
     },
     {
       "name": "Daniela Cruz",
-      "role": "The Harbor Room 总经理",
+      "role": "餐厅总经理",
       "quote": "两个月内Google评分从4.1升到4.8。自动评价请求帮我们做完了所有工作。",
       "photo": "/media/testimonials/daniela-cruz.jpg"
     },

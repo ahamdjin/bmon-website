@@ -40,7 +40,7 @@ const faqPattern=/faq|자주|常见/i, portfolioPattern=/websites we've built|�
 <Header/>
 <main id="main" class:list={['lp-main', {'trade-page':industry}]}>
 {base==='industries/restaurant' ? <RestaurantStudy/> : base==='industries/earthwork' ? <EarthworkStudy/> : base==='industries/survey' && lang==='en' ? <SurveyStudy/> : base==='industries/property-management' && lang==='en' ? <PropertyStudy/> : base==='industries/demolition' && lang==='en' ? <DemolitionStudy/> : base==='industries/general-contractors' && lang==='en' ? <ContractorStudy/> : base==='industries/asbestos' && lang==='en' ? <TestingStudy/> : base==='chiropractor-marketing' && lang==='en' ? <ClinicStudy/> : conversion ? <ConversionPage {page}/> : page.legal ?
-  <article class="lp-legal"><h1>{page.title}</h1><div set:html={page.legal}/></article> :
+  <article class="lp-legal" lang={base === 'terms' ? 'en' : undefined}><h1>{page.title}</h1><div set:html={page.legal}/></article> :
   <>
     {base==='about' && lang==='en' ? <AboutOpening title={page.title}/> : industry && category ? <IndustryHero {page} {category}/> : <Hero {page} {photo} {category}/>}
     {page.sections.map((section,i)=>industry && i===0 && ['industries/asbestos','industries/demolition','industries/general-contractors','industries/restaurant'].includes(base) ? <IndustryExample {section} {base}/> : <StorySection id={industry ? section===servicesSection?'industry-services':faqPattern.test(section.title)?'industry-faq':undefined : undefined} {section} faq={faqPattern.test(section.title)} portfolio={base==='chiropractor-marketing'&&portfolioPattern.test(section.title)}/>)}

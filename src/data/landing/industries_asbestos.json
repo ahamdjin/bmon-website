@@ -92,16 +92,18 @@
   ],
   "reviews": [
     {
-      "name": "Sarah Jenkins",
-      "role": "Operations Director",
-      "quote": "Our lead volume doubled in the first month. The AI chatbot handles inquiries 24/7, and we just wake up to booked appointments.",
-      "photo": "/media/testimonials/sarah-jenkins.jpg"
+      "name": "Sung Kim",
+      "role": "Asbestos contractor",
+      "quote": "i was able to get project leads that were fresh. i have been getting more business through their marketing.",
+      "photo": "/media/testimonials/sung-kim.svg",
+      "rating": null
     },
     {
-      "name": "Marcus Thorne",
-      "role": "CEO",
-      "quote": "The review management system completely transformed our online reputation. We went from 3.8 to 4.9 stars on Google in weeks.",
-      "photo": "/media/testimonials/marcus-thorne.jpg"
+      "name": "Emma MacLeod",
+      "role": "Business owner",
+      "quote": "It's been 4 months and it's the best investment i've ever made.",
+      "photo": "/media/testimonials/emma-macleod.svg",
+      "rating": null
     },
     {
       "name": "Elena Rodriguez",

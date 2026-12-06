@@ -7,7 +7,7 @@ import {trialOffers} from '../../data/trial-offers';
 <h1 class="sr">BMON pricing plans</h1>
 <p id="plans" class="all-plans-note">Every plan includes the {automationTool}.</p>
 <div class="plans">
-{plans.map(({key,price,trialSummary},i)=>{const offer=trialOffers[key];return <article class:list={['plan',{featured:i===1}]}>
+{plans.map(({key,price,trialSummary},i)=>{const offer=trialOffers[key];return <article id={'plan-' + key} class:list={['plan',{featured:i===1}]}>
 <header>
   <h2>{offer.name}</h2>
   <p class="plan-price"><b>${price}</b> / month</p>
@@ -21,7 +21,7 @@ import {trialOffers} from '../../data/trial-offers';
   <section>
     <h3>{group}</h3>
     <ul>
-      {items.map(item => <li><i aria-hidden="true">✓</i>{item}</li>)}
+      {items.map(item => <li id={item === 'Automated review requests' ? 'review-management' : undefined}><i aria-hidden="true">✓</i>{item}</li>)}
       <li><i aria-hidden="true">✓</i>{automationTool}</li>
     </ul>
   </section>
@@ -37,7 +37,7 @@ import {trialOffers} from '../../data/trial-offers';
 @font-face{font-family:PricingFigtree;src:url('/brand/figtree-latin.woff2') format('woff2');font-weight:300 900;font-display:swap}
 .pricing-template{--accent:#663382;--line:#dfd4e2;--pale:#faf6fd;color:#191724;font:16px/1.45 PricingFigtree,Arial,sans-serif;background:white;padding:26px 20px 76px}
 .comparison>header{text-align:center;max-width:900px;margin:auto}.comparison h2{font-weight:600;letter-spacing:-.045em;line-height:1.1;text-wrap:balance;margin:20px auto 16px;font-size:clamp(36px,4.5vw,64px)}.comparison header p{font-size:20px;margin:0;line-height:1.6}
-.all-plans-note{text-align:center;margin:0 auto 20px;scroll-margin-top:6rem}.plans,.comparison{max-width:1160px;margin:36px auto 0}.plans{margin-top:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.plan{border:1px solid var(--line);border-radius:28px;padding:28px 24px;display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0;min-width:0}.plan.featured{background:var(--pale);border-color:var(--accent)}.plan header{padding:0;display:flex;flex-direction:column}.plan h2{font-size:clamp(26px,2.5vw,36px);font-weight:600;letter-spacing:-.045em;line-height:1.16;margin:0;text-wrap:balance}.plan header .plan-price{margin:auto 0 0;padding-top:14px;font-size:16px}.plan header b{font-size:clamp(32px,3.2vw,47px);letter-spacing:-.055em;line-height:1.15}
+.plan,#review-management{scroll-margin-top:6rem}.all-plans-note{text-align:center;margin:0 auto 20px;scroll-margin-top:6rem}.plans,.comparison{max-width:1160px;margin:36px auto 0}.plans{margin-top:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.plan{border:1px solid var(--line);border-radius:28px;padding:28px 24px;display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0;min-width:0}.plan.featured{background:var(--pale);border-color:var(--accent)}.plan header{padding:0;display:flex;flex-direction:column}.plan h2{font-size:clamp(26px,2.5vw,36px);font-weight:600;letter-spacing:-.045em;line-height:1.16;margin:0;text-wrap:balance}.plan header .plan-price{margin:auto 0 0;padding-top:14px;font-size:16px}.plan header b{font-size:clamp(32px,3.2vw,47px);letter-spacing:-.055em;line-height:1.15}
 html body .plan :global(a.bmon-action.bmon-action){width:100%;border-radius:999px;min-height:46px;margin:0;font-family:inherit;--button-line:var(--accent)}.plan section{margin-top:18px}.plan h3{font-weight:650;font-size:16px;margin:0 0 8px}.plan ul{list-style:none;padding:0;margin:0}.plan li{display:flex;align-items:baseline;gap:9px;margin:8px 0;font-size:15px}.plan i,.symbol{display:inline-grid;place-items:center;width:19px;height:19px;flex:none;border-radius:50%;background:#693781;color:white;font:700 13px/1 Arial}.symbol.off{background:#ebe9ee;color:#696571}.trial{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.trial p{margin:0 0 16px;flex:1}.plan section{border-top:1px solid var(--line);padding-top:18px}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .comparison{margin-top:100px}.comparison h2{font-size:clamp(32px,4vw,50px)}.scroll{position:relative;overflow-x:auto;margin-top:36px}.comparison table{border-collapse:collapse;width:100%;min-width:620px}.comparison th,.comparison td{padding:13px 12px;border-bottom:1px solid #e9e4eb;text-align:center}.comparison th:first-child{text-align:left}.comparison tbody th{font-weight:500}.comparison [scope=rowgroup]{background:var(--pale);font-weight:700}.comparison thead th{width:19%;line-height:1.2}.comparison thead th:first-child{width:43%}
 .comparison{box-sizing:border-box;margin-top:56px;border-radius:clamp(26px,4vw,48px);background:#f8f5f8;padding:clamp(24px,4vw,54px)}.comparison table{background:white}.scroll{border-radius:16px}

@@ -1,4 +1,6 @@
 ---
+import { googleBusinessUrl } from '../data/business-links';
+import { solutions } from '../data/solutions';
 import { languages, languagePath, languageTag, type Language } from '../lib/i18n/catalog';
 import Button from './ui/ActionLink.astro';
 interface Props { showAudit?: boolean }
@@ -17,6 +19,10 @@ const { showAudit = true } = Astro.props;
 <div class="bmon-footer-details">
 <div class="bmon-footer-inner">
 <div class="bmon-footer-columns">
+<nav aria-labelledby="bmon-footer-solutions">
+<h2 id="bmon-footer-solutions">Services</h2>
+<ul>{solutions.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}</ul>
+</nav>
 <nav aria-labelledby="bmon-footer-explore">
 <h2 id="bmon-footer-explore">Explore</h2>
 <ul>
@@ -35,6 +41,7 @@ const { showAudit = true } = Astro.props;
 <li><a href="mailto:support@bmon.ai">support@bmon.ai</a></li>
 <li><a href="tel:+12138716004">+1 (213) 871-6004</a></li>
 <li><a href="/booking/">Book a walkthrough</a></li>
+<li><a href={googleBusinessUrl} target="_blank" rel="noopener noreferrer">2829 N San Fernando Rd, Ste 210-170<br />Los Angeles, California</a></li>
 </ul>
 </nav>
 </div>

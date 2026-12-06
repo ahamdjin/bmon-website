@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="211" viewBox="0 0 520 211" role="img" aria-label="A completed job leads to a review request and customer feedback">
+  <defs>
+    <linearGradient id="field" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7e2"/><stop offset="1" stop-color="#ead9ff"/></linearGradient>
+  </defs>
+  <g font-family="system-ui, sans-serif" font-variant-numeric="tabular-nums">
+    <rect x="0" y="0" width="520" height="211" rx="20" fill="url(#field)"/>
+    <g fill="none" stroke="#fff" stroke-opacity=".35"><circle cx="0" cy="211" r="70"/><circle cx="0" cy="211" r="97"/><circle cx="520" cy="0" r="79"/></g>
+    <rect x="16" y="35" width="145" height="141" rx="18" fill="#fff"/>
+    <rect x="62" y="53" width="53" height="53" rx="14" fill="#eee6ff"/>
+    <g transform="translate(75 66) scale(1.12)"><path d="m3 12 6 6L21 6" fill="none" stroke="#6842cf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="88.5" y="143" font-size="22" font-weight="680" fill="#291b42" text-anchor="middle">Job done</text>
+    <path d="M165 107h16m-6-6 6 6-6 6" fill="none" stroke="#7958c5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="187" y="35" width="145" height="141" rx="18" fill="#fff"/>
+    <rect x="233" y="53" width="53" height="53" rx="14" fill="#eee6ff"/>
+    <g transform="translate(246 66) scale(1.12)"><path d="M3 4h18v12H9l-6 4zm4 5h10m-10 3h7" fill="none" stroke="#6842cf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="259.5" y="143" font-size="19" font-weight="680" fill="#291b42" text-anchor="middle">Ask for review</text>
+    <path d="M336 107h16m-6-6 6 6-6 6" fill="none" stroke="#7958c5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="358" y="35" width="145" height="141" rx="18" fill="#fff"/>
+    <rect x="404" y="53" width="53" height="53" rx="14" fill="#eee6ff"/>
+    <g transform="translate(417 66) scale(1.12)"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="none" stroke="#6842cf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="430.5" y="143" font-size="22" font-weight="680" fill="#291b42" text-anchor="middle">New review</text>
+  </g>
+</svg>

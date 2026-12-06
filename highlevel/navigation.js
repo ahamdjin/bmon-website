@@ -4,7 +4,7 @@ const toggle = mast.querySelector('.mast-toggle, .bmon-nav-toggle');
 const menu = mast.querySelector('nav');
 const mobile = matchMedia(mast.querySelector('.mast-row') ? '(max-width: 1200px)' : '(max-width: 710px)');
 const calendar = document.querySelector('.contact-calendar-dialog');
-const industriesMenu = mast.querySelector('.mast-industries');
+const dropdowns = mast.querySelectorAll('.mast-dropdown');
 const pickers = mast.querySelectorAll('.language-picker');
 for (const picker of pickers) {
   document.addEventListener('pointerdown', event => {
@@ -26,7 +26,7 @@ for (const picker of pickers) {
   }
 }
 function setMenu(open) {
-  if (!open && industriesMenu) industriesMenu.open = false;
+  if (!open) dropdowns.forEach(dropdown => { dropdown.open = false; });
   toggle.setAttribute('aria-expanded', String(open));
   const label = open ? 'Close menu' : 'Open menu';
   toggle.setAttribute('aria-label', uiCopy[label] ?? label);
@@ -37,45 +37,64 @@ mobile.addEventListener('change', () => setMenu(false));
 menu.addEventListener('click', event => { if(event.target.closest('a')) setMenu(false); });
 mast.addEventListener('focusout', event => { if(event.relatedTarget && !mast.contains(event.relatedTarget)) setMenu(false); });
 document.addEventListener('keydown', event => {
-  if(event.key === 'Escape' && industriesMenu?.open) {
-    industriesMenu.open = false;
-    industriesMenu.querySelector('summary').focus();
+  const openDropdown = mast.querySelector('.mast-dropdown[open]');
+  if(event.key === 'Escape' && openDropdown) {
+    openDropdown.open = false;
+    openDropdown.querySelector('summary').focus();
     return;
   }
   if(event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
 });
-document.addEventListener('pointerdown', event=>{
-  if(industriesMenu?.open && !industriesMenu.contains(event.target)) industriesMenu.open=false;
-});
-if (industriesMenu) {
-  const summary = industriesMenu.querySelector('summary');
+for (const dropdown of dropdowns) {
+  document.addEventListener('pointerdown', event => {
+    if (!dropdown.contains(event.target)) dropdown.open = false;
+  });
+  const summary = dropdown.querySelector('summary');
+  const previews = dropdown.querySelectorAll('[data-mast-previews] img');
+  if (previews.length) {
+    const showPreview = index => {
+      previews.forEach((image, imageIndex) => { image.hidden = imageIndex !== index; });
+    };
+    const links = dropdown.querySelectorAll('.mast-industry-links a');
+    links.forEach((link, index) => {
+      link.addEventListener('pointerenter', event => {
+        if (!mobile.matches && event.pointerType === 'mouse') showPreview(index);
+      });
+      link.addEventListener('focus', () => {
+        if (!mobile.matches) showPreview(index);
+      });
+    });
+    dropdown.addEventListener('toggle', () => {
+      if (!dropdown.open) showPreview(0);
+    });
+  }
   let closeTimer;
   let openedByHover = false;
-  industriesMenu.addEventListener('pointerenter', event => {
+  dropdown.addEventListener('pointerenter', event => {
     if (mobile.matches || event.pointerType !== 'mouse') return;
     clearTimeout(closeTimer);
-    if (!industriesMenu.open) {
-      industriesMenu.open = true;
+    if (!dropdown.open) {
+      dropdown.open = true;
       openedByHover = true;
     }
   });
-  industriesMenu.addEventListener('pointerleave', event => {
+  dropdown.addEventListener('pointerleave', event => {
     if (mobile.matches || event.pointerType !== 'mouse') return;
     closeTimer = setTimeout(() => {
-      if (!industriesMenu.querySelector('.mast-panel :focus')) industriesMenu.open = false;
+      if (!dropdown.querySelector('.mast-panel :focus')) dropdown.open = false;
     }, 180);
   });
   summary.addEventListener('click', event => {
-    if (!mobile.matches && event.detail && openedByHover && industriesMenu.open) event.preventDefault();
+    if (!mobile.matches && event.detail && openedByHover && dropdown.open) event.preventDefault();
     openedByHover = false;
   });
-  industriesMenu.addEventListener('toggle', () => {
-    if (!industriesMenu.open) openedByHover = false;
+  dropdown.addEventListener('toggle', () => {
+    if (!dropdown.open) openedByHover = false;
+  });
+  dropdown.addEventListener('focusout', event => {
+    if (event.relatedTarget && !dropdown.contains(event.relatedTarget)) dropdown.open = false;
   });
 }
-industriesMenu?.addEventListener('focusout', event=>{
-  if(event.relatedTarget && !industriesMenu.contains(event.relatedTarget)) industriesMenu.open=false;
-});
 setMenu(false);
 const hero = document.querySelector('.bmon-hero-intro');
 if(hero) {

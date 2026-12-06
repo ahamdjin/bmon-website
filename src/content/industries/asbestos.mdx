@@ -260,14 +260,14 @@ export const auditLabels = {
 ]} />
 
 import restaurantClients from '../../data/landing/industries_restaurant.json';
+import { googleReviewStories } from '../../data/google-review-stories';
 
 <Reviews rows={[clients.reviews,restaurantClients.reviews]} rowLabels={['BMON client reviews','More BMON client reviews']} />
 
 <Ordering heading={"From a local search to a callback"} captions={["Distinguish inspections, testing and abatement inquiries so callers know which team to ask for.", "Show up when a property owner searches for an asbestos inspection nearby.", "Give visitors a direct way to send an inspection request."]} photo={{"src": "/media/industries/asbestos.webp", "alt": "Inspection services project illustration"}} video="/media/industries/bmon-asbestos/features/Discovery.mp4" poster="/media/industries/bmon-asbestos/features/Discovery.webp" />
 
 <OwnerStories audience="BMON clients" reviews={clients.reviews} details={{
-  'Sarah Jenkins':{title:'Inquiries answered after hours',metric:'24/7',label:'Chat availability reported by Sarah',image:'/media/industries/bmon-earthwork/owner-stories/reservation.svg',alt:'Sarah reports that lead volume doubled in the first month.'},
-  'Marcus Thorne':{title:'A stronger Google rating',metric:'3.8 → 4.9',label:'Google rating reported by Marcus',image:'/media/industries/bmon-earthwork/owner-stories/reviews.svg',alt:'Two rating cards compare 3.8 stars with 4.9 stars.'},
+  ...googleReviewStories,
   'Elena Rodriguez':{title:'A website that brings in inquiries',metric:'Website',label:'A source of new leads for Elena’s team',image:'/media/industries/bmon-earthwork/owner-stories/direct-order.svg',alt:'A card identifies the website as a source of inquiries.'}
 }} />
 

@@ -1,0 +1,25 @@
+---
+import Site from '../layouts/Site.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Button from './ui/ActionLink.astro';
+import { solutions } from '../data/solutions';
+
+interface Props { label: string; href: string; description: string }
+const { label, href, description } = Astro.props;
+---
+<Site path={href} title={label + ' | BMON'} {description} noindex>
+  <link slot="styles" rel="stylesheet" href="/preview.css" />
+  <Header />
+  <main id="main"><slot /></main>
+  <nav class="solution-nav" aria-label="Explore more solutions">
+    {solutions.filter(solution => solution.href !== href).map(({ label: name, href: url }) =>
+      <Button href={url} variant="secondary" arrow>{name}</Button>
+    )}
+  </nav>
+  <Footer />
+</Site>
+
+<style>
+  .solution-nav { box-sizing: border-box; max-width: 1168px; margin: 0 auto 48px; padding: 16px 24px; border-block: 1px solid #e8e1eb; display: flex; flex-wrap: wrap; gap: 10px 14px; }
+</style>

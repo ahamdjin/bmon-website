@@ -2,7 +2,7 @@
 // Illustrative daily sales in dollars, earliest day first.
 const sales = [320,390,350,440,410,485,460,545,510,495,590,560,620,575,680,650,605,715,740,680,765,820,770,850,805,900,855,935,895,970];
 const total = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0}).format(sales.reduce((sum, day) => sum + day, 0));
-const {identity='Trattoria Luna', period='Sales overview · Last 30 days', label='Direct sales', dailyInquiries, value=dailyInquiries?.reduce((sum:number,day:number)=>sum+day,0) ?? total, stats=[['First-time guests','186'],['Returning guests','124']], alt='Example restaurant sales dashboard', chartAlt='Daily direct sales trend upward over 30 days, with dips along the way.'} = Astro.props;
+const {identity='Example restaurant', period='Sales overview · Last 30 days', label='Direct sales', dailyInquiries, value=dailyInquiries?.reduce((sum:number,day:number)=>sum+day,0) ?? total, stats=[['First-time guests','186'],['Returning guests','124']], alt='Example restaurant sales dashboard', chartAlt='Daily direct sales trend upward over 30 days, with dips along the way.'} = Astro.props;
 const days:number[] = dailyInquiries ?? sales;
 const unitsPerPixel = dailyInquiries ? Math.max(1,...days)/100 : 10;
 ---

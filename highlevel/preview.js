@@ -204,7 +204,7 @@ reviewDialog.setAttribute("aria-labelledby", "preview-review-name");
 reviewDialog.innerHTML = '<button type="button" aria-label="Close testimonial">×</button><h2 id="preview-review-name"></h2><p></p><a class="preview-review-source" target="_blank" rel="noopener noreferrer">Read the testimonial on BMON</a>';
 document.body.append(reviewDialog);
 const reviewSource = reviewDialog.querySelector(".preview-review-source");
-reviewSource.textContent = storyCopy["Read the testimonial on BMON"] ?? reviewSource.textContent;
+const defaultReviewSource = storyCopy["Read the testimonial on BMON"] ?? reviewSource.textContent;
 reviewDialog.querySelector("button").setAttribute("aria-label",storyCopy["Close testimonial"] ?? "Close testimonial");
 reviewDialog.querySelector("button").addEventListener("click", () => reviewDialog.close());
 reviewDialog.addEventListener("click", (event) => {
@@ -217,6 +217,7 @@ for (const button of document.querySelectorAll(".read-more-button")) {
     reviewDialog.querySelector("h2").textContent = card.querySelector(".profile-name").textContent.trim();
     reviewDialog.querySelector("p").textContent = button.dataset.storyDetails;
     reviewSource.href = button.dataset.storyUrl;
+    reviewSource.textContent = button.dataset.storySource || defaultReviewSource;
     reviewDialog.showModal();
   });
 }

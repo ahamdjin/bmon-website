@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="253" viewBox="0 0 450 253" role="img" aria-label="Example AI visibility score of 72 out of 100 with an upward trend over three months">
+  <defs>
+    <linearGradient id="field" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9dfff"/><stop offset="1" stop-color="#d8c6ff"/></linearGradient>
+  </defs>
+  <g font-family="system-ui, sans-serif" font-variant-numeric="tabular-nums">
+    <rect x="0" y="0" width="450" height="253" rx="20" fill="url(#field)"/>
+    <g fill="none" stroke="#fff" stroke-opacity=".35"><circle cx="0" cy="253" r="70"/><circle cx="0" cy="253" r="97"/><circle cx="450" cy="0" r="79"/></g>
+    <rect x="16" y="16" width="418" height="221" rx="16" fill="#fff"/>
+    <text x="34" y="52" font-size="25" font-weight="720" fill="#291b42" text-anchor="start">AI visibility</text>
+    <text x="415" y="49" font-size="17" font-weight="540" fill="#55456e" text-anchor="end">Example data</text>
+    <text x="34" y="138" font-size="65" font-weight="760" fill="#6842cf" text-anchor="start">72</text>
+    <text x="119" y="135" font-size="21" font-weight="600" fill="#55456e" text-anchor="start">/ 100</text>
+    <text x="34" y="180" font-size="19" font-weight="600" fill="#291b42" text-anchor="start">How often AI</text>
+    <text x="34" y="205" font-size="19" font-weight="600" fill="#291b42" text-anchor="start">mentions you</text>
+    <path d="M223 191h188m-188-43h188m-188-43h188" fill="none" stroke="#e5daef" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M223 178 271 157 319 164 363 139 411 110V191H223Z" fill="#efe7ff"/>
+    <path d="m223 178 48-21 48 7 44-25 48-29" fill="none" stroke="#6842cf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="411" cy="110" r="6" fill="#6842cf" stroke="#fff" stroke-width="2"/>
+    <text x="223" y="218" font-size="17" font-weight="540" fill="#55456e" text-anchor="start">Apr</text>
+    <text x="411" y="218" font-size="17" font-weight="540" fill="#55456e" text-anchor="end">Jun</text>
+  </g>
+</svg>

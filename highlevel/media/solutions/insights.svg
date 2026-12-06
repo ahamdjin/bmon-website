@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="253" viewBox="0 0 450 253" role="img" aria-label="Example audit recommendation: update your services in Google Business Profile">
+  <defs>
+    <linearGradient id="field" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9dfff"/><stop offset="1" stop-color="#d8c6ff"/></linearGradient>
+  </defs>
+  <g font-family="system-ui, sans-serif" font-variant-numeric="tabular-nums">
+    <rect x="0" y="0" width="450" height="253" rx="20" fill="url(#field)"/>
+    <g fill="none" stroke="#fff" stroke-opacity=".35"><circle cx="0" cy="253" r="70"/><circle cx="0" cy="253" r="97"/><circle cx="450" cy="0" r="79"/></g>
+    <rect x="16" y="16" width="418" height="221" rx="16" fill="#fff"/>
+    <rect x="37" y="37" width="46" height="46" rx="13" fill="#eee6ff"/>
+    <g transform="translate(48 48) scale(1)"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Zm-5 0a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z" fill="none" stroke="#6842cf" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="98" y="68" font-size="20" font-weight="650" fill="#55456e" text-anchor="start">Example audit finding</text>
+    <text x="37" y="127" font-size="28" font-weight="730" fill="#291b42" text-anchor="start">Update your service list</text>
+    <text x="37" y="163" font-size="21" font-weight="560" fill="#55456e" text-anchor="start">Google Business Profile</text>
+    <rect x="37" y="184" width="182" height="32" rx="16" fill="#ffdb54"/>
+    <text x="128" y="206" font-size="16" font-weight="700" fill="#291b42" text-anchor="middle">Suggested first fix</text>
+  </g>
+</svg>

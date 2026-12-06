@@ -1,0 +1,23 @@
+---
+interface Props {
+  label: string;
+  title: string;
+  links: { label: string; href: string }[];
+  class?: string;
+}
+const { label, title, links, class: dropdownClass } = Astro.props;
+---
+<details class:list={['mast-dropdown', dropdownClass]} name="mast-sections">
+  <summary>{label} <i aria-hidden="true"></i></summary>
+  <div class="mast-panel">
+    <div class="mast-directory">
+      <p class="mast-panel-title">{title}</p>
+      <div class="mast-industry-links">
+        {links.map(({ label, href }) =>
+          <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
+        )}
+      </div>
+    </div>
+    <slot name="feature" />
+  </div>
+</details>

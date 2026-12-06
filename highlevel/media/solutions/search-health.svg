@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 460" role="img" aria-label="Illustrative search health score">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#8958ed"/><stop offset="1" stop-color="#302073"/></linearGradient>
+  </defs>
+  <rect width="460" height="460" rx="24" fill="url(#bg)"/>
+  <path d="M96 432q-24 0-24-24V68q0-24 24-24h268q24 0 24 24v340q0 24-24 24Z" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".24"/>
+  <path d="M169 217a73 73 0 1 1 122 0" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="12" stroke-linecap="round"/>
+  <path d="M169 217a73 73 0 1 1 129-14" fill="none" stroke="#e0ceff" stroke-width="12" stroke-linecap="round"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#fff">
+    <text x="230" y="187" font-size="46" font-weight="750">94</text>
+    <text x="230" y="214" font-size="13" fill="#e6dbff">/ 100</text>
+    <text x="230" y="259" font-size="20" fill="#e6dbff">Overall SEO health</text>
+    <text x="230" y="290" font-size="22" font-weight="650">Example audit</text>
+  </g>
+  <g fill="none" stroke="#d6bfff" stroke-width="5" stroke-dasharray="51 17">
+    <circle cx="118" cy="324" r="12"/><circle cx="118" cy="363" r="12"/><circle cx="118" cy="402" r="12"/>
+  </g>
+  <g fill="#f0e8ff" font-family="system-ui,sans-serif" font-size="13">
+    <text x="146" y="328">Search presence</text><text x="146" y="367">Website experience</text><text x="146" y="406">Local listings</text>
+    <text x="350" y="328" text-anchor="end">38/40</text><text x="350" y="367" text-anchor="end">38/40</text><text x="350" y="406" text-anchor="end">18/20</text>
+  </g>
+</svg>

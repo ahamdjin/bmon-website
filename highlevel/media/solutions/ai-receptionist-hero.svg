@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" aria-label="An answered call becomes an appointment" role="img">
+  <defs><linearGradient id="bmon" x1="1" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#6250f5"/><stop offset="1" stop-color="#9550ff"/></linearGradient></defs>
+  <rect width="640" height="640" fill="url(#bmon)"/>
+  <g fill="none" stroke="#30136c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="385" y="126" width="283" height="350" rx="24" opacity=".7"/>
+  <path d="M386 186h282m-221-80v42m146-42v42"/><rect x="252" y="51" width="281" height="560" rx="42" fill="#7750ff"/>
+  <path d="M346 83h93m-187 44h281m-245 173h18l14-36 17 78 21-111 21 100 15-48 15 29 16-20h71"/>
+  <rect x="322" y="398" width="144" height="116" rx="15"/>
+  <path d="M323 432h142m-108-44v23m75-23v23m-62 57 16 15 30-32"/></g>
+  <g transform="translate(36 211)">
+  <rect x="0" y="4" width="275" height="67" rx="33.5" fill="#37206f" opacity=".19"/>
+  <rect width="275" height="67" rx="33.5" fill="#fff" stroke="#ded5f9" stroke-width="2.5"/>
+  <g transform="translate(25 19)" fill="none" stroke="#211632" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3 2 9c2 9 9 16 18 19l7-4-5-6-5 3c-4-2-6-4-8-8l3-5-6-5Z"/></g>
+  <text x="69" y="43" fill="#170f24" font-family="system-ui,sans-serif" font-size="27" font-weight="650">Call answered</text>
+</g>
+  <g transform="translate(65 306)">
+  <rect x="0" y="4" width="365" height="67" rx="33.5" fill="#37206f" opacity=".19"/>
+  <rect width="365" height="67" rx="33.5" fill="#fff" stroke="#ded5f9" stroke-width="2.5"/>
+  <g transform="translate(25 19)" fill="none" stroke="#211632" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="26" height="22" rx="3"/><path d="M2 12h26M8 2v8m14-8v8M9 20l4 4 8-8"/></g>
+  <text x="69" y="43" fill="#170f24" font-family="system-ui,sans-serif" font-size="27" font-weight="650">Appointment booked</text>
+</g>
+</svg>

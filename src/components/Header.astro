@@ -1,13 +1,21 @@
 ---
+import { solutions } from '../data/solutions';
+import HeaderDropdown from './HeaderDropdown.astro';
+import SolutionsMenuArt from './SolutionsMenuArt.astro';
 import LanguagePicker from './LanguagePicker.astro';
 import Button from './ui/ActionLink.astro';
 import AuditDialog from './AuditDialog.astro';
 import { bookingWidget, industries } from '../lib/landing';
 interface Props { promoteAudit?: boolean }
 const { promoteAudit = false } = Astro.props;
-const primaryHref = promoteAudit ? '/audit/' : '/pricing/#plans';
-const primaryLabel = promoteAudit ? 'Free Audit' : 'Start free trial';
 const home = Astro.url.pathname === '/';
+const primaryHref = promoteAudit ? '/audit/' : '/pricing/#plans';
+const industryLinks = industries.map(([path, label]) => ({
+  label,
+  href: '/' + path + '/',
+  preview: '/media/industries/menu/' + path.split('/').at(-1) + '.webp',
+}));
+const primaryLabel = promoteAudit ? 'Free Audit' : 'Start free trial';
 ---
 <a class="bmon-skip-link" href={home ? '#preview-container' : Astro.url.pathname.startsWith('/contact') ? '#main-content' : '#main'}>Skip to main content</a>
 <header class:list={['bmon-site-header', {'is-over-dark':home}]}>
@@ -18,15 +26,21 @@ const home = Astro.url.pathname === '/';
   <button aria-controls="bmon-primary-nav" aria-expanded="false" aria-label="Open menu" class="mast-toggle" type="button"><span aria-hidden="true"></span></button>
   <nav aria-label="Primary" class="mast-menu" id="bmon-primary-nav">
     <div class="mast-pages">
-      <a href="/#section-KV9l4A2SzkI">Features</a>
-      <details class="mast-industries">
-        <summary>Industries <i aria-hidden="true"></i></summary>
-        <div class="mast-panel">
-          <div class="mast-directory"><p class="mast-panel-title">Explore industries</p>
-          <div class="mast-industry-links">{industries.map(([path,label])=><a href={'/'+path+'/'} aria-current={Astro.url.pathname === '/'+path+'/' ? 'page' : undefined}>{label}</a>)}</div></div>
-          <a class="mast-guide" href="/guides/earthwork-check-local-search/"><img src="/media/industries/earthwork.webp" alt="" loading="lazy"/><span>Can local builders find your crew?</span></a>
+      <HeaderDropdown
+        class="mast-solutions"
+        label="Services"
+        title="Explore services"
+        links={solutions}
+      >
+        <SolutionsMenuArt slot="feature" />
+      </HeaderDropdown>
+      <HeaderDropdown label="Industries" title="Explore industries" links={industryLinks}>
+        <div class="mast-industry-preview" data-mast-previews slot="feature" aria-hidden="true">
+          {industryLinks.map(({ preview }, index) =>
+            <img src={preview} alt="" width="600" height="410" loading="lazy" decoding="async" hidden={index !== 0} />
+          )}
         </div>
-      </details>
+      </HeaderDropdown>
       <a href="/#loudface-results">Results</a>
       <a href="/pricing/">Pricing</a>
       <a href="/guides/" aria-current={Astro.url.pathname === '/guides/' ? 'page' : undefined}>Blog</a>
@@ -35,7 +49,7 @@ const home = Astro.url.pathname === '/';
     </div>
     <div class="mast-actions">
       <LanguagePicker />
-      {!promoteAudit && <Button class="mast-audit" variant="primary" href="/audit/">Free website audit</Button>}
+      {!promoteAudit && <Button class="mast-audit" variant="primary" href="/audit/">Free Audit</Button>}
       <Button class="mast-booking" variant="secondary" href="/booking/">Book a walkthrough</Button>
       <Button class="mast-trial" variant="accent" href={primaryHref}>{primaryLabel}</Button>
     </div>

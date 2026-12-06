@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="253" viewBox="0 0 450 253" role="img" aria-label="Example AI visibility comparison: your business scores 72, nearby competitor A scores 68, and nearby competitor B scores 51">
+  <defs>
+    <linearGradient id="field" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9dfff"/><stop offset="1" stop-color="#d8c6ff"/></linearGradient>
+  </defs>
+  <g font-family="system-ui, sans-serif" font-variant-numeric="tabular-nums">
+    <rect x="0" y="0" width="450" height="253" rx="20" fill="url(#field)"/>
+    <g fill="none" stroke="#fff" stroke-opacity=".35"><circle cx="0" cy="253" r="70"/><circle cx="0" cy="253" r="97"/><circle cx="450" cy="0" r="79"/></g>
+    <rect x="16" y="16" width="418" height="221" rx="16" fill="#fff"/>
+    <text x="33" y="48" font-size="24" font-weight="720" fill="#291b42" text-anchor="start">AI visibility by business</text>
+    <text x="33" y="73" font-size="17" font-weight="540" fill="#55456e" text-anchor="start">Example scores out of 100</text>
+    <text x="33" y="106" font-size="20" font-weight="650" fill="#291b42" text-anchor="start">Your business</text>
+    <text x="416" y="106" font-size="20" font-weight="700" fill="#291b42" text-anchor="end">72</text>
+    <rect x="33" y="114" width="383" height="10" rx="5" fill="#eee6f8"/>
+    <rect x="33" y="114" width="275.76" height="10" rx="5" fill="#6842cf"/>
+    <text x="33" y="154" font-size="20" font-weight="650" fill="#291b42" text-anchor="start">Nearby competitor A</text>
+    <text x="416" y="154" font-size="20" font-weight="700" fill="#291b42" text-anchor="end">68</text>
+    <rect x="33" y="162" width="383" height="10" rx="5" fill="#eee6f8"/>
+    <rect x="33" y="162" width="260.44" height="10" rx="5" fill="#a58adf"/>
+    <text x="33" y="202" font-size="20" font-weight="650" fill="#291b42" text-anchor="start">Nearby competitor B</text>
+    <text x="416" y="202" font-size="20" font-weight="700" fill="#291b42" text-anchor="end">51</text>
+    <rect x="33" y="210" width="383" height="10" rx="5" fill="#eee6f8"/>
+    <rect x="33" y="210" width="195.33" height="10" rx="5" fill="#a58adf"/>
+  </g>
+</svg>
