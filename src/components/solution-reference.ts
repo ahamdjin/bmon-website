@@ -65,7 +65,7 @@ export function setSolutionCtaLinks(document: Tree.Document, destination: string
     }
     if (!source) continue;
     for (const attribute of node.attrs) {
-      if (['href', 'src'].includes(attribute.name) && attribute.value.startsWith('/')) {
+      if (['href', 'src'].includes(attribute.name) && attribute.value.startsWith('/') && !attribute.value.startsWith('/service-styles/')) {
         attribute.value = new URL(attribute.value, source).href;
       }
     }

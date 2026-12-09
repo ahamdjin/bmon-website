@@ -9,6 +9,7 @@ const capturedSite = fileURLToPath(new URL('./highlevel/', import.meta.url));
 const publicDir = fileURLToPath(new URL('./.bmon-public/', import.meta.url));
 const assets = [
   'brand',
+  'service-styles',
   'media/contact-los-angeles.webp',
   'media/contact',
   'media/features',
