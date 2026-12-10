@@ -10,7 +10,7 @@ import {trialOffers} from '../../data/trial-offers';
 {plans.map(({key,price,trialSummary},i)=>{const offer=trialOffers[key];return <article id={'plan-' + key} class:list={['plan',{featured:i===1}]}>
 <header>
   <h2>{offer.name}</h2>
-  <p class="plan-price"><b>${price}</b> / month</p>
+  <p class="plan-price">{key === "visibility" && <span>From </span>}<b>${price}</b> / month</p>
 </header>
 <div class="trial">
   <h3>Your first 14 days</h3>

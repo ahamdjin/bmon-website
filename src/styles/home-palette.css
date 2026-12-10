@@ -91,18 +91,13 @@
   background-image: radial-gradient(ellipse at 85% 70%, color-mix(in srgb, var(--logo-violet) 36%, white), transparent 60%), linear-gradient(115deg, white, var(--home-mist));
 }
 #bmon-top #section-xiH1cJQRUa > .bg { background: linear-gradient(135deg, #fff, #f4efff); }
-#bmon-top #pricing :is(#col-ytwf3w92-gD, #col-Ywm6M3tvQd) { background-color: #29213d; }
-#bmon-top #pricing .most-popular { background-color: #dbc7ff; }
-#bmon-top #pricing .most-popular p { color: #291d3b; }
-#bmon-top #pricing a.bmon-action[data-plan="visibility"] {
-  --button-bg: #ffd000;
-  --button-ink: #201900;
-  --button-hover: #ffdd45;
-  background: var(--button-bg);
-  color: var(--button-ink);
-  border-color: var(--button-bg);
+#bmon-top #pricing .home-plan-featured {
+  background-color: white;
+  border-color: var(--violet-shadow);
 }
-#bmon-top #pricing a.bmon-action[data-plan="visibility"]:hover { background: var(--button-hover); }
+#bmon-top #pricing .home-plan-featured .text-output { color: #291d3b; }
+#bmon-top #pricing .home-plan-featured .text-output.borderBottom { border-color: #d9c8f2; }
+#bmon-top #pricing .home-plan-featured .most-popular { background-color: #dbc7ff; }
 #bmon-top .bmon-footer-glow { background: radial-gradient(ellipse at 50% 105%, var(--logo-violet), var(--violet-deep) 34%, transparent 70%); }
 
 /* Below the hero, keep action labels legible on a deeper brand violet. */
